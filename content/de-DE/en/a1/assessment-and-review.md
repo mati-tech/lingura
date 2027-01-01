@@ -86,6 +86,6 @@ A learner pilot must test pacing, instruction clarity, mobile usability, keyboar
 ## Known limitations
 
 - The course uses text-authored dialogue examples; rights-cleared native-speaker recordings are not supplied in this draft.
-- No A1 interactive lesson routes or automated A1 scoring are included yet.
+- The first A1 interactive release is available at /learn/german/a1/course with 12 lesson routes, dialogue listening, four structured exercises per lesson and account-backed A1 progress. The Markdown reading/writing/mediation tasks are not yet all integrated into the interactive player.
 - The grammar and vocabulary scope is an instructional proposal and needs educator review.
 - This assessment plan is not an official examination or certification instrument.
