@@ -36,6 +36,7 @@ class LoginRequest(BaseModel):
 
 
 class LearnerResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     id: str
     email: str
     display_name: str
@@ -54,6 +55,7 @@ class ProgressRequest(BaseModel):
 
 
 class ProgressResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     course_id: str
     completed_lesson_ids: list[str]
     last_lesson_id: str | None
@@ -68,6 +70,7 @@ class AttemptRequest(BaseModel):
 
 
 class AttemptResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     id: str
     course_id: str
     lesson_id: str
@@ -175,7 +178,7 @@ def get_progress(course_id: str, learner: CurrentLearner, db: Database) -> Progr
     )
     if progress is None:
         raise HTTPException(status_code=404, detail="No saved progress for this course.")
-    return ProgressResponse.model_validate(progress, from_attributes=True)
+    return ProgressResponse.model_validate(progress)
 
 
 @router.put("/learners/me/progress/{course_id}", response_model=ProgressResponse)
@@ -202,7 +205,7 @@ def save_progress(course_id: str, payload: ProgressRequest, learner: CurrentLear
         progress.last_lesson_id = payload.last_lesson_id
     db.commit()
     db.refresh(progress)
-    return ProgressResponse.model_validate(progress, from_attributes=True)
+    return ProgressResponse.model_validate(progress)
 
 
 @router.post(
@@ -225,4 +228,4 @@ def save_attempt(course_id: str, payload: AttemptRequest, learner: CurrentLearne
     db.add(attempt)
     db.commit()
     db.refresh(attempt)
-    return AttemptResponse.model_validate(attempt, from_attributes=True)
+    return AttemptResponse.model_validate(attempt)
