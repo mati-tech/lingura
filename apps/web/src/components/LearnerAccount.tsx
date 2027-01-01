@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 
 type Learner = { id: string; email: string; display_name: string };
 type Progress = { completed_lesson_ids: string[]; last_lesson_id: string | null };
@@ -9,11 +9,11 @@ const TOKEN_KEY = "lingura_access_token";
 const COURSE_ID = "de-DE-a0";
 
 async function request<T>(path: string, token?: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, {
+  const response = await fetch(API_BASE + path, {
     ...init,
     headers: {
       "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(token ? { Authorization: "Bearer " + token } : {}),
       ...init?.headers,
     },
   });
@@ -33,16 +33,16 @@ export function LearnerAccount() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
-  async function loadLearner(token: string) {
+  const loadLearner = useCallback(async (token: string) => {
     const current = await request<Learner>("/api/v1/auth/me", token);
     setLearner(current);
     try {
-      const saved = await request<Progress>(`/api/v1/learners/me/progress/${COURSE_ID}`, token);
+      const saved = await request<Progress>("/api/v1/learners/me/progress/" + COURSE_ID, token);
       setProgress(saved);
     } catch {
       setProgress({ completed_lesson_ids: [], last_lesson_id: null });
     }
-  }
+  }, []);
 
   useEffect(() => {
     const token = window.localStorage.getItem(TOKEN_KEY);
@@ -51,7 +51,7 @@ export function LearnerAccount() {
       window.localStorage.removeItem(TOKEN_KEY);
       setLearner(null);
     });
-  }, []);
+  }, [loadLearner]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -100,7 +100,7 @@ export function LearnerAccount() {
       {open && (
         <section className="account-panel" aria-label="Learner account">
           <div className="account-panel-heading">
-            <div><p className="eyebrow">YOUR LINGURA ACCOUNT</p><h2>{learner ? `Welcome, ${learner.display_name}` : "Keep your progress."}</h2></div>
+            <div><p className="eyebrow">YOUR LINGURA ACCOUNT</p><h2>{learner ? "Welcome, " + learner.display_name : "Keep your progress."}</h2></div>
             <button type="button" className="account-close" onClick={() => setOpen(false)} aria-label="Close account panel">×</button>
           </div>
           {learner ? (
@@ -123,7 +123,7 @@ export function LearnerAccount() {
               <label>Email address<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required maxLength={320} /></label>
               <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={mode === "register" ? "new-password" : "current-password"} required minLength={mode === "register" ? 8 : 1} maxLength={128} /></label>
               <button className="lesson-primary account-submit" type="submit" disabled={busy}>{busy ? "Please wait…" : mode === "register" ? "Create my account" : "Sign in"}</button>
-              <p className="account-note">Your password is sent securely to the Lingura API and stored only as a password hash. Never reuse a password from another service.</p>
+              <p className="account-note">Your password is sent securely to the configured Lingura API and stored only as a password hash. Never reuse a password from another service.</p>
             </form>
           )}
           {message && <p className="account-message" role="status">{message}</p>}
