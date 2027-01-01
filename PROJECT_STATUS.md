@@ -11,6 +11,7 @@
   - progression and outcomes for A0/pre-A1 through C2;
   - cross-level coverage of all four skills, interaction, mediation, pragmatics, pronunciation and learner strategies;
   - German grammar and language-form inventory with staged introduction/development/consolidation/refinement;
+- vocabulary progression map covering thematic domains, communicative functions, lexical depth, word formation and review;
   - assessment framework and stage-specific evidence requirements.
 
 ## In flight
