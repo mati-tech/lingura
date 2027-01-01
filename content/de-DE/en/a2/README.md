@@ -64,6 +64,10 @@ Every lesson includes:
 6. A short speaking, writing or mediation task.
 7. Retrieval and review guidance.
 
+## Interactive course
+
+The first interactive A2 course is being added at /learn/german/a2/course. The release includes twelve lesson routes with dialogue listening, browser-based pronunciation, vocabulary, explanations and structured exercises. A2 progress and vocabulary review use a separate learner course ID and review schedule. The authored reading, writing and mediation tasks are not yet all integrated into the interactive player.
+
 ## Assessment and release gate
 
 See [assessment-and-review.md](assessment-and-review.md). Before release, a qualified German educator must review grammar, naturalness, pragmatics, answer keys and accepted alternatives. Rights-cleared media and a representative A2 learner pilot are required. The course is not an official exam or certificate and completion alone does not establish CEFR certification.
