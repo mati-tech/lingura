@@ -13,7 +13,7 @@ The German curriculum blueprint is in [curriculum/README.md](curriculum/README.m
 
 ## Interactive German courses
 - A0 course: /learn/german/a0/course — 12 playable lessons, listening practice, browser-based pronunciation and spaced vocabulary review.
-- A1 course: /learn/german/a1/course — first interactive release with 12 lesson routes, listening comprehension, vocabulary practice and A1-specific progress and review scheduling (pending T-11 CI review).
+- A1 course: /learn/german/a1/course — 12 interactive lesson routes, listening comprehension, four exercises per lesson, A1-specific progress and vocabulary review.
 - Both levels reuse the same exercise player. Supported activities include multiple choice, text entry, matching and sentence ordering. Browser speech uses the learner's installed German voice, not native-speaker recordings.
 
 ## Learner accounts
