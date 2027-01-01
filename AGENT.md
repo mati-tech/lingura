@@ -11,11 +11,11 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | FastAPI foundation | ✅ | apps/api |
 | German curriculum blueprint | ✅ | curriculum/german/ |
 | German A0 authored draft | 🟡 | content/de-DE/en/a0/; educator review pending |
-| Interactive A0 lessons | ✅ | apps/web/src/app/learn/german/a0/; all twelve playable |
-| Exercise engine | 🟡 | apps/web/src/lib/exercise-engine.ts |
-| Learner data models and migration | ✅ | apps/api/app/models.py; apps/api/migrations/ |
-| Learner registration, login and progress API | 🟡 | apps/api/app/learners.py; CI validation pending |
-| Learner account/progress UI | ❌ | planned |
+| Interactive A0 lessons | ✅ | all twelve drafted lessons have playable routes |
+| Learner data and migration | ✅ | apps/api/app/models.py; apps/api/migrations/ |
+| Learner auth and progress API | ✅ | apps/api/app/learners.py; T-05b merged |
+| Learner account and progress sync UI | 🟡 | apps/web/src/components/LearnerAccount.tsx; T-05c in progress |
+| Lesson completion sync | 🟡 | apps/web/src/components/LessonPlayer.tsx |
 | Neon hosted database | ❌ | not connected; owner approval required |
 | Render / Pages deployment | ❌ | planned; owner approval required |
 | CI | 🟡 | .github/workflows/ci.yml |
@@ -25,6 +25,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 - Backend: FastAPI/Python, Dockerized for Render.
 - Database: Neon PostgreSQL; SQLAlchemy 2 + Alembic. Application requests use pooled DATABASE_URL; migrations use direct DATABASE_URL_UNPOOLED where configured.
 - Authentication: Argon2 password hashes via pwdlib and short-lived HS256 access tokens via PyJWT. JWT_SECRET must be configured as a secret with at least 32 characters; there is no insecure default.
+- Frontend session: bearer token in browser localStorage; API base URL supplied at build time with NEXT_PUBLIC_API_URL. Never put secrets in frontend environment variables.
 - Tests: Vitest and pytest; CI via GitHub Actions.
 - GitHub Pages cannot host a Next.js server runtime: keep the frontend fully static. Never put secrets in browser code.
 - Course content is version-controlled and language-neutral in structure. Initial instruction locale is English (en); target locale is Standard German (de-DE).
@@ -32,7 +33,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 
 ## 4. Setup and commands
 Web: cd apps/web && npm install && npm run dev; checks: npm run lint && npm run typecheck && npm test && npm run build.
-For project Pages build set NEXT_PUBLIC_BASE_PATH=/lingura.
+For project Pages build set NEXT_PUBLIC_BASE_PATH=/lingura and NEXT_PUBLIC_API_URL to the deployed HTTPS API origin.
 API: cd apps/api && pip install -r requirements.txt && uvicorn app.main:app --reload; tests: pytest.
 Set JWT_SECRET in the API environment to a random secret of at least 32 characters before using registration/login. Set JWT_ACCESS_TOKEN_MINUTES only when a different access-token lifetime is required (default 20 minutes; maximum 60).
 Migrations: from apps/api, alembic upgrade head (local/test DB only unless hosted migration is explicitly approved).
@@ -62,10 +63,10 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-01 | Complete | Platform foundation. | Foundation CI passed; merged to main. |
 | T-02 | Complete | German A0–C2 curriculum blueprint. | Initial blueprint merged; expert validation and detailed unit sequencing remain. |
 | T-03 | Draft authored | A0/pre-A1 German course. | 6 units/12 lessons and assessment pack merged; educator review, audio assets and beginner pilot remain. |
-| T-04 | Complete | Reusable player, exercise engine and playable routes for all 12 A0 lessons. | Multiple-choice, text-entry, matching and sentence-order work; listening, writing and progress persistence remain. |
+| T-04 | Complete | Reusable player and playable routes for all 12 A0 lessons. | Listening, writing and persistent progress remain follow-ups. |
 | T-05a | Complete · PR #11 | Learner data foundation. | SQLAlchemy models, constraints, migration and SQLite tests pass. |
-| T-05b | In progress | Registration, login and authenticated learner-progress API. | Argon2 password hashing, short-lived JWT, per-learner authorization and API tests pass. |
-| T-05c | Planned | Frontend account and progress sync. | Learners can register, sign in, resume and delete their account/data. |
+| T-05b | Complete · PR #12 | Registration, login and authenticated learner-progress API. | Argon2, short-lived JWT, per-learner authorization and API tests passed. |
+| T-05c | In progress | Frontend account and progress sync. | Registration/login, account state, progress display and lesson completion sync pass CI. |
 | T-06 | Planned | Audio, pronunciation, listening and speaking. | Rights metadata, playback, recording permissions and fallbacks tested. |
 | T-07 | Planned | Reviewed A1–C2 course content releases. | Every level passes the same content and editorial QA gates. |
 | T-08 | Planned | Admin content management, analytics and multi-language onboarding. | Versioned course content manageable; second language needs no platform rewrite. |
