@@ -6,7 +6,7 @@ Open findings only; remove each when resolved.
 - Severity: High
 - Where: curriculum/german/ and content/de-DE/en/
 - Risk: A0–C2 navigation and a broad matrix can be mistaken for a complete or officially validated course.
-- Progress: Initial A0–C2 outcomes, grammar inventory, vocabulary progression and assessment blueprint exist. A first A0 draft has 6 units and 12 lessons; six lessons are now represented in the interactive player.
+- Progress: Initial A0–C2 outcomes, grammar inventory, vocabulary progression and assessment blueprint exist. A first A0 draft has 6 units and 12 lessons; all 12 have playable routes.
 - Remaining fix: German educator review; validate A0 naturalness and answer keys; add native-speaker audio with rights metadata; pilot with beginners; author A1–C2; record completion evidence for each level.
 - Status: In progress
 
@@ -24,17 +24,18 @@ Open findings only; remove each when resolved.
 - Fix: Prefer original assets; track source, creator, licence, attribution and review status.
 - Status: Open
 
-## IMP-004 — Learner privacy not designed
-- Severity: Medium
-- Where: future API and Neon schema
+## IMP-004 — Learner privacy and data lifecycle
+- Severity: High
+- Where: apps/api/app/models.py and future learner APIs
 - Risk: Accounts, progress and recordings need access controls, minimization, retention and deletion.
-- Fix: Privacy-aware data model and authorization before collecting personal data.
-- Status: Open
+- Progress: Initial learner/progress/attempt schema is defined. Passwords are represented only by a hash field; no account or progress API exists yet. The initial schema stores aggregate exercise counts, not submitted answer text.
+- Remaining fix: Implement secure password hashing, token expiry, per-learner authorization, consent/retention/deletion and privacy tests before collecting real learner data.
+- Status: In progress
 
 ## IMP-005 — Lesson player is still a prototype
 - Severity: Medium
 - Where: apps/web/src/app/learn/german/a0/ and apps/web/src/lib/
 - Risk: Listening, writing and persistent learner progress are not yet implemented.
 - Progress: All 12 drafted A0 lessons are playable through the shared static lesson route and reusable exercise player. Activities include multiple-choice, text-entry, matching and sentence-order.
-- Remaining fix: Add genuine listening and writing activities; persist progress only after the learner account/privacy model is approved; complete educator review and learner pilot.
+- Remaining fix: Add genuine listening and writing activities; persist progress after the learner account/privacy model is approved; complete educator review and learner pilot.
 - Status: In progress
