@@ -1,26 +1,26 @@
 # Project Status
 
-**Overall:** Foundation and curriculum blueprint merged; A0 course draft merged; all twelve A0 lessons playable  
+**Overall:** Platform foundation and German curriculum blueprint merged; all 12 drafted A0 lessons playable; learner data foundation in progress  
 **Product:** Lingura — language learning through English  
 **First course:** Standard German (Germany), A0/pre-A1 through C2
 
 ## Merged to main
-- **T-01 — Platform foundation:** static Next.js web shell, FastAPI starter, Docker packaging, CI and A0–C2 navigation map. Foundation CI run 53134328766 passed API pytest and frontend install, lint, typecheck, Vitest and static production build. Merged via PR #1.
+- **T-01 — Platform foundation:** static Next.js web shell, FastAPI starter, Docker packaging, CI and A0–C2 navigation map. Foundation CI run 53134328766 passed API pytest and frontend checks. Merged via PR #1.
 - **T-02 — Curriculum blueprint:** A0/pre-A1–C2 progression matrix, all-skill coverage, grammar inventory, vocabulary progression map and assessment blueprint. Merged via PR #4.
 - **T-03 — A0 course draft:** 6 units and 12 lessons, English explanations, German examples/dialogues, pronunciation notes, controlled practice, answer keys, end task, formative checks and review plan. Merged via PR #5. Educator review, audio assets and learner pilot remain.
-- **T-04a — First interactive lesson prototype:** lesson route, typed lesson model, multiple-choice and text-entry activities, immediate feedback and unit tests. Merged via PR #6; CI run 53141236244 passed.
-- **T-04b — Matching and sentence order:** added reusable matching and sentence-order exercise types, evaluation, accessible controls and A0 examples. Merged via PR #7; CI run 53141473985 passed.
-- **T-04c — A0 course overview:** responsive overview of all 6 units and 12 drafted lessons, with honest playable/draft labels. Merged via PR #8; CI run 53141667770 passed API tests, frontend lint, typecheck, tests and static build.
+- **T-04a–T-04c — Interactive learning foundation:** lesson player, exercise engine, matching/sentence-order activities and responsive course overview. Merged via PRs #6–#8.
+- **T-04d — First six playable lessons:** five additional lessons and shared static route. Merged via PR #9; CI run 53142066835 passed.
+- **T-04e — All 12 A0 lessons playable:** final six lessons, course navigation and full additional-lesson content checks. Merged via PR #10; CI run 53142350313 passed API pytest, frontend lint, typecheck, Vitest and static build.
 
 ## In progress
-- **T-04e — Complete interactive A0 coverage:** all twelve A0 draft lessons are now represented as structured lesson data and routed through the shared static lesson page. The final six lessons add object articles, identifying objects, family and haben, food requests, questions/negation, and a guided first conversation. CI and merge are pending.
+- **T-05a — Learner data foundation:** SQLAlchemy models and an Alembic migration for learner identities, per-course progress and lesson attempts. Local SQLite tests are included; no hosted database has been connected or migrated. Authentication and API routes are a follow-on milestone.
 
 ## Not implemented yet
-- Listening and writing activity types, licensed/original audio assets and playback.
-- Persistent learner progress and accounts; Neon database and migrations.
-- Native-speaker audio and pronunciation playback; speaking workflow.
+- Registration, login, sessions, password reset and authenticated progress endpoints.
+- Frontend account screens and durable progress synchronisation.
+- Listening audio, speaking/recording and writing feedback.
 - Educator review and beginner pilot of A0; complete authored lessons across A1–C2.
-- AI tutor, admin content management and analytics.
+- Admin content management, analytics and multi-language onboarding.
 - GitHub Pages and Render production deployment.
 
 ## Owner decisions
