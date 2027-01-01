@@ -6,16 +6,16 @@ Open findings only; remove each when resolved.
 - Severity: High
 - Where: curriculum/german/ and content/de-DE/en/
 - Risk: A0–C2 navigation and a broad matrix can be mistaken for a complete or officially validated course.
-- Progress: Initial A0–C2 outcomes, grammar inventory, vocabulary progression and assessment blueprint exist. A first A0 draft has 6 units and 12 lessons; all 12 have playable routes.
-- Remaining fix: German educator review; validate A0 naturalness and answer keys; add native-speaker audio with rights metadata; pilot with beginners; author A1–C2; record completion evidence for each level.
+- Progress: Initial A0–C2 outcomes, grammar inventory, vocabulary progression and assessment blueprint exist. A0 has 6 units/12 authored lessons and playable routes. A1 now has a first 6-unit/12-lesson authored draft and an assessment/review plan.
+- Remaining fix: German educator review; validate grammar, naturalness and answer keys; add native-speaker audio with rights metadata; pilot with beginners; author A2–C2; record review evidence for each level.
 - Status: In progress
 
 ## IMP-002 — Static frontend/API boundary
 - Severity: High
 - Where: apps/web, apps/api, GitHub Pages/Render
 - Risk: Pages cannot run server-side Next.js; API URL, CORS and deep links must be explicit.
-- Progress: Frontend remains a static-export-compatible Next.js application. A dedicated Render API service now exists at https://lingura-api.onrender.com, and CORS is configured for the GitHub Pages origin. A Pages workflow is being added to build with NEXT_PUBLIC_BASE_PATH=/lingura and NEXT_PUBLIC_API_URL set to the API origin.
-- Remaining fix: Merge/run the Pages workflow; verify static routes and browser-to-API requests on the live site; test database-backed registration and progress endpoints.
+- Progress: Frontend remains static-export-compatible. Render API is deployed and health probes return HTTP 200. .github/workflows/pages.yml builds with NEXT_PUBLIC_BASE_PATH=/lingura and NEXT_PUBLIC_API_URL=https://lingura-api.onrender.com.
+- Remaining fix: Enable GitHub Pages in repository Settings → Pages with Source = GitHub Actions; rerun workflow; verify static routes and browser-to-API requests; test database-backed registration and progress endpoints.
 - Status: In progress
 
 ## IMP-003 — Rights for course media
@@ -37,6 +37,6 @@ Open findings only; remove each when resolved.
 - Severity: Medium
 - Where: apps/web/src/app/learn/german/a0/ and apps/web/src/lib/
 - Risk: Listening, writing and durable learner progress need further work.
-- Progress: All 12 drafted A0 lessons are playable. T-05c account UI and authenticated API progress synchronisation are merged. T-06a browser speech playback is available for dialogue and vocabulary. T-06b adds line-by-line comprehension questions with answer feedback and replay. T-06c aggregate listening-score sync saves lesson attempts without transmitting submitted answers. T-07a adds spaced vocabulary review. T-07b adds authenticated cross-device schedule sync and a JSON migration. The dedicated Neon schema is applied at revision 20270101_0002; live API and frontend integration tests remain pending. Listening uses device-generated speech, not native-speaker recordings.
-- Remaining fix: Validate completion and vocabulary sync end-to-end against the deployed API; add rights-cleared native-speaker recordings and writing activities; complete educator review and learner pilot.
+- Progress: All 12 drafted A0 lessons are playable. Account progress, aggregate listening attempts and vocabulary schedule sync are implemented. A1 content is authored in Markdown only; interactive routes and account-backed A1 progress do not yet exist. Production schema is applied at revision 20270101_0002; live API account-flow tests remain pending. Listening uses device-generated speech, not native-speaker recordings.
+- Remaining fix: Validate deployed account/progress flows; build A1 player routes and activities; add rights-cleared audio and writing activities; complete educator review and learner pilot.
 - Status: In progress
