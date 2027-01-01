@@ -33,6 +33,7 @@ describe("interactive A2 lesson content", () => {
         }
         if (exercise.type === "sentence_order") {
           expect(exercise.correctOrder).toHaveLength(exercise.tokens.length);
+          expect(new Set(exercise.tokens.map((token) => token.id)).size).toBe(exercise.tokens.length);
           expect(exercise.correctOrder.every((id) => exercise.tokens.some((token) => token.id === id))).toBe(true);
         }
       }
