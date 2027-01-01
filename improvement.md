@@ -6,8 +6,8 @@ Open findings only; remove each when resolved.
 - Severity: High
 - Where: curriculum/german/ and content/de-DE/en/
 - Risk: A0–C2 navigation and a broad matrix can be mistaken for a complete or officially validated course.
-- Progress: Initial level outcomes, cross-skill coverage, grammar inventory, vocabulary progression and assessment framework exist. A first A0 course draft now contains 6 units and 12 lessons with exercises and answer keys.
-- Remaining fix: German educator review; detailed vocabulary/lexical progression; A0 lesson naturalness and answer-key validation; native-speaker audio and rights metadata; learner pilot; A1–C2 lesson authoring; explicit completion evidence for each level.
+- Progress: Initial A0–C2 outcomes, grammar inventory, vocabulary progression and assessment blueprint exist. A first A0 draft has 6 units and 12 lessons.
+- Remaining fix: German educator review; validate A0 naturalness and answer keys; add native-speaker audio with rights metadata; pilot with beginners; author A1–C2; record completion evidence for each level.
 - Status: In progress
 
 ## IMP-002 — Static frontend/API boundary
@@ -30,3 +30,10 @@ Open findings only; remove each when resolved.
 - Risk: Accounts, progress and recordings need access controls, minimization, retention and deletion.
 - Fix: Privacy-aware data model and authorization before collecting personal data.
 - Status: Open
+
+## IMP-005 — Lesson player is still a prototype
+- Severity: Medium
+- Where: apps/web/src/app/learn/german/a0/ and apps/web/src/lib/
+- Risk: Only a small sample lesson and two exercise types are playable; learner progress is not persisted.
+- Fix: Add matching and sentence-building tasks, make all A0 lesson content machine-readable, add accessible media and connect progress only after the learner account/privacy model is approved.
+- Status: In progress
