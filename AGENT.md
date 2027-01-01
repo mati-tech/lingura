@@ -75,7 +75,8 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-06b | Complete · PR #16 | Interactive A0 listening comprehension. | All twelve A0 lesson routes offer line-by-line German audio, English meaning choices, feedback, score and replay; CI passed. |
 | T-06c | Complete · PR #17 | Save listening results to learner accounts. | Authenticated aggregate attempts are saved through the existing learner-progress API; guests receive a sign-in prompt and no answers are uploaded. |
 | T-07 | In progress | A0 review loop and reviewed A1–C2 course content releases. | T-07a vocabulary review merged; T-07b account sync in progress; expert-reviewed A1–C2 content remains future work. |
-| T-07a | Complete · PR #19 | A0 vocabulary review and spaced repetition. | Unique vocabulary from all 12 lessons can be reviewed, rated and scheduled locally; CI passed. |\n| T-07b | In progress | Synchronise vocabulary schedules with learner accounts. | Authenticated GET/PUT schedule API merges per-word updates by timestamp; local migration, API and frontend tests pass. |
+| T-07a | Complete · PR #19 | A0 vocabulary review and spaced repetition. | Unique vocabulary from all 12 lessons can be reviewed, rated and scheduled locally; CI passed. |
+| T-07b | In progress | Synchronise vocabulary schedules with learner accounts. | Authenticated GET/PUT schedule API merges per-word updates by timestamp; local migration, API and frontend tests pass. |
 | T-08 | Planned | Admin content management, analytics and multi-language onboarding. | Versioned course content manageable; second language needs no platform rewrite. |
 | T-09 | Planned | GitHub Pages and Render production deployment. | Static app/API/CORS/health verified; owner approves settings and deployment. |
 
