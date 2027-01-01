@@ -39,7 +39,7 @@ export function ListeningPractice({ dialogue }: { dialogue: ListeningDialogueLin
     setFinished(false);
   }
 
-  if (!questions.length) return null;
+  if (!questions.length || !question) return null;
 
   return (
     <section className="listening-practice" aria-label="German listening comprehension">
