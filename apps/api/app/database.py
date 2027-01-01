@@ -7,8 +7,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
 
-def database_url() -> str:
-    url = os.getenv("DATABASE_URL", "sqlite:///./lingura.db")
+def normalize_database_url(url: str) -> str:
     if url.startswith("postgres://"):
         return url.replace("postgres://", "postgresql+psycopg://", 1)
     if url.startswith("postgresql://"):
@@ -16,8 +15,17 @@ def database_url() -> str:
     return url
 
 
+def database_url() -> str:
+    return normalize_database_url(os.getenv("DATABASE_URL", "sqlite:///./lingura.db"))
+
+
+def migration_database_url() -> str:
+    direct_url = os.getenv("DATABASE_URL_UNPOOLED")
+    return normalize_database_url(direct_url) if direct_url else database_url()
+
+
 def create_database_engine(url: str | None = None) -> Engine:
-    resolved_url = url or database_url()
+    resolved_url = normalize_database_url(url) if url else database_url()
     options: dict = {"pool_pre_ping": True}
     if resolved_url.startswith("sqlite"):
         options["connect_args"] = {"check_same_thread": False}
