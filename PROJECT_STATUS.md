@@ -1,6 +1,6 @@
 # Project Status
 
-**Overall:** Core platform and all 12 interactive German A0 draft lessons are merged; learner accounts, lesson/listening progress and spaced vocabulary review are implemented; production Neon schema is applied; Render API and GitHub Pages rollout are in progress.  
+**Overall:** Core platform and all 12 interactive German A0 draft lessons are merged; learner accounts, lesson/listening progress and spaced vocabulary review are implemented; production Neon schema is applied; Render API is live; GitHub Pages activation remains blocked by a repository setting. The first 12-lesson A1 draft has been authored on a review branch.  
 **Product:** Lingura — language learning through English  
 **First course:** Standard German (Germany), A0/pre-A1 through C2
 
@@ -18,22 +18,24 @@
 - **T-07a — A0 vocabulary review:** spaced-review loop using the unique vocabulary from all 12 A0 lessons. Merged via PR #19.
 - **T-07b — Vocabulary schedule account sync:** JSON schedule field and Alembic migration, authenticated GET/PUT endpoints, per-word last-update merging, and frontend load/save sync. Merged via PR #20.
 - **T-09a — Render dependency fix:** changed the pinned psycopg binary package from 3.2.9 to 3.2.10 after Render's build showed that the 3.2.9 binary wheel was unavailable. Merged via PR #22.
+- **T-09b — GitHub Pages workflow:** static Next.js export with /lingura base path and public Render API origin, merged via PR #23. First run failed before build because the GitHub integration could not create/enable a Pages site; it needs the repository Pages source set to GitHub Actions.
+- **T-10 — A1 authored draft:** initial 6-unit/12-lesson course pack and assessment/review plan are being proposed in PR review; not interactive and not educator-reviewed.
 
 ## Hosted infrastructure
-- **Neon:** created a dedicated lingura project in aws-eu-central-1, with a production branch and lingura database. Applied and verified the learner, course-progress, lesson-attempt and vocabulary-schedule schema. Alembic revision recorded as 20270101_0002; the vocabulary_schedule column is JSON, NOT NULL, with an empty-object default. This is a new empty database.
-- **Render:** created the lingura-api Python web service in Frankfurt at https://lingura-api.onrender.com. Configured the Neon connection, JWT_SECRET as a Render-only secret, and CORS for https://mati-tech.github.io. The first build exposed the unavailable psycopg 3.2.9 binary; PR #22 fixes the pin. The replacement deploy reached live at commit d6ab51217126a88d8976249ba67f5c4b797cbd52. Render health probes for /api/v1/health returned 200; database-backed registration and progress smoke tests remain.
-- **GitHub Pages:** a workflow is being added to build apps/web as a static export with /lingura base path and NEXT_PUBLIC_API_URL=https://lingura-api.onrender.com, then publish apps/web/out. First Pages deployment and live-site verification are pending.
+- **Neon:** dedicated lingura project in aws-eu-central-1, production branch and lingura database. Applied and verified the learner, course-progress, lesson-attempt and vocabulary-schedule schema. Alembic revision recorded as 20270101_0002; vocabulary_schedule is JSON, NOT NULL, with an empty-object default. This is a new empty database.
+- **Render:** lingura-api Python web service in Frankfurt at https://lingura-api.onrender.com. Neon connection, Render-only JWT_SECRET, and CORS for https://mati-tech.github.io are configured. Deployment is live and health probes for /api/v1/health return HTTP 200. Database-backed learner-flow smoke tests remain.
+- **GitHub Pages:** .github/workflows/pages.yml is merged. The first run failed at actions/configure-pages with “Resource not accessible by integration” while trying to create the Pages site. Set repository Settings → Pages → Build and deployment → Source = GitHub Actions, then rerun the workflow. The GitHub integration cannot make this repository setting change.
 
 ## In progress
-1. Render API is live and its /api/v1/health endpoint returns 200. Next verify database-backed registration, login and progress requests.
-2. Merge and run the GitHub Pages deployment workflow; verify the static site loads at https://mati-tech.github.io/lingura/.
-3. Test registration, login, lesson completion, listening-score sync and vocabulary schedule sync against Neon from the deployed site.
-4. Continue German educator review and authoring A1 content in parallel.
+1. Enable GitHub Pages with the repository setting above; rerun the Pages workflow and verify https://mati-tech.github.io/lingura/.
+2. Test registration, login, lesson completion, listening-score sync and vocabulary schedule sync against Neon from the deployed site.
+3. Review the A1 authored draft in PR #24; then integrate A1 into the interactive player as T-11.
+4. Arrange German educator review and learner pilot for A0/A1; add rights-cleared native-speaker audio when available.
 
 ## Not implemented yet
 - Email verification, password reset, refresh/session revocation, rate limiting, consent and account deletion.
 - Native-speaker recorded audio, speaking/recording and writing feedback. Listening activities currently use device-generated speech, not recorded voices.
-- Educator review and beginner pilot of A0; complete authored lessons across A1–C2.
+- Educator review and beginner pilot of A0/A1; complete authored lessons across A2–C2.
 - Admin content management, analytics and multi-language onboarding.
 
 ## API notes
