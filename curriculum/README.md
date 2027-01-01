@@ -8,9 +8,10 @@
 
 1. Read [the level matrix](german/level-matrix.md) for progression, outcomes and skill coverage.
 2. Use [the grammar inventory](german/grammar-inventory.md) as a coverage register, not as a rule that every grammar item must be taught in isolation.
-3. Use [the assessment blueprint](german/assessment-blueprint.md) to design evidence of communicative ability and level-readiness.
-4. Author lessons only after objectives, prerequisites, examples, practice and answer explanations are defined.
-5. Record content provenance and review status for every published asset.
+3. Use [the vocabulary map](german/vocabulary-map.md) for thematic progression, communicative functions, lexical depth and review design.
+4. Use [the assessment blueprint](german/assessment-blueprint.md) to design evidence of communicative ability and level-readiness.
+5. Author lessons only after objectives, prerequisites, examples, practice and answer explanations are defined.
+6. Record content provenance and review status for every published asset.
 
 ## Instructional principles
 
