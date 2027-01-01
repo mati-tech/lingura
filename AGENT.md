@@ -17,7 +17,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | Learner account and progress sync UI | ✅ | apps/web/src/components/LearnerAccount.tsx |
 | Listening and vocabulary review | ✅ | ListeningPractice.tsx; VocabularyReview.tsx |
 | Neon production database | ✅ | project lingura; production branch; schema at revision 20270101_0002 |
-| Render API service | 🟡 | https://lingura-api.onrender.com; deployment and health verification in progress |
+| Render API service | 🟢 | https://lingura-api.onrender.com; deploy is live and Render health probes return 200 |
 | GitHub Pages deployment | 🟡 | .github/workflows/pages.yml; first production publish pending |
 | CI | 🟡 | .github/workflows/ci.yml |
 
