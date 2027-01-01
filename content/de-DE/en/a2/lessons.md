@@ -639,18 +639,18 @@ B: *Ja. Ich plane, am Samstag früh loszufahren, weil ich mehr Zeit haben möcht
 
 **Grammar spotlight: connect and mediate**
 
-Use *deshalb* to connect a reason and result; the conjugated verb follows it in position two: *Der Zug hatte Verspätung. Deshalb kam ich später an.* Use *weil* to put the reason in a subordinate clause: *Ich fahre früh los, weil ich mehr Zeit haben möchte.* When relaying a message, keep the practical details accurate.
+Use *deshalb* to connect a reason and result; the conjugated verb follows it in position two: *Der Zug hatte Verspätung. Deshalb bin ich später angekommen.* Use *weil* to put the reason in a subordinate clause: *Ich fahre früh los, weil ich mehr Zeit haben möchte.* When relaying a message, keep the practical details accurate.
 
 **Practice**
 
-1. Complete: *Der Zug war spät. Deshalb ___ ich später an.* (kam / kommen)
+1. Complete: *Der Zug hatte Verspätung. Deshalb bin ich später ___.* (angekommen / ankommen)
 2. Complete: *Ich fahre früh los, weil ich mehr Zeit haben ___. * (möchte / möchte ich)
 3. Which connector introduces a subordinate reason clause? (weil / deshalb)
 4. Give the essential details from the dialogue: destination, problem and next plan.
 
 **Answer key**
 
-1. *kam*.
+1. *angekommen*.
 2. *möchte*.
 3. *weil*.
 4. Dresden; the train was delayed; the speaker plans to leave early next Saturday.
