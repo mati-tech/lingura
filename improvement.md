@@ -12,10 +12,10 @@ Open findings only; remove each when resolved.
 
 ## IMP-002 — Static frontend/API boundary
 - Severity: High
-- Where: apps/web, apps/api, Pages/Render
+- Where: apps/web, apps/api, GitHub Pages/Render
 - Risk: Pages cannot run server-side Next.js; API URL, CORS and deep links must be explicit.
-- Progress: Frontend remains a static-export-compatible Next.js application. Learner account requests use NEXT_PUBLIC_API_URL at build time and bearer authentication; no secret is exposed to the browser.
-- Remaining fix: Set the API origin at deployment build time, configure exact CORS origins, test static export and deployed API connectivity.
+- Progress: Frontend remains a static-export-compatible Next.js application. A dedicated Render API service now exists at https://lingura-api.onrender.com, and CORS is configured for the GitHub Pages origin. A Pages workflow is being added to build with NEXT_PUBLIC_BASE_PATH=/lingura and NEXT_PUBLIC_API_URL set to the API origin.
+- Remaining fix: Merge/run the Pages workflow; verify static routes and browser-to-API requests on the live site; test database-backed registration and progress endpoints.
 - Status: In progress
 
 ## IMP-003 — Rights for course media
@@ -29,14 +29,14 @@ Open findings only; remove each when resolved.
 - Severity: High
 - Where: apps/api/app/models.py and apps/api/app/learners.py
 - Risk: Accounts, progress and recordings need access controls, retention, deletion and secure authentication.
-- Progress: Learner/progress/attempt schema, Argon2 password hashing, expiring signed access tokens and per-learner ownership checks are implemented. The frontend keeps the bearer token in browser localStorage and sends it only to the configured API origin. Attempts store aggregate counts, not submitted answer text.
-- Remaining fix: Add email verification, password reset, refresh/session revocation, rate limiting, consent/retention/deletion workflows and production secret management before public launch. Assess XSS mitigations and consider an HttpOnly cookie/session architecture if hosting supports it.
+- Progress: Learner/progress/attempt schema, Argon2 password hashing, expiring signed access tokens and per-learner ownership checks are implemented. The frontend keeps the bearer token in browser localStorage and sends it only to the configured API origin. Attempts store aggregate counts, not submitted answer text. A dedicated Neon database is provisioned; production JWT_SECRET is stored only in Render.
+- Remaining fix: Add email verification, password reset, refresh/session revocation, rate limiting, consent/retention/deletion workflows before public launch. Assess XSS mitigations and consider an HttpOnly cookie/session architecture if hosting supports it.
 - Status: In progress
 
 ## IMP-005 — Lesson player and progress
 - Severity: Medium
 - Where: apps/web/src/app/learn/german/a0/ and apps/web/src/lib/
 - Risk: Listening, writing and durable learner progress need further work.
-- Progress: All 12 drafted A0 lessons are playable. T-05c account UI and authenticated API progress synchronisation are merged; deployed end-to-end verification is still pending. T-06a browser speech playback is merged and available for dialogue and vocabulary. This uses device voices; T-06b adds line-by-line comprehension questions with answer feedback and replay. T-06c aggregate listening-score sync is merged. Signed-in learners save their lesson ID and score through the existing learner-attempt API when configured; no answer text is transmitted. Recorded native-speaker audio remains open. T-07a adds spaced vocabulary review. T-07b authenticated cross-device schedule sync is merged via PR #20, with per-word timestamp merging and a JSON migration. Deployment and hosted migration remain pending.
-- Remaining fix: Validate completion sync end-to-end against a deployed API; add rights-cleared native-speaker recordings and writing activities; deploy the API and apply the reviewed vocabulary-schedule migration before verifying cross-device sync; complete educator review and learner pilot.
+- Progress: All 12 drafted A0 lessons are playable. T-05c account UI and authenticated API progress synchronisation are merged. T-06a browser speech playback is available for dialogue and vocabulary. T-06b adds line-by-line comprehension questions with answer feedback and replay. T-06c aggregate listening-score sync saves lesson attempts without transmitting submitted answers. T-07a adds spaced vocabulary review. T-07b adds authenticated cross-device schedule sync and a JSON migration. The dedicated Neon schema is applied at revision 20270101_0002; live API and frontend integration tests remain pending. Listening uses device-generated speech, not native-speaker recordings.
+- Remaining fix: Validate completion and vocabulary sync end-to-end against the deployed API; add rights-cleared native-speaker recordings and writing activities; complete educator review and learner pilot.
 - Status: In progress
