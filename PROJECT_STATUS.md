@@ -1,6 +1,6 @@
 # Project Status
 
-**Overall:** Core platform and all 12 interactive German A0 draft lessons are merged. Learner accounts, lesson/listening progress and spaced vocabulary review are implemented. The Neon production schema is applied and Render API is live. GitHub Pages activation remains blocked by a repository setting. The German A1 authored course is merged; its first interactive release is in review.  
+**Overall:** Core platform and all 12 interactive German A0 lessons are merged. The A1 course now has 12 interactive lesson routes with listening, exercises, separate learner progress and vocabulary review. Learner accounts, listening scores and vocabulary sync are implemented. Neon schema is applied and Render API is live. GitHub Pages activation remains blocked by a repository setting.  
 **Product:** Lingura — language learning through English  
 **First course:** Standard German (Germany), A0/pre-A1 through C2
 
@@ -20,17 +20,17 @@
 - **T-09a — Render dependency fix:** changed the pinned psycopg binary package from 3.2.9 to 3.2.10 after Render's build showed that the 3.2.9 binary wheel was unavailable. Merged via PR #22.
 - **T-09b — GitHub Pages workflow:** static Next.js export with /lingura base path and public Render API origin, merged via PR #23. First run failed before build because the GitHub integration could not create/enable a Pages site; it needs the repository Pages source set to GitHub Actions.
 - **T-10 — German A1 authored course:** 6 units, 12 original lesson drafts, reading/writing/mediation checks and assessment/review plan. Merged via PR #24. Educator review and learner pilot remain.
+- **T-11 — Interactive A1 course:** 12 statically generated lesson routes, dialogue listening comprehension, browser pronunciation, vocabulary and explanations, four interactive exercises per lesson, separate A1 progress/attempts and separate spaced vocabulary schedule. Merged via PR #25; frontend lint/typecheck/tests/build and API tests passed.
 
 ## Hosted infrastructure
 - **Neon:** dedicated lingura project in aws-eu-central-1, production branch and lingura database. Applied and verified the learner, course-progress, lesson-attempt and vocabulary-schedule schema. Alembic revision recorded as 20270101_0002; vocabulary_schedule is JSON, NOT NULL, with an empty-object default. This is a new empty database.
 - **Render:** lingura-api Python web service in Frankfurt at https://lingura-api.onrender.com. Neon connection, Render-only JWT_SECRET, and CORS for https://mati-tech.github.io are configured. Deployment is live and health probes for /api/v1/health return HTTP 200. Database-backed learner-flow smoke tests remain.
-- **GitHub Pages:** .github/workflows/pages.yml is merged. The first run failed at actions/configure-pages with “Resource not accessible by integration” while trying to create the Pages site. Set repository Settings → Pages → Build and deployment → Source = GitHub Actions, then rerun the workflow. The GitHub integration cannot make this repository setting change.
+- **GitHub Pages:** .github/workflows/pages.yml is merged. The latest deployment attempt still fails at actions/configure-pages with “Resource not accessible by integration” while trying to create the Pages site. Repository metadata still reports has_pages=false. Set repository Settings → Pages → Build and deployment → Source = GitHub Actions, then rerun the workflow. The GitHub integration cannot make this repository setting change.
 
 ## In progress
 1. Enable GitHub Pages with the repository setting above; rerun the Pages workflow and verify https://mati-tech.github.io/lingura/.
 2. Test registration, login, lesson completion, listening-score sync and vocabulary schedule sync against Neon from the deployed site.
-3. Review T-11 interactive A1 implementation: 12 static lesson routes, listening activities, four practice exercises per lesson, A1-specific progress/attempt IDs and separate vocabulary schedules.
-4. Arrange German educator review and learner pilot for A0/A1; add rights-cleared native-speaker audio when available.
+3. Arrange German educator review and learner pilot for A0/A1; add rights-cleared native-speaker audio when available.
 
 ## Not implemented yet
 - Email verification, password reset, refresh/session revocation, rate limiting, consent and account deletion.
