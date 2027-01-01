@@ -152,7 +152,7 @@ export function VocabularyReview({ cards, courseId = "de-DE-a0", levelLabel = "A
     <section className="vocabulary-review-shell" aria-label="German vocabulary review">
       <div className="vocabulary-review-top">
         <div>
-          <p className="eyebrow">A0 · SPACED REVIEW</p>
+          <p className="eyebrow">{levelLabel} · SPACED REVIEW</p>
           <h2>Remember every word.</h2>
           <p>Review a small set of German words and tell Lingura how easily you remembered each one.</p>
         </div>
@@ -170,7 +170,7 @@ export function VocabularyReview({ cards, courseId = "de-DE-a0", levelLabel = "A
           </div>
           <div className="vocabulary-review-track"><span style={{ width: (sessionTotal ? Math.min(100, reviewedGerman.length / sessionTotal * 100) : 0) + "%" }} /></div>
           <article className="vocabulary-flashcard">
-            <div className="vocabulary-flashcard-meta"><span>GERMAN</span><span>{current.pronunciation ?? "A0 vocabulary"}</span></div>
+            <div className="vocabulary-flashcard-meta"><span>GERMAN</span><span>{current.pronunciation ?? levelLabel + " vocabulary"}</span></div>
             <div className="vocabulary-flashcard-word">
               <strong>{current.german}</strong>
               <SpeakButton text={current.german} />
