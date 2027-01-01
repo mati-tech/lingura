@@ -37,6 +37,6 @@ Open findings only; remove each when resolved.
 - Severity: Medium
 - Where: apps/web/src/app/learn/german/
 - Risk: Listening, writing and durable learner progress need further work.
-- Progress: All 12 drafted A0 lessons are playable. Account progress, aggregate listening attempts and vocabulary schedule sync are implemented. T-11 adds 12 A1 lesson routes, browser-generated listening comprehension, four interactive exercises per lesson, A1-specific progress and attempts, and a separate A1 spaced-review schedule. These routes and sync changes are under CI review; A1 content is not educator-reviewed. Listening uses device-generated speech, not native-speaker recordings.
-- Remaining fix: Validate deployed account/progress flows; finish T-11 CI; add rights-cleared audio and writing feedback; complete educator review and learner pilot.
+- Progress: All 12 A0 lessons and all 12 A1 lessons now have static interactive routes. A1 reuses the tested lesson player, browser speech, listening comprehension and spaced-review component. A1 completion, listening attempts and vocabulary schedule use a separate course ID and local schedule key from A0. T-11 merged via PR #25 after lint, typecheck, Vitest, static build and API pytest passed. Listening uses device-generated speech, not native-speaker recordings.
+- Remaining fix: Validate deployed account/progress flows after Pages is enabled; add rights-cleared native-speaker audio and interactive writing feedback; complete educator review and learner pilot.
 - Status: In progress
