@@ -58,7 +58,7 @@ export function LessonPlayer({ lesson, courseId = "de-DE-a0" }: { lesson: Lesson
       }
       const updated = [...new Set([...completed, lesson.id])];
       const [saveResponse, attemptResponse] = await Promise.all([
-        fetch(API_BASE + "/api/v1/learners/me/progress/" + COURSE_ID, {
+        fetch(API_BASE + "/api/v1/learners/me/progress/" + courseId, {
           method: "PUT", headers,
           body: JSON.stringify({ completed_lesson_ids: updated, last_lesson_id: lesson.id }),
         }),
