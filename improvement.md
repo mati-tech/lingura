@@ -14,8 +14,9 @@ Open findings only; remove each when resolved.
 - Severity: High
 - Where: apps/web, apps/api, Pages/Render
 - Risk: Pages cannot run server-side Next.js; API URL, CORS and deep links must be explicit.
-- Fix: Static export, centralized public API URL, base-path tests and strict CORS origins.
-- Status: Open
+- Progress: Frontend remains a static-export-compatible Next.js application. Learner account requests use NEXT_PUBLIC_API_URL at build time and bearer authentication; no secret is exposed to the browser.
+- Remaining fix: Set the API origin at deployment build time, configure exact CORS origins, test static export and deployed API connectivity.
+- Status: In progress
 
 ## IMP-003 — Rights for course media
 - Severity: High
@@ -28,14 +29,14 @@ Open findings only; remove each when resolved.
 - Severity: High
 - Where: apps/api/app/models.py and apps/api/app/learners.py
 - Risk: Accounts, progress and recordings need access controls, retention, deletion and secure authentication.
-- Progress: Learner/progress/attempt schema is merged. T-05b adds Argon2 password hashing, expiring signed access tokens and per-learner ownership checks for progress and attempts. Attempts store aggregate counts, not submitted answer text. API tests cover duplicate accounts, bad credentials, missing tokens and cross-account progress access.
-- Remaining fix: Add email verification, password reset, refresh/session revocation, rate limiting, consent/retention/deletion workflows and production secret management before public launch. Configure HTTPS and JWT_SECRET in the hosting environment.
+- Progress: Learner/progress/attempt schema, Argon2 password hashing, expiring signed access tokens and per-learner ownership checks are implemented. The frontend keeps the bearer token in browser localStorage and sends it only to the configured API origin. Attempts store aggregate counts, not submitted answer text.
+- Remaining fix: Add email verification, password reset, refresh/session revocation, rate limiting, consent/retention/deletion workflows and production secret management before public launch. Assess XSS mitigations and consider an HttpOnly cookie/session architecture if hosting supports it.
 - Status: In progress
 
-## IMP-005 — Lesson player is still a prototype
+## IMP-005 — Lesson player and progress
 - Severity: Medium
 - Where: apps/web/src/app/learn/german/a0/ and apps/web/src/lib/
-- Risk: Listening, writing and persistent learner progress are not yet implemented.
-- Progress: All 12 drafted A0 lessons are playable through the shared static lesson route and reusable exercise player. Activities include multiple-choice, text-entry, matching and sentence-order.
-- Remaining fix: Add genuine listening and writing activities; connect the authenticated progress API to the learner interface; complete educator review and learner pilot.
+- Risk: Listening, writing and durable learner progress need further work.
+- Progress: All 12 drafted A0 lessons are playable. Account UI and authenticated API progress synchronisation are being implemented in T-05c.
+- Remaining fix: Validate completion sync end-to-end against a deployed API; add genuine listening and writing activities; complete educator review and learner pilot.
 - Status: In progress
