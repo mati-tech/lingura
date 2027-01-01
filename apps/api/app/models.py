@@ -38,6 +38,7 @@ class CourseProgress(Base):
     learner_id: Mapped[str] = mapped_column(String(36), ForeignKey("learners.id", ondelete="CASCADE"), nullable=False, index=True)
     course_id: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
     completed_lesson_ids: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    vocabulary_schedule: Mapped[dict[str, dict]] = mapped_column(JSON, default=dict, nullable=False)
     last_lesson_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
     learner: Mapped[Learner] = relationship(back_populates="progress")
