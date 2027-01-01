@@ -9,16 +9,11 @@ A language-learning platform for English-speaking learners. First course: Standa
 - Content: version-controlled curriculum, separate from application code.
 
 ## Curriculum
-The current German curriculum is a **blueprint**, not a completed lesson library:
-- [Curriculum overview](curriculum/README.md)
-- [A0–C2 level and skill matrix](curriculum/german/level-matrix.md)
-- [German grammar inventory](curriculum/german/grammar-inventory.md)
-- [Vocabulary progression map](curriculum/german/vocabulary-map.md)
-- [Assessment blueprint](curriculum/german/assessment-blueprint.md)
+The German curriculum blueprint is in [curriculum/README.md](curriculum/README.md). The first authored A0/pre-A1 course draft is available at [content/de-DE/en/a0/README.md](content/de-DE/en/a0/README.md). It contains 6 units and 12 lessons plus an assessment/review pack. This content is not yet educator-reviewed or piloted.
 
 ## Run locally
 Web: `cd apps/web && npm install && npm run dev`
 
 API: `cd apps/api && pip install -r requirements.txt && uvicorn app.main:app --reload`
 
-See [AGENT.md](AGENT.md) for workflow, architecture, checks, and backlog. The current release is a foundation plus curriculum specification, not a claim that the full A0–C2 lesson library is already written.
+See [AGENT.md](AGENT.md) for workflow, architecture, checks, and backlog. The current release is a platform foundation, curriculum specification and first authored course draft—not a complete, validated A0–C2 lesson library.
