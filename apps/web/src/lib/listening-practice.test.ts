@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { buildListeningQuestions } from "./listening-practice";
-import { a0FirstLesson } from "@/data/a0-demo-lesson";
-import { a0AdditionalLessons } from "@/data/a0-additional-lessons";
-import { a0FinalLessons } from "@/data/a0-final-lessons";
+import { a0FirstLesson } from "../data/a0-demo-lesson";
+import { a0AdditionalLessons } from "../data/a0-additional-lessons";
+import { a0FinalLessons } from "../data/a0-final-lessons";
 
 const allA0Lessons = [a0FirstLesson, ...a0AdditionalLessons, ...a0FinalLessons];
 
