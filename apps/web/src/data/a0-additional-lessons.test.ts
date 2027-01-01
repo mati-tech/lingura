@@ -5,7 +5,7 @@ import { a0FinalLessons } from "./a0-final-lessons";
 const allAdditionalLessons = [...a0AdditionalLessons, ...a0FinalLessons];
 
 describe("additional A0 lesson content", () => {
-  it("contains five unique, complete lessons", () => {
+  it("contains eleven unique, complete lessons", () => {
     expect(a0AdditionalLessons).toHaveLength(5);
     expect(a0FinalLessons).toHaveLength(6);
     expect(allAdditionalLessons).toHaveLength(11);
@@ -20,7 +20,7 @@ describe("additional A0 lesson content", () => {
   });
 
   it("uses only exercise types supported by the lesson player", () => {
-    for (const lesson of a0AdditionalLessons) {
+    for (const lesson of allAdditionalLessons) {
       for (const exercise of lesson.exercises) {
         expect(["multiple_choice", "text_entry", "matching", "sentence_order"]).toContain(exercise.type);
       }
