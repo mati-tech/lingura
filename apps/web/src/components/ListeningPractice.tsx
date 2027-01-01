@@ -7,9 +7,8 @@ import type { ListeningDialogueLine } from "@/lib/listening-practice";
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/$/, "");
 const TOKEN_KEY = "lingura_access_token";
-const COURSE_ID = "de-DE-a0";
 
-export function ListeningPractice({ dialogue, lessonId }: { dialogue: ListeningDialogueLine[]; lessonId: string }) {
+export function ListeningPractice({ dialogue, lessonId, courseId = "de-DE-a0" }: { dialogue: ListeningDialogueLine[]; lessonId: string; courseId?: string }) {
   const questions = buildListeningQuestions(dialogue);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState("");
@@ -37,7 +36,7 @@ export function ListeningPractice({ dialogue, lessonId }: { dialogue: ListeningD
       return;
     }
     try {
-      const response = await fetch(API_BASE + "/api/v1/learners/me/progress/" + COURSE_ID + "/attempts", {
+      const response = await fetch(API_BASE + "/api/v1/learners/me/progress/" + courseId + "/attempts", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
         body: JSON.stringify({ lesson_id: lessonId, correct_count: correctCount, question_count: questions.length }),
