@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { LessonPlayer } from "@/components/LessonPlayer";
+import { ListeningPractice } from "@/components/ListeningPractice";
+import { SpeakButton } from "@/components/SpeakButton";
 import { a0FirstLesson } from "@/data/a0-demo-lesson";
 
 export default function A0LessonPage() {
@@ -23,22 +25,26 @@ export default function A0LessonPage() {
           <p>{lesson.introduction}</p>
         </section>
         <section className="lesson-section">
-          <p className="eyebrow">02 · READ THE CONVERSATION</p>
+          <p className="eyebrow">02 · LISTENING PRACTICE</p>
+          <ListeningPractice dialogue={lesson.dialogue} />
+        </section>
+        <section className="lesson-section">
+          <p className="eyebrow">03 · READ THE CONVERSATION</p>
           <div className="lesson-dialogue">
             {lesson.dialogue.map((line, index) => (
               <article key={`${line.speaker}-${index}`}>
                 <span>{line.speaker}</span>
-                <div><strong>{line.german}</strong><p>{line.english}</p></div>
+                <div><div className="lesson-speech-line"><strong>{line.german}</strong><SpeakButton text={line.german} /></div><p>{line.english}</p></div>
               </article>
             ))}
           </div>
         </section>
         <section className="lesson-section">
-          <p className="eyebrow">03 · KEY VOCABULARY</p>
+          <p className="eyebrow">04 · KEY VOCABULARY</p>
           <div className="lesson-vocabulary">
             {lesson.vocabulary.map((word) => (
               <article key={word.german}>
-                <div><strong>{word.german}</strong>{word.pronunciation && <small>{word.pronunciation}</small>}</div>
+                <div className="lesson-speech-line"><div><strong>{word.german}</strong>{word.pronunciation && <small>{word.pronunciation}</small>}</div><SpeakButton text={word.german} /></div>
                 <p>{word.english}</p>
                 {word.note && <small>{word.note}</small>}
               </article>
@@ -46,7 +52,7 @@ export default function A0LessonPage() {
           </div>
         </section>
         <section className="lesson-section">
-          <p className="eyebrow">04 · UNDERSTAND THE PATTERNS</p>
+          <p className="eyebrow">05 · UNDERSTAND THE PATTERNS</p>
           <div className="lesson-explanations">
             {lesson.explanation.map((item) => (
               <article key={item.heading}><h2>{item.heading}</h2><p>{item.body}</p></article>
@@ -54,7 +60,7 @@ export default function A0LessonPage() {
           </div>
         </section>
         <section className="lesson-section">
-          <p className="eyebrow">05 · YOUR TURN</p>
+          <p className="eyebrow">06 · YOUR TURN</p>
           <LessonPlayer lesson={lesson} />
         </section>
       </div>
