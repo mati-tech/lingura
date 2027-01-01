@@ -15,7 +15,7 @@ Open findings only; remove each when resolved.
 - Where: apps/web, apps/api, GitHub Pages/Render
 - Risk: Pages cannot run server-side Next.js; API URL, CORS and deep links must be explicit.
 - Progress: Frontend remains a static-export-compatible Next.js application. A dedicated Render API service now exists at https://lingura-api.onrender.com, and CORS is configured for the GitHub Pages origin. A Pages workflow is being added to build with NEXT_PUBLIC_BASE_PATH=/lingura and NEXT_PUBLIC_API_URL set to the API origin.
-- Remaining fix: Complete a successful Render deployment and health check; merge/run the Pages workflow; verify static routes and browser-to-API requests on the live site.
+- Remaining fix: Merge/run the Pages workflow; verify static routes and browser-to-API requests on the live site; test database-backed registration and progress endpoints.
 - Status: In progress
 
 ## IMP-003 — Rights for course media
