@@ -16,7 +16,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | Learner auth and progress API | ✅ | apps/api/app/learners.py; T-05b merged |
 | Learner account and progress sync UI | ✅ | apps/web/src/components/LearnerAccount.tsx; T-05c merged via PR #13 |
 | Lesson completion sync | ✅ | authenticated A0 progress and attempt sync; end-to-end hosting test pending |
-| Browser speech playback | 🟡 | apps/web/src/components/SpeakButton.tsx; T-06a in progress |
+| Browser speech playback | ✅ | apps/web/src/components/SpeakButton.tsx; T-06a merged via PR #14 |
 | Neon hosted database | ❌ | not connected; owner approval required |
 | Render / Pages deployment | ❌ | planned; owner approval required |
 | CI | 🟡 | .github/workflows/ci.yml |
@@ -68,7 +68,7 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-05a | Complete · PR #11 | Learner data foundation. | SQLAlchemy models, constraints, migration and SQLite tests pass. |
 | T-05b | Complete · PR #12 | Registration, login and authenticated learner-progress API. | Argon2, short-lived JWT, per-learner authorization and API tests passed. |
 | T-05c | Complete · PR #13 | Frontend account and progress sync. | Registration/login, account state, progress display and lesson completion sync pass CI. |
-| T-06a | In progress | Browser-based German pronunciation playback. | Dialogue and vocabulary playback works with available de-DE system voices; unsupported browsers get a clear fallback. |
+| T-06a | Complete · PR #14 | Browser-based German pronunciation playback. | Dialogue and vocabulary playback works with available de-DE system voices; unsupported browsers get a clear fallback. |
 | T-06 | Planned | Audio, pronunciation, listening and speaking. | Rights metadata, playback, recording permissions and fallbacks tested. |
 | T-07 | Planned | Reviewed A1–C2 course content releases. | Every level passes the same content and editorial QA gates. |
 | T-08 | Planned | Admin content management, analytics and multi-language onboarding. | Versioned course content manageable; second language needs no platform rewrite. |
