@@ -1,5 +1,6 @@
 import type { LessonExercise } from "./lesson-types";
 
+export type ExerciseAnswer = string | string[];
 export type ExerciseResult = {
   correct: boolean;
   explanation: string;
@@ -11,16 +12,34 @@ function normalizeAnswer(value: string): string {
 
 export function evaluateExercise(
   exercise: LessonExercise,
-  answer: string,
+  answer: ExerciseAnswer,
 ): ExerciseResult {
-  if (exercise.type === "multiple_choice") {
-    const correct = answer === exercise.correctOptionId;
-    return { correct, explanation: exercise.explanation };
+  let correct = false;
+
+  switch (exercise.type) {
+    case "multiple_choice":
+      correct = typeof answer === "string" && answer === exercise.correctOptionId;
+      break;
+    case "text_entry":
+      correct =
+        typeof answer === "string" &&
+        exercise.acceptedAnswers.some(
+          (candidate) => normalizeAnswer(candidate) === normalizeAnswer(answer),
+        );
+      break;
+    case "matching":
+      correct =
+        Array.isArray(answer) &&
+        answer.length === exercise.pairs.length &&
+        exercise.pairs.every((pair, index) => answer[index] === pair.id);
+      break;
+    case "sentence_order":
+      correct =
+        Array.isArray(answer) &&
+        answer.length === exercise.correctOrder.length &&
+        answer.every((tokenId, index) => tokenId === exercise.correctOrder[index]);
+      break;
   }
 
-  const normalized = normalizeAnswer(answer);
-  const correct = exercise.acceptedAnswers.some(
-    (candidate) => normalizeAnswer(candidate) === normalized,
-  );
   return { correct, explanation: exercise.explanation };
 }
