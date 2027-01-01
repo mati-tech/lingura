@@ -138,3 +138,67 @@ def test_authentication_fails_closed_without_a_strong_secret(client, monkeypatch
         json={"email": "new@example.com", "display_name": "New", "password": "correct-horse-42"},
     )
     assert response.status_code == 503
+
+
+
+def test_vocabulary_schedule_is_saved_and_isolated_per_learner(client):
+    first = register(client)
+    second = register(client, "second@example.com")
+    first_headers = {"Authorization": f"Bearer {first['access_token']}"}
+    second_headers = {"Authorization": f"Bearer {second['access_token']}"}
+    schedule = {
+        "Hallo": {"dueAt": 1800000000000, "intervalDays": 1, "repetitions": 1, "ease": 2.5, "updatedAt": 100},
+        "Danke": {"dueAt": 1800000000000, "intervalDays": 3, "repetitions": 2, "ease": 2.65, "updatedAt": 200},
+    }
+
+    saved = client.put(
+        "/api/v1/learners/me/progress/de-DE-a0/vocabulary-schedule",
+        headers=first_headers,
+        json={"schedule": schedule},
+    )
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["schedule"]["Hallo"]["updatedAt"] == 100
+
+    loaded = client.get(
+        "/api/v1/learners/me/progress/de-DE-a0/vocabulary-schedule",
+        headers=first_headers,
+    )
+    assert loaded.status_code == 200
+    assert loaded.json()["schedule"] == schedule
+
+    other = client.get(
+        "/api/v1/learners/me/progress/de-DE-a0/vocabulary-schedule",
+        headers=second_headers,
+    )
+    assert other.status_code == 200
+    assert other.json()["schedule"] == {}
+
+
+def test_vocabulary_schedule_merges_each_word_by_latest_update(client):
+    result = register(client)
+    headers = {"Authorization": f"Bearer {result['access_token']}"}
+    endpoint = "/api/v1/learners/me/progress/de-DE-a0/vocabulary-schedule"
+    first_schedule = {
+        "Hallo": {"dueAt": 1800000000000, "intervalDays": 1, "repetitions": 1, "ease": 2.5, "updatedAt": 100},
+        "Danke": {"dueAt": 1800000000000, "intervalDays": 3, "repetitions": 2, "ease": 2.65, "updatedAt": 200},
+    }
+    second_schedule = {
+        "Hallo": {"dueAt": 1800000100000, "intervalDays": 2, "repetitions": 2, "ease": 2.5, "updatedAt": 300},
+        "Danke": {"dueAt": 1800000050000, "intervalDays": 2, "repetitions": 2, "ease": 2.5, "updatedAt": 150},
+    }
+
+    assert client.put(endpoint, headers=headers, json={"schedule": first_schedule}).status_code == 200
+    merged = client.put(endpoint, headers=headers, json={"schedule": second_schedule})
+    assert merged.status_code == 200, merged.text
+    assert merged.json()["schedule"]["Hallo"]["updatedAt"] == 300
+    assert merged.json()["schedule"]["Danke"]["updatedAt"] == 200
+
+
+def test_vocabulary_schedule_rejects_invalid_review_values(client):
+    result = register(client)
+    response = client.put(
+        "/api/v1/learners/me/progress/de-DE-a0/vocabulary-schedule",
+        headers={"Authorization": f"Bearer {result['access_token']}"},
+        json={"schedule": {"Hallo": {"dueAt": 1800000000000, "intervalDays": 1, "repetitions": 1, "ease": 0.5, "updatedAt": 100}}},
+    )
+    assert response.status_code == 422

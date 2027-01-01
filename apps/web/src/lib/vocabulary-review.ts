@@ -12,9 +12,48 @@ export type ReviewRecord = {
   intervalDays: number;
   repetitions: number;
   ease: number;
+  updatedAt: number;
 };
 
 export type ReviewSchedule = Record<string, ReviewRecord>;
+
+export function normalizeReviewSchedule(value: unknown): ReviewSchedule {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const normalized: ReviewSchedule = {};
+  for (const [word, item] of Object.entries(value)) {
+    if (!word.trim() || !item || typeof item !== "object" || Array.isArray(item)) continue;
+    const record = item as Record<string, unknown>;
+    if (
+      typeof record.dueAt !== "number" ||
+      typeof record.intervalDays !== "number" ||
+      typeof record.repetitions !== "number" ||
+      typeof record.ease !== "number" ||
+      record.dueAt < 0 || record.dueAt > 4102444800000 ||
+      record.intervalDays < 0 || record.intervalDays > 3650 ||
+      record.repetitions < 0 || record.repetitions > 100000 ||
+      record.ease < 1.3 || record.ease > 5
+    ) continue;
+    normalized[word] = {
+      dueAt: record.dueAt,
+      intervalDays: record.intervalDays,
+      repetitions: record.repetitions,
+      ease: record.ease,
+      updatedAt: typeof record.updatedAt === "number" ? record.updatedAt : 0,
+    };
+  }
+  return normalized;
+}
+
+export function mergeReviewSchedules(local: ReviewSchedule, remote: ReviewSchedule): ReviewSchedule {
+  const merged: ReviewSchedule = { ...remote };
+  for (const [word, localRecord] of Object.entries(local)) {
+    const remoteRecord = merged[word];
+    if (!remoteRecord || localRecord.updatedAt >= remoteRecord.updatedAt) {
+      merged[word] = localRecord;
+    }
+  }
+  return merged;
+}
 
 export function getDueVocabulary(
   cards: VocabularyCard[],
@@ -35,7 +74,7 @@ export function scheduleNextReview(
   rating: ReviewRating,
   now: number,
 ): ReviewRecord {
-  const current = previous ?? { dueAt: 0, intervalDays: 0, repetitions: 0, ease: 2.5 };
+  const current = previous ?? { dueAt: 0, intervalDays: 0, repetitions: 0, ease: 2.5, updatedAt: 0 };
   let repetitions = current.repetitions + 1;
   let intervalDays = 1;
   let ease = current.ease;
@@ -54,10 +93,13 @@ export function scheduleNextReview(
     ease += 0.15;
   }
 
+  intervalDays = Math.min(3650, intervalDays);
+
   return {
-    dueAt: now + intervalDays * 24 * 60 * 60 * 1000,
+    dueAt: Math.min(4102444800000, now + intervalDays * 24 * 60 * 60 * 1000),
     intervalDays,
     repetitions,
-    ease,
+    ease: Math.min(5, ease),
+    updatedAt: now,
   };
 }

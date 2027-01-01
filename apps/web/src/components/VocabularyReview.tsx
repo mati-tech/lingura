@@ -2,20 +2,35 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { SpeakButton } from "@/components/SpeakButton";
-import { getDueVocabulary, scheduleNextReview } from "@/lib/vocabulary-review";
+import {
+  getDueVocabulary,
+  mergeReviewSchedules,
+  normalizeReviewSchedule,
+  scheduleNextReview,
+} from "@/lib/vocabulary-review";
 import type { ReviewRating, ReviewSchedule, VocabularyCard } from "@/lib/vocabulary-review";
 
 const STORAGE_KEY = "lingura_a0_vocabulary_schedule_v1";
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/$/, "");
+const TOKEN_KEY = "lingura_access_token";
+const COURSE_ID = "de-DE-a0";
+const SCHEDULE_ENDPOINT = "/api/v1/learners/me/progress/" + COURSE_ID + "/vocabulary-schedule";
 
 function readSchedule(): ReviewSchedule {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return {};
-    const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
-    return parsed as ReviewSchedule;
+    return raw ? normalizeReviewSchedule(JSON.parse(raw)) : {};
   } catch {
     return {};
+  }
+}
+
+function writeSchedule(schedule: ReviewSchedule) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(schedule));
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -27,12 +42,53 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
   const [sessionTotal, setSessionTotal] = useState(0);
   const [ready, setReady] = useState(false);
   const [storageMessage, setStorageMessage] = useState("");
+  const [syncing, setSyncing] = useState(false);
 
   useEffect(() => {
-    const saved = readSchedule();
-    setSchedule(saved);
-    setSessionTotal(getDueVocabulary(cards, saved, Date.now()).length);
-    setReady(true);
+    let cancelled = false;
+
+    async function loadSchedule() {
+      const local = readSchedule();
+      let resolved = local;
+      const token = window.localStorage.getItem(TOKEN_KEY);
+
+      if (token && API_BASE) {
+        try {
+          const response = await fetch(API_BASE + SCHEDULE_ENDPOINT, {
+            headers: { Authorization: "Bearer " + token },
+          });
+          if (!response.ok) throw new Error("Cloud schedule is unavailable.");
+          const remoteData = await response.json() as { schedule?: unknown };
+          const remote = normalizeReviewSchedule(remoteData.schedule);
+          resolved = mergeReviewSchedules(local, remote);
+
+          if (Object.keys(local).length > 0) {
+            const saveResponse = await fetch(API_BASE + SCHEDULE_ENDPOINT, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+              body: JSON.stringify({ schedule: resolved }),
+            });
+            if (!saveResponse.ok) throw new Error("Local reviews could not be merged with your account.");
+            const savedData = await saveResponse.json() as { schedule?: unknown };
+            resolved = mergeReviewSchedules(resolved, normalizeReviewSchedule(savedData.schedule));
+          }
+          if (!cancelled) setStorageMessage("Your review schedule is connected to your Lingura account.");
+        } catch {
+          if (!cancelled) setStorageMessage("Cloud sync is unavailable. Your saved reviews on this device are still available.");
+        }
+      } else if (!cancelled) {
+        setStorageMessage("Your review schedule is saved on this device. Sign in and connect the API to sync it.");
+      }
+
+      if (cancelled) return;
+      setSchedule(resolved);
+      setSessionTotal(getDueVocabulary(cards, resolved, Date.now()).length);
+      writeSchedule(resolved);
+      setReady(true);
+    }
+
+    void loadSchedule();
+    return () => { cancelled = true; };
   }, [cards]);
 
   const dueCards = useMemo(
@@ -40,6 +96,27 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
     [cards, schedule, reviewedGerman, includeAll],
   );
   const current = dueCards[0];
+
+  async function syncSchedule(updated: ReviewSchedule, token: string) {
+    setSyncing(true);
+    try {
+      const response = await fetch(API_BASE + SCHEDULE_ENDPOINT, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        body: JSON.stringify({ schedule: updated }),
+      });
+      if (!response.ok) throw new Error("The account could not save your review schedule.");
+      const data = await response.json() as { schedule?: unknown };
+      const merged = mergeReviewSchedules(updated, normalizeReviewSchedule(data.schedule));
+      setSchedule((currentSchedule) => mergeReviewSchedules(currentSchedule, merged));
+      writeSchedule(merged);
+      setStorageMessage("Your review schedule is saved to your Lingura account.");
+    } catch {
+      setStorageMessage("Cloud sync failed. Your review schedule remains saved on this device.");
+    } finally {
+      setSyncing(false);
+    }
+  }
 
   function startFullReview() {
     setReviewedGerman([]);
@@ -55,17 +132,18 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
       [current.german]: scheduleNextReview(schedule[current.german], rating, Date.now()),
     };
     setSchedule(updated);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      setStorageMessage("Your review schedule is saved on this device.");
-    } catch {
+    if (!writeSchedule(updated)) {
       setStorageMessage("This browser could not save your schedule. Your current session will continue.");
+    }
+    const token = window.localStorage.getItem(TOKEN_KEY);
+    if (token && API_BASE) {
+      void syncSchedule(updated, token);
+    } else {
+      setStorageMessage("Your review schedule is saved on this device.");
     }
     setReviewedGerman((previous) => [...previous, current.german]);
     setShowAnswer(false);
   }
-
-
 
   if (!ready) {
     return <div className="vocabulary-review-shell"><p>Preparing your vocabulary review…</p></div>;
@@ -112,10 +190,10 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
             <div className="vocabulary-rating" aria-label="How well did you remember this word?">
               <p>How well did you remember it?</p>
               <div>
-                <button type="button" className="rating-again" onClick={() => rateCard("again")}><strong>Again</strong><span>10 min</span></button>
-                <button type="button" className="rating-hard" onClick={() => rateCard("hard")}><strong>Hard</strong><span>1 day+</span></button>
-                <button type="button" className="rating-good" onClick={() => rateCard("good")}><strong>Good</strong><span>1–3 days+</span></button>
-                <button type="button" className="rating-easy" onClick={() => rateCard("easy")}><strong>Easy</strong><span>4 days+</span></button>
+                <button type="button" className="rating-again" disabled={syncing} onClick={() => rateCard("again")}><strong>Again</strong><span>10 min</span></button>
+                <button type="button" className="rating-hard" disabled={syncing} onClick={() => rateCard("hard")}><strong>Hard</strong><span>1 day+</span></button>
+                <button type="button" className="rating-good" disabled={syncing} onClick={() => rateCard("good")}><strong>Good</strong><span>1–3 days+</span></button>
+                <button type="button" className="rating-easy" disabled={syncing} onClick={() => rateCard("easy")}><strong>Easy</strong><span>4 days+</span></button>
               </div>
             </div>
           )}
@@ -130,7 +208,7 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
       )}
 
       {storageMessage && <p className="vocabulary-storage-message" role="status">{storageMessage}</p>}
-      <p className="vocabulary-review-footnote">Your schedule is stored in this browser on this device. It is not yet synchronised with your Lingura account.</p>
+      <p className="vocabulary-review-footnote">When signed in with the API configured, your schedule syncs to your learner account. Otherwise it remains on this device.</p>
     </section>
   );
 }

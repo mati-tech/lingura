@@ -7,7 +7,7 @@ import jwt
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import InvalidTokenError
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from pwdlib import PasswordHash
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -59,6 +59,33 @@ class ProgressResponse(BaseModel):
     course_id: str
     completed_lesson_ids: list[str]
     last_lesson_id: str | None
+    updated_at: datetime
+
+
+class VocabularyReviewRecord(BaseModel):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+    due_at: int = Field(alias="dueAt", ge=0, le=4102444800000)
+    interval_days: float = Field(alias="intervalDays", ge=0, le=3650)
+    repetitions: int = Field(ge=0, le=100000)
+    ease: float = Field(ge=1.3, le=5.0)
+    updated_at: int = Field(default=0, alias="updatedAt", ge=0, le=4102444800000)
+
+
+class VocabularyScheduleRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    schedule: dict[str, VocabularyReviewRecord] = Field(default_factory=dict, max_length=1000)
+
+    @field_validator("schedule")
+    @classmethod
+    def validate_vocabulary_keys(cls, schedule: dict[str, VocabularyReviewRecord]) -> dict[str, VocabularyReviewRecord]:
+        if any(not word.strip() or len(word) > 120 for word in schedule):
+            raise ValueError("Vocabulary keys must contain between 1 and 120 characters.")
+        return schedule
+
+
+class VocabularyScheduleResponse(BaseModel):
+    course_id: str
+    schedule: dict[str, VocabularyReviewRecord]
     updated_at: datetime
 
 
@@ -212,6 +239,73 @@ def save_progress(course_id: str, payload: ProgressRequest, learner: CurrentLear
     db.commit()
     db.refresh(progress)
     return ProgressResponse.model_validate(progress)
+
+
+@router.get(
+    "/learners/me/progress/{course_id}/vocabulary-schedule",
+    response_model=VocabularyScheduleResponse,
+)
+def get_vocabulary_schedule(course_id: str, learner: CurrentLearner, db: Database) -> VocabularyScheduleResponse:
+    if not course_id or len(course_id) > 100:
+        raise HTTPException(status_code=422, detail="Invalid course identifier.")
+    progress = db.scalar(
+        select(CourseProgress).where(
+            CourseProgress.learner_id == learner.id,
+            CourseProgress.course_id == course_id,
+        )
+    )
+    return VocabularyScheduleResponse(
+        course_id=course_id,
+        schedule=progress.vocabulary_schedule if progress else {},
+        updated_at=progress.updated_at if progress else datetime.now(timezone.utc),
+    )
+
+
+@router.put(
+    "/learners/me/progress/{course_id}/vocabulary-schedule",
+    response_model=VocabularyScheduleResponse,
+)
+def save_vocabulary_schedule(
+    course_id: str,
+    payload: VocabularyScheduleRequest,
+    learner: CurrentLearner,
+    db: Database,
+) -> VocabularyScheduleResponse:
+    if not course_id or len(course_id) > 100:
+        raise HTTPException(status_code=422, detail="Invalid course identifier.")
+    progress = db.scalar(
+        select(CourseProgress).where(
+            CourseProgress.learner_id == learner.id,
+            CourseProgress.course_id == course_id,
+        )
+    )
+    incoming = {
+        word: record.model_dump(by_alias=True)
+        for word, record in payload.schedule.items()
+    }
+    if progress is None:
+        progress = CourseProgress(
+            learner_id=learner.id,
+            course_id=course_id,
+            completed_lesson_ids=[],
+            last_lesson_id=None,
+            vocabulary_schedule=incoming,
+        )
+        db.add(progress)
+    else:
+        merged = dict(progress.vocabulary_schedule or {})
+        for word, record in incoming.items():
+            previous = merged.get(word)
+            if previous is None or int(record.get("updatedAt", 0)) >= int(previous.get("updatedAt", 0)):
+                merged[word] = record
+        progress.vocabulary_schedule = merged
+    db.commit()
+    db.refresh(progress)
+    return VocabularyScheduleResponse(
+        course_id=course_id,
+        schedule=progress.vocabulary_schedule,
+        updated_at=progress.updated_at,
+    )
 
 
 @router.post(

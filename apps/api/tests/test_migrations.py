@@ -11,6 +11,7 @@ def test_initial_migration_upgrades_and_downgrades(tmp_path, monkeypatch):
     command.upgrade(config, "head")
     engine = create_engine(f"sqlite:///{database_file}")
     assert {"learners", "course_progress", "lesson_attempts", "alembic_version"}.issubset(set(inspect(engine).get_table_names()))
+    assert "vocabulary_schedule" in {column["name"] for column in inspect(engine).get_columns("course_progress")}
     engine.dispose()
 
     command.downgrade(config, "base")
