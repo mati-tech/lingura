@@ -1,5 +1,16 @@
 # Lingura
 
-A comprehensive language-learning platform for English-speaking learners. The first course is Standard German (Germany), planned from CEFR pre-A1/A0 through C2.
+A language-learning platform for English-speaking learners. First course: Standard German (Germany), from internal A0/pre-A1 to CEFR C2.
 
-The repository is being bootstrapped from the project master plan. See `AGENT.md`, `PROJECT_STATUS.md`, and `improvement.md` for the working agreement and current state.
+## Stack
+- Frontend: Next.js + TypeScript, statically exported for GitHub Pages.
+- Backend: FastAPI, intended for Render.
+- Database: Neon PostgreSQL (not connected yet).
+- Content: version-controlled curriculum, separate from application code.
+
+## Run locally
+Web: `cd apps/web && npm install && npm run dev`
+
+API: `cd apps/api && pip install -r requirements.txt && uvicorn app.main:app --reload`
+
+See [AGENT.md](AGENT.md) for workflow, architecture, checks, and backlog. The current release is a foundation, not a claim that the full A0–C2 lesson library is already written.
