@@ -53,7 +53,7 @@ export function VocabularyReview({ cards, courseId = "de-DE-a0", levelLabel = "A
 
       if (token && API_BASE) {
         try {
-          const response = await fetch(API_BASE + SCHEDULE_ENDPOINT, {
+          const response = await fetch(API_BASE + scheduleEndpoint, {
             headers: { Authorization: "Bearer " + token },
           });
           if (!response.ok) throw new Error("Cloud schedule is unavailable.");
@@ -62,7 +62,7 @@ export function VocabularyReview({ cards, courseId = "de-DE-a0", levelLabel = "A
           resolved = mergeReviewSchedules(local, remote);
 
           if (Object.keys(local).length > 0) {
-            const saveResponse = await fetch(API_BASE + SCHEDULE_ENDPOINT, {
+            const saveResponse = await fetch(API_BASE + scheduleEndpoint, {
               method: "PUT",
               headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
               body: JSON.stringify({ schedule: resolved }),
@@ -99,7 +99,7 @@ export function VocabularyReview({ cards, courseId = "de-DE-a0", levelLabel = "A
   async function syncSchedule(updated: ReviewSchedule, token: string) {
     setSyncing(true);
     try {
-      const response = await fetch(API_BASE + SCHEDULE_ENDPOINT, {
+      const response = await fetch(API_BASE + scheduleEndpoint, {
         method: "PUT",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
         body: JSON.stringify({ schedule: updated }),
@@ -201,7 +201,7 @@ export function VocabularyReview({ cards, courseId = "de-DE-a0", levelLabel = "A
         <div className="vocabulary-review-complete" aria-live="polite">
           <div className="vocabulary-review-check">✓</div>
           <h3>{reviewedGerman.length ? "Review session complete" : "You're all caught up!"}</h3>
-          <p>{reviewedGerman.length ? "You reviewed " + reviewedGerman.length + " words. Your next reviews will appear when they are due." : "There are no words due right now. You can still practise the full {levelLabel} vocabulary set."}</p>
+          <p>{reviewedGerman.length ? "You reviewed " + reviewedGerman.length + " words. Your next reviews will appear when they are due." : "There are no words due right now. You can still practise the full " + levelLabel + " vocabulary set."}</p>
           <button type="button" className="lesson-primary" onClick={startFullReview}>Study all {cards.length} words</button>
         </div>
       )}
