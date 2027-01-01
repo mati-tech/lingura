@@ -8,4 +8,4 @@
 - T-05a learner-data persistence foundation merged via PR #11; CI run 53143982794 passed.
 - T-05b learner authentication and progress API merged via PR #12; API pytest and frontend lint, typecheck, Vitest and static build passed in CI run 53146367125.
 - T-05c learner account and progress sync merged via PR #13; API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53148902591.
-- T-06a implementation on feat/T-06a-german-speech-playback: browser-based German speech playback controls for lesson dialogue and vocabulary, with device-voice fallback and accessible controls; CI validation pending.
+- T-06a browser-based German pronunciation playback merged via PR #14; API pytest, frontend lint, typecheck, Vitest and production build passed in CI run 53151992259.
