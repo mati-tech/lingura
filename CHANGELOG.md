@@ -13,6 +13,6 @@
 - T-06c listening-result account sync merged via PR #17; aggregate listening attempts save to the authenticated learner API without transmitting submitted answers. API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53156677685.
 - T-07a vocabulary review merged via PR #19; flashcards, Again/Hard/Good/Easy ratings and device-local spaced-repetition scheduling cover vocabulary from all 12 A0 lessons.
 - T-07b vocabulary schedule account sync merged via PR #20; authenticated GET/PUT API, per-word timestamp merging, frontend cloud load/save and Alembic migration. API pytest, migration upgrade/downgrade, frontend lint, typecheck, Vitest and static production build passed in CI run 53158410504.
-- T-09a production database provisioned and schema applied in Neon; Render API service and server-side environment configured. API deployment is pending health verification.
+- T-09a production database provisioned and schema applied in Neon; Render API service deployed successfully, with Render health probes returning HTTP 200. Database-backed learner-flow smoke tests remain.
 - Render build dependency correction merged via PR #22: psycopg binary extra pinned to available release 3.2.10 after Render confirmed 3.2.9 was unavailable.
 - T-09b GitHub Pages static-export deployment workflow is being added; it injects the public API origin at build time and publishes apps/web/out.
