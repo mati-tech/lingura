@@ -1,6 +1,6 @@
 # Project Status
 
-**Overall:** Platform foundation and German curriculum blueprint merged; all 12 drafted A0 lessons playable; learner accounts and progress sync UI merged; browser-based German pronunciation playback merged  
+**Overall:** Platform foundation and German curriculum blueprint merged; all 12 drafted A0 lessons playable; learner accounts and progress sync UI merged; browser-based German pronunciation playback merged; listening-comprehension prototype in progress  
 **Product:** Lingura — language learning through English  
 **First course:** Standard German (Germany), A0/pre-A1 through C2
 
@@ -21,7 +21,7 @@
 
 ## Not implemented yet
 - Email verification, password reset, refresh/session revocation, rate limiting, consent and account deletion.
-- Native-speaker recorded audio, listening comprehension, speaking/recording and writing feedback.
+- Native-speaker recorded audio, speaking/recording and writing feedback. Listening activities currently use device-generated speech, not recorded voices.
 - Educator review and beginner pilot of A0; complete authored lessons across A1–C2.
 - Admin content management, analytics and multi-language onboarding.
 - Neon hosted database provisioning/connection and GitHub Pages/Render production deployment.
