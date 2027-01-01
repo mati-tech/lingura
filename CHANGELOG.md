@@ -13,4 +13,3 @@
 - T-06c listening-result account sync merged via PR #17; aggregate listening attempts save to the authenticated learner API without transmitting submitted answers. API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53156677685.
 - T-07a vocabulary review merged via PR #19; flashcards, Again/Hard/Good/Easy ratings and device-local spaced-repetition scheduling cover vocabulary from all 12 A0 lessons.
 - T-07b implementation on feat/T-07b-vocabulary-account-sync: authenticated vocabulary-schedule GET/PUT API, per-word timestamp merging, frontend cloud load/save and Alembic migration.
-- T-07a implementation on feat/T-07a-vocabulary-review: A0 flashcards, Again/Hard/Good/Easy ratings and local spaced-repetition scheduling for vocabulary from all 12 lessons.
