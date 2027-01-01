@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { germanLevels, learningAreas } from "@/data/german-curriculum";
+import { LearnerAccount } from "@/components/LearnerAccount";
 
 const tones = ["mint", "blue", "violet", "amber", "rose", "cyan", "ink"];
 
@@ -15,7 +16,7 @@ export default function Home() {
         <div className="course"><small>YOUR COURSE</small><p>🇩🇪　<strong>German</strong><br/><span>　　 English explanations</span></p></div>
       </aside>
       <section className="main">
-        <header><span>My learning　/　German</span><label>✦ Your journey starts here　 <b>M</b></label></header>
+        <header><span>My learning　/　German</span><LearnerAccount /></header>
         <div className="content">
           <section className="hero" id="journey">
             <div>
