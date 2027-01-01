@@ -17,11 +17,11 @@ The A0 course overview is available at /learn/german/a0/course. It lists all 6 u
 The reusable lesson player supports multiple-choice, text-entry, matching and sentence-order exercises, with immediate feedback and a completion score. German dialogue and vocabulary playback, listening-comprehension activities and spaced vocabulary review are included. Speech playback currently uses the learner's browser voice; it is not a native-speaker recording.
 
 ## Learner accounts
-Learners can register and sign in. The API stores course completion, aggregate lesson/listening scores and vocabulary review schedules. Passwords are hashed; the frontend stores a short-lived bearer token in browser localStorage. Do not reuse passwords from other services. The live API and Pages deployment are being verified; cross-device sync should be considered pending until the production smoke tests pass.
+Learners can register and sign in. The API stores course completion, aggregate lesson/listening scores and vocabulary review schedules. Passwords are hashed; the frontend stores a short-lived bearer token in browser localStorage. Do not reuse passwords from other services. The Render API is deployed and its health endpoint has returned HTTP 200. The Pages publish and database-backed account smoke tests are still pending; treat cross-device sync as unverified until those tests pass.
 
 ## Production deployment
 - Frontend target: https://mati-tech.github.io/lingura/
-- API: https://lingura-api.onrender.com
+- API: https://lingura-api.onrender.com (deployed; health endpoint verified)
 - Database: dedicated Neon project lingura, production branch.
 - GitHub Pages build uses NEXT_PUBLIC_BASE_PATH=/lingura and NEXT_PUBLIC_API_URL=https://lingura-api.onrender.com. The Pages workflow is being added.
 - The API's JWT_SECRET and database connection are stored as Render environment secrets; never commit them.
