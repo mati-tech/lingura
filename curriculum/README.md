@@ -2,7 +2,7 @@
 
 **Course:** Standard German (Germany), taught through English  
 **Scope:** Internal A0/pre-A1 bridge plus CEFR A1, A2, B1, B2, C1 and C2  
-**Status:** Blueprint; A0 authored draft is maintained separately
+**Status:** Blueprint; A0 and A1 authored drafts are maintained separately
 
 ## How to use this specification
 
@@ -10,7 +10,7 @@
 2. Use [the grammar inventory](german/grammar-inventory.md) as a coverage register, not as a rule that every grammar item must be taught in isolation.
 3. Use [the vocabulary map](german/vocabulary-map.md) for thematic progression, communicative functions, lexical depth and review design.
 4. Use [the assessment blueprint](german/assessment-blueprint.md) to design evidence of communicative ability and level-readiness.
-5. The first authored course draft is in [A0/pre-A1 course](../content/de-DE/en/a0/README.md).
+5. The authored course drafts are [A0/pre-A1](../content/de-DE/en/a0/README.md) and [A1](../content/de-DE/en/a1/README.md).
 6. Author lessons only after objectives, prerequisites, examples, practice and answer explanations are defined.
 7. Record content provenance and review status for every published asset.
 
