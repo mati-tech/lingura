@@ -5,18 +5,19 @@ import { useEffect, useState } from "react";
 type SpeakButtonProps = { text: string };
 
 export function SpeakButton({ text }: SpeakButtonProps) {
-  const [available, setAvailable] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const [unsupported, setUnsupported] = useState(false);
 
-  useEffect(() => {
-    setAvailable("speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
-    return () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    };
+  useEffect(() => () => {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   }, []);
 
   function toggleSpeech() {
-    if (!available) return;
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      setUnsupported(true);
+      return;
+    }
+    setUnsupported(false);
     if (speaking) {
       window.speechSynthesis.cancel();
       setSpeaking(false);
@@ -38,8 +39,8 @@ export function SpeakButton({ text }: SpeakButtonProps) {
     window.speechSynthesis.speak(utterance);
   }
 
-  if (!available) {
-    return <span className="speech-unavailable" title="Speech playback is not supported by this browser">Audio unavailable</span>;
+  if (unsupported) {
+    return <span className="speech-unavailable" role="status">Audio unavailable in this browser</span>;
   }
 
   return (
