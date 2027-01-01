@@ -37,6 +37,6 @@ Open findings only; remove each when resolved.
 - Severity: Medium
 - Where: apps/web/src/app/learn/german/a0/ and apps/web/src/lib/
 - Risk: Listening, writing and durable learner progress need further work.
-- Progress: All 12 drafted A0 lessons are playable. Account UI and authenticated API progress synchronisation are being implemented in T-05c.
+- Progress: All 12 drafted A0 lessons are playable. T-05c account UI and authenticated API progress synchronisation are merged; deployed end-to-end verification is still pending. T-06a adds browser speech playback for dialogue and vocabulary.
 - Remaining fix: Validate completion sync end-to-end against a deployed API; add genuine listening and writing activities; complete educator review and learner pilot.
 - Status: In progress
