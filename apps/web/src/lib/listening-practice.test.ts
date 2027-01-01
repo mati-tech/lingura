@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { buildListeningQuestions } from "./listening-practice";
+import { a0FirstLesson } from "@/data/a0-demo-lesson";
+import { a0AdditionalLessons } from "@/data/a0-additional-lessons";
+import { a0FinalLessons } from "@/data/a0-final-lessons";
+
+const allA0Lessons = [a0FirstLesson, ...a0AdditionalLessons, ...a0FinalLessons];
 
 const dialogue = [
   { speaker: "Mia", german: "Guten Morgen!", english: "Good morning!" },
@@ -31,6 +36,17 @@ describe("buildListeningQuestions", () => {
       expect(question.options.length).toBeLessThanOrEqual(3);
       expect(new Set(question.options.map((option) => option.label)).size).toBe(question.options.length);
     });
+  });
+
+  it("provides a listening question for every dialogue line in all twelve A0 lessons", () => {
+    expect(allA0Lessons).toHaveLength(12);
+    for (const lesson of allA0Lessons) {
+      const questions = buildListeningQuestions(lesson.dialogue);
+      expect(questions).toHaveLength(lesson.dialogue.length);
+      questions.forEach((question) => {
+        expect(question.options.some((option) => option.id === question.correctOptionId)).toBe(true);
+      });
+    }
   });
 
   it("handles a dialogue with only one line", () => {
