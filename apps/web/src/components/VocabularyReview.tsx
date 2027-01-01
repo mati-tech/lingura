@@ -65,12 +65,7 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
     setShowAnswer(false);
   }
 
-  function restartDueReview() {
-    setReviewedGerman([]);
-    setShowAnswer(false);
-    setIncludeAll(false);
-    setSessionTotal(getDueVocabulary(cards, schedule, Date.now()).length);
-  }
+
 
   if (!ready) {
     return <div className="vocabulary-review-shell"><p>Preparing your vocabulary review…</p></div>;
