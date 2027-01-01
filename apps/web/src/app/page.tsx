@@ -22,7 +22,7 @@ export default function Home() {
               <small>✦　YOUR LANGUAGE JOURNEY</small>
               <h1>German, from <i>the very beginning.</i></h1>
               <p>A structured path from your first German words to confident, nuanced communication — with every lesson explained in English.</p>
-              <Link className="button" href="/learn/german/a0">Start your first lesson　→</Link>
+              <Link className="button" href="/learn/german/a0/course">Explore the A0 course　→</Link>
             </div>
             <div className="word-card"><small>WORT DES TAGES</small><strong>die Sprache</strong><span>/ˈʃpʁaːxə/</span><p>language · speech</p><hr/>⌁　Listen to pronunciation</div>
           </section>
@@ -34,7 +34,7 @@ export default function Home() {
                   <div className="cardtop"><b className={tones[index]}>{level.cefr}</b><small>0{index + 1}</small></div>
                   <h3>{level.title}</h3><label>{level.stage}</label><p>{level.description}</p>
                   <ul>{level.focus.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul>
-                  {level.id === "a0" ? <Link href="/learn/german/a0">Start first lesson　↗</Link> : <a href="#skills">View learning goals　↗</a>}
+                  {level.id === "a0" ? <Link href="/learn/german/a0/course">Open A0 course　↗</Link> : <a href="#skills">View learning goals　↗</a>}
                 </article>
               ))}
             </div>
