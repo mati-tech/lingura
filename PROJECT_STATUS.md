@@ -20,12 +20,15 @@
 
 - **T-06c — Listening-result account sync:** saves aggregate listening scores through the existing authenticated lesson-attempt endpoint. No answer text is sent; guests are prompted to sign in. Merged via PR #17; API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53156677685.
 
+## Completed recently
+- **T-07a — A0 vocabulary review:** spaced-review loop using the unique vocabulary from all 12 A0 lessons. Learners reveal meanings, rate recall (Again/Hard/Good/Easy), and receive a next-review interval. Merged via PR #19; API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53157487111. Initial schedule was device-local.
+
 ## In progress
-- **T-07a — A0 vocabulary review:** a spaced-review loop using the unique vocabulary from all 12 A0 lessons. Learners reveal meanings, rate recall (Again/Hard/Good/Easy), and receive a next-review interval. Scheduling is stored in this browser only; account sync is not included in this milestone.
+- **T-07b — Vocabulary schedule account sync:** adds a JSON schedule field and Alembic migration to course progress, authenticated GET/PUT endpoints, per-word last-update merging, and frontend load/save sync. The migration is code-only until hosted database migration is explicitly approved.
 
 ## Not implemented yet
 - Email verification, password reset, refresh/session revocation, rate limiting, consent and account deletion.
-- Native-speaker recorded audio, speaking/recording and writing feedback. Vocabulary review is currently device-local and is not synchronised across devices. Listening activities currently use device-generated speech, not recorded voices. Completed listening scores are saved through the existing learner attempt API; cloud sync still requires the hosted API and database to be configured.
+- Native-speaker recorded audio, speaking/recording and writing feedback. Vocabulary schedule sync is implemented in T-07b but requires the hosted API and database migration to be deployed before cross-device use. Listening activities currently use device-generated speech, not recorded voices. Completed listening scores are saved through the existing learner attempt API; cloud sync still requires the hosted API and database to be configured.
 - Educator review and beginner pilot of A0; complete authored lessons across A1–C2.
 - Admin content management, analytics and multi-language onboarding.
 - Neon hosted database provisioning/connection and GitHub Pages/Render production deployment.
@@ -34,7 +37,7 @@
 - POST /api/v1/auth/register and POST /api/v1/auth/login return a bearer access token and learner profile.
 - GET /api/v1/auth/me returns the authenticated learner.
 - GET and PUT /api/v1/learners/me/progress/{course_id} read and save that learner's course progress.
-- POST /api/v1/learners/me/progress/{course_id}/attempts stores aggregate correct/question counts only; submitted answers are not stored.
+- POST /api/v1/learners/me/progress/{course_id}/attempts stores aggregate correct/question counts only; submitted answers are not stored.\n- GET/PUT /api/v1/learners/me/progress/{course_id}/vocabulary-schedule reads and merges per-word review schedules for the authenticated learner.
 - Set JWT_SECRET to a random secret of at least 32 characters. Tokens expire after 20 minutes by default (configurable up to 60 minutes).
 - Frontend expects NEXT_PUBLIC_API_URL to contain the deployed API origin; no API origin is committed to browser source.
 
