@@ -13,6 +13,7 @@ The current German curriculum is a **blueprint**, not a completed lesson library
 - [Curriculum overview](curriculum/README.md)
 - [A0–C2 level and skill matrix](curriculum/german/level-matrix.md)
 - [German grammar inventory](curriculum/german/grammar-inventory.md)
+- [Vocabulary progression map](curriculum/german/vocabulary-map.md)
 - [Assessment blueprint](curriculum/german/assessment-blueprint.md)
 
 ## Run locally
