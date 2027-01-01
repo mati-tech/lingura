@@ -1,6 +1,6 @@
 # Project Status
 
-**Overall:** Platform foundation and German curriculum blueprint merged; all 12 drafted A0 lessons playable; learner accounts and progress sync UI merged; first browser-based pronunciation controls in progress  
+**Overall:** Platform foundation and German curriculum blueprint merged; all 12 drafted A0 lessons playable; learner accounts and progress sync UI merged; browser-based German pronunciation playback merged  
 **Product:** Lingura — language learning through English  
 **First course:** Standard German (Germany), A0/pre-A1 through C2
 
@@ -13,8 +13,11 @@
 - **T-05b — Learner authentication and progress API:** registration, login, Argon2 password hashing, short-lived JWTs, learner profile, per-learner course-progress read/write and aggregate lesson-attempt endpoints. Merged via PR #12; API and web CI run 53146367125 passed.
 - **T-05c — Frontend account and progress sync:** registration/login panel, current learner state and saved A0 progress; lesson completion writes progress and aggregate attempt scores to the authenticated API. Merged via PR #13; API pytest, frontend lint, typecheck, Vitest and production build all passed in CI run 53148902591.
 
+## Completed recently
+- **T-06a — Browser-based German speech playback:** reusable client-side playback control for every A0 dialogue line and vocabulary item. Uses an available German system voice through the browser Speech Synthesis API; no paid service or external audio asset is required. Merged via PR #14; API pytest, frontend lint, typecheck, Vitest and production build passed in CI run 53151992259.
+
 ## In progress
-- **T-06a — Browser-based German speech playback:** reusable client-side playback control for every A0 dialogue line and vocabulary item. Uses a locally available German system voice through the browser Speech Synthesis API; no paid service or external audio asset is required. Native recorded audio, listening comprehension and speaking assessment remain future work.
+- No active implementation milestone. The next planned product work is recorded native-speaker audio and listening-comprehension activities, after educator review and rights checks.
 
 ## Not implemented yet
 - Email verification, password reset, refresh/session revocation, rate limiting, consent and account deletion.
