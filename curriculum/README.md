@@ -2,7 +2,7 @@
 
 **Course:** Standard German (Germany), taught through English  
 **Scope:** Internal A0/pre-A1 bridge plus CEFR A1, A2, B1, B2, C1 and C2  
-**Status:** Blueprint; not yet a set of authored lessons
+**Status:** Blueprint; A0 authored draft is maintained separately
 
 ## How to use this specification
 
@@ -10,8 +10,9 @@
 2. Use [the grammar inventory](german/grammar-inventory.md) as a coverage register, not as a rule that every grammar item must be taught in isolation.
 3. Use [the vocabulary map](german/vocabulary-map.md) for thematic progression, communicative functions, lexical depth and review design.
 4. Use [the assessment blueprint](german/assessment-blueprint.md) to design evidence of communicative ability and level-readiness.
-5. Author lessons only after objectives, prerequisites, examples, practice and answer explanations are defined.
-6. Record content provenance and review status for every published asset.
+5. The first authored course draft is in [A0/pre-A1 course](../content/de-DE/en/a0/README.md).
+6. Author lessons only after objectives, prerequisites, examples, practice and answer explanations are defined.
+7. Record content provenance and review status for every published asset.
 
 ## Instructional principles
 
@@ -31,7 +32,3 @@ This specification defines planned coverage. It does **not** mean any level is a
 ## Source and alignment note
 
 The CEFR is used as a broad communicative progression framework. Outcomes in this project are original paraphrases and instructional design decisions, not copied descriptor lists or claims of official exam alignment. No official vocabulary-count quota is assumed.
-
-## Release sequencing
-
-The matrix, grammar inventory, vocabulary map and assessment blueprint are planning artefacts. Each lesson release must link back to its intended outcomes and identify prerequisites, receptive and productive practice, answer explanations, media provenance and review status. Do not infer course completion from the existence of a curriculum row or a lesson file. T-03's A0 course is maintained as a separate authored content package.
