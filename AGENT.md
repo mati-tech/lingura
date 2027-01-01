@@ -17,7 +17,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | Learner account and progress sync UI | ✅ | apps/web/src/components/LearnerAccount.tsx; T-05c merged via PR #13 |
 | Lesson completion sync | ✅ | authenticated A0 progress and attempt sync; end-to-end hosting test pending |
 | Browser speech playback | ✅ | apps/web/src/components/SpeakButton.tsx; T-06a merged via PR #14 |
-| Listening comprehension | 🟡 | apps/web/src/components/ListeningPractice.tsx; T-06b in progress |
+| Listening comprehension | 🟡 | apps/web/src/components/ListeningPractice.tsx; T-06b merged, T-06c progress sync in progress |
 | Neon hosted database | ❌ | not connected; owner approval required |
 | Render / Pages deployment | ❌ | planned; owner approval required |
 | CI | 🟡 | .github/workflows/ci.yml |
@@ -70,8 +70,9 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-05b | Complete · PR #12 | Registration, login and authenticated learner-progress API. | Argon2, short-lived JWT, per-learner authorization and API tests passed. |
 | T-05c | Complete · PR #13 | Frontend account and progress sync. | Registration/login, account state, progress display and lesson completion sync pass CI. |
 | T-06a | Complete · PR #14 | Browser-based German pronunciation playback. | Dialogue and vocabulary playback works with available de-DE system voices; unsupported browsers get a clear fallback. |
-| T-06 | In progress | Audio, pronunciation, listening and speaking. | T-06a playback complete; T-06b listening prototype in review; native recordings and speaking assessment remain. |
-| T-06b | In progress | Interactive A0 listening comprehension. | Every A0 lesson route offers line-by-line German audio, English meaning choices, feedback, score and replay; tests and CI pass. |
+| T-06 | In progress | Audio, pronunciation, listening and speaking. | T-06a playback and T-06b listening practice complete; T-06c account sync in progress; native recordings and speaking assessment remain. |
+| T-06b | Complete · PR #16 | Interactive A0 listening comprehension. | All twelve A0 lesson routes offer line-by-line German audio, English meaning choices, feedback, score and replay; CI passed. |
+| T-06c | In progress | Save listening results to learner accounts. | Authenticated aggregate attempts are saved through the existing learner-progress API; guests receive a sign-in prompt and no answers are uploaded. |
 | T-07 | Planned | Reviewed A1–C2 course content releases. | Every level passes the same content and editorial QA gates. |
 | T-08 | Planned | Admin content management, analytics and multi-language onboarding. | Versioned course content manageable; second language needs no platform rewrite. |
 | T-09 | Planned | GitHub Pages and Render production deployment. | Static app/API/CORS/health verified; owner approves settings and deployment. |
