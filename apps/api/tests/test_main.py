@@ -10,4 +10,6 @@ def test_health():
 def test_german_course_has_a0_through_c2():
     response=client.get("/api/v1/courses/german/levels")
     assert response.status_code==200
-    assert [level["id"] for level in response.json()]==["a0","a1","a2","b1","b2","c1","c2"]
+    levels=response.json()
+    assert [level["id"] for level in levels]==["a0","a1","a2","b1","b2","c1","c2"]
+    assert levels[0]["status"]=="in_progress"

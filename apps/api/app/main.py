@@ -24,5 +24,5 @@ def health() -> HealthResponse:
 
 @app.get("/api/v1/courses/german/levels", response_model=list[CourseLevel], tags=["courses"])
 def german_levels() -> list[CourseLevel]:
-    values=[("a0","A0 / Pre-A1","Absolute beginner","available"),("a1","A1","Beginner","planned"),("a2","A2","Elementary","planned"),("b1","B1","Intermediate","planned"),("b2","B2","Upper intermediate","planned"),("c1","C1","Advanced","planned"),("c2","C2","Mastery","planned")]
+    values=[("a0","A0 / Pre-A1","Absolute beginner","in_progress"),("a1","A1","Beginner","planned"),("a2","A2","Elementary","planned"),("b1","B1","Intermediate","planned"),("b2","B2","Upper intermediate","planned"),("c1","C1","Advanced","planned"),("c2","C2","Mastery","planned")]
     return [CourseLevel(id=v[0],cefr=v[1],title=v[2],status=v[3]) for v in values]
