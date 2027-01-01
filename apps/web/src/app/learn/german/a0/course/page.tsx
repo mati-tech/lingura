@@ -1,18 +1,16 @@
 import Link from "next/link";
 import { a0CourseUnits } from "@/data/a0-course-outline";
+import { LearnerAccount } from "@/components/LearnerAccount";
 
 export default function A0CourseOverviewPage() {
   const lessonCount = a0CourseUnits.reduce((total, unit) => total + unit.lessons.length, 0);
-  const playableCount = a0CourseUnits.reduce(
-    (total, unit) => total + unit.lessons.filter((lesson) => lesson.status === "playable").length,
-    0,
-  );
+  const playableCount = a0CourseUnits.reduce((total, unit) => total + unit.lessons.filter((lesson) => lesson.status === "playable").length, 0);
 
   return (
     <main className="course-page">
       <nav className="lesson-nav">
         <Link className="lesson-brand" href="/">Lingura<span>.</span></Link>
-        <Link href="/">← Back to learning path</Link>
+        <div className="course-nav-actions"><Link href="/">← Back to learning path</Link><LearnerAccount /></div>
       </nav>
       <div className="course-layout">
         <header className="course-heading">
@@ -25,27 +23,16 @@ export default function A0CourseOverviewPage() {
             <span><strong>{playableCount}</strong> interactive now</span>
           </div>
         </header>
-
         <div className="course-units">
           {a0CourseUnits.map((unit) => (
             <section className="course-unit" key={unit.id}>
-              <div className="course-unit-heading">
-                <span>{unit.id.replace("unit-", "UNIT ")}</span>
-                <h2>{unit.title}</h2>
-              </div>
+              <div className="course-unit-heading"><span>{unit.id.replace("unit-", "UNIT ")}</span><h2>{unit.title}</h2></div>
               <div className="course-lesson-list">
                 {unit.lessons.map((lesson) => (
                   <article className="course-lesson" key={lesson.id}>
                     <span className="course-lesson-number">{lesson.number}</span>
-                    <div className="course-lesson-copy">
-                      <h3>{lesson.title}</h3>
-                      <p>{lesson.duration} min · {lesson.status === "playable" ? "Interactive lesson" : "Lesson content drafted"}</p>
-                    </div>
-                    {lesson.status === "playable" && lesson.href ? (
-                      <Link className="course-lesson-action" href={lesson.href}>Start lesson ↗</Link>
-                    ) : (
-                      <span className="course-lesson-status">Coming to player</span>
-                    )}
+                    <div className="course-lesson-copy"><h3>{lesson.title}</h3><p>{lesson.duration} min · {lesson.status === "playable" ? "Interactive lesson" : "Lesson content drafted"}</p></div>
+                    {lesson.status === "playable" && lesson.href ? <Link className="course-lesson-action" href={lesson.href}>Start lesson ↗</Link> : <span className="course-lesson-status">Coming to player</span>}
                   </article>
                 ))}
               </div>
