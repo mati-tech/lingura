@@ -8,4 +8,5 @@
 - T-05a learner-data persistence foundation merged via PR #11; CI run 53143982794 passed.
 - T-05b learner authentication and progress API merged via PR #12; API pytest and frontend lint, typecheck, Vitest and static build passed in CI run 53146367125.
 - T-05c learner account and progress sync merged via PR #13; API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53148902591.
-- T-06a browser-based German pronunciation playback merged via PR #14; API pytest, frontend lint, typecheck, Vitest and production build passed in CI run 53151992259.\n- T-06b implementation on feat/T-06b-listening-comprehension: line-by-line listening practice, meaning choices, feedback, scoring and replay integrated into all 12 A0 lesson routes; uses device-generated speech while native-speaker recordings remain planned.
+- T-06a browser-based German pronunciation playback merged via PR #14; API pytest, frontend lint, typecheck, Vitest and production build passed in CI run 53151992259.
+- T-06b implementation on feat/T-06b-listening-comprehension: line-by-line listening practice, meaning choices, feedback, scoring and replay integrated into all 12 A0 lesson routes; uses device-generated speech while native-speaker recordings remain planned.
