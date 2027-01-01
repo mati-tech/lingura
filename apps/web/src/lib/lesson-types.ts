@@ -16,7 +16,28 @@ export type TextEntryExercise = {
   explanation: string;
 };
 
-export type LessonExercise = MultipleChoiceExercise | TextEntryExercise;
+export type MatchingExercise = {
+  id: string;
+  type: "matching";
+  prompt: string;
+  pairs: { id: string; left: string; right: string }[];
+  explanation: string;
+};
+
+export type SentenceOrderExercise = {
+  id: string;
+  type: "sentence_order";
+  prompt: string;
+  tokens: { id: string; text: string }[];
+  correctOrder: string[];
+  explanation: string;
+};
+
+export type LessonExercise =
+  | MultipleChoiceExercise
+  | TextEntryExercise
+  | MatchingExercise
+  | SentenceOrderExercise;
 
 export type LessonWord = {
   german: string;
