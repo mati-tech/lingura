@@ -26,7 +26,7 @@ export default function A0LessonPage() {
         </section>
         <section className="lesson-section">
           <p className="eyebrow">02 · LISTENING PRACTICE</p>
-          <ListeningPractice dialogue={lesson.dialogue} />
+          <ListeningPractice dialogue={lesson.dialogue} lessonId={lesson.id} />
         </section>
         <section className="lesson-section">
           <p className="eyebrow">03 · READ THE CONVERSATION</p>
