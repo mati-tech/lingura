@@ -18,7 +18,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | Lesson completion sync | ✅ | authenticated A0 progress and attempt sync; end-to-end hosting test pending |
 | Browser speech playback | ✅ | apps/web/src/components/SpeakButton.tsx; T-06a merged via PR #14 |
 | Listening comprehension | ✅ | apps/web/src/components/ListeningPractice.tsx; T-06b and T-06c merged via PRs #16–#17 |
-| Vocabulary review | 🟡 | apps/web/src/components/VocabularyReview.tsx; T-07a merged, T-07b account sync in progress |
+| Vocabulary review | ✅ | apps/web/src/components/VocabularyReview.tsx; T-07a and T-07b merged via PRs #19–#20 |
 | Neon hosted database | ❌ | not connected; owner approval required |
 | Render / Pages deployment | ❌ | planned; owner approval required |
 | CI | 🟡 | .github/workflows/ci.yml |
@@ -74,9 +74,9 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-06 | In progress | Audio, pronunciation, listening and speaking. | T-06a playback, T-06b listening practice and T-06c account sync complete; native recordings and speaking assessment remain. |
 | T-06b | Complete · PR #16 | Interactive A0 listening comprehension. | All twelve A0 lesson routes offer line-by-line German audio, English meaning choices, feedback, score and replay; CI passed. |
 | T-06c | Complete · PR #17 | Save listening results to learner accounts. | Authenticated aggregate attempts are saved through the existing learner-progress API; guests receive a sign-in prompt and no answers are uploaded. |
-| T-07 | In progress | A0 review loop and reviewed A1–C2 course content releases. | T-07a vocabulary review merged; T-07b account sync in progress; expert-reviewed A1–C2 content remains future work. |
+| T-07 | In progress | A0 review loop and reviewed A1–C2 course content releases. | T-07a vocabulary review and T-07b account sync merged; hosted database migration and expert-reviewed A1–C2 content remain future work. |
 | T-07a | Complete · PR #19 | A0 vocabulary review and spaced repetition. | Unique vocabulary from all 12 lessons can be reviewed, rated and scheduled locally; CI passed. |
-| T-07b | In progress | Synchronise vocabulary schedules with learner accounts. | Authenticated GET/PUT schedule API merges per-word updates by timestamp; local migration, API and frontend tests pass. |
+| T-07b | Complete · PR #20 | Synchronise vocabulary schedules with learner accounts. | Authenticated GET/PUT schedule API merges per-word updates by timestamp; migration, API tests and frontend CI passed. Hosted migration remains pending. |
 | T-08 | Planned | Admin content management, analytics and multi-language onboarding. | Versioned course content manageable; second language needs no platform rewrite. |
 | T-09 | Planned | GitHub Pages and Render production deployment. | Static app/API/CORS/health verified; owner approves settings and deployment. |
 
