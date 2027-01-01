@@ -42,6 +42,7 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
   const [sessionTotal, setSessionTotal] = useState(0);
   const [ready, setReady] = useState(false);
   const [storageMessage, setStorageMessage] = useState("");
+  const [syncing, setSyncing] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -97,6 +98,7 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
   const current = dueCards[0];
 
   async function syncSchedule(updated: ReviewSchedule, token: string) {
+    setSyncing(true);
     try {
       const response = await fetch(API_BASE + SCHEDULE_ENDPOINT, {
         method: "PUT",
@@ -111,6 +113,8 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
       setStorageMessage("Your review schedule is saved to your Lingura account.");
     } catch {
       setStorageMessage("Cloud sync failed. Your review schedule remains saved on this device.");
+    } finally {
+      setSyncing(false);
     }
   }
 
@@ -186,10 +190,10 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
             <div className="vocabulary-rating" aria-label="How well did you remember this word?">
               <p>How well did you remember it?</p>
               <div>
-                <button type="button" className="rating-again" onClick={() => rateCard("again")}><strong>Again</strong><span>10 min</span></button>
-                <button type="button" className="rating-hard" onClick={() => rateCard("hard")}><strong>Hard</strong><span>1 day+</span></button>
-                <button type="button" className="rating-good" onClick={() => rateCard("good")}><strong>Good</strong><span>1–3 days+</span></button>
-                <button type="button" className="rating-easy" onClick={() => rateCard("easy")}><strong>Easy</strong><span>4 days+</span></button>
+                <button type="button" className="rating-again" disabled={syncing} onClick={() => rateCard("again")}><strong>Again</strong><span>10 min</span></button>
+                <button type="button" className="rating-hard" disabled={syncing} onClick={() => rateCard("hard")}><strong>Hard</strong><span>1 day+</span></button>
+                <button type="button" className="rating-good" disabled={syncing} onClick={() => rateCard("good")}><strong>Good</strong><span>1–3 days+</span></button>
+                <button type="button" className="rating-easy" disabled={syncing} onClick={() => rateCard("easy")}><strong>Easy</strong><span>4 days+</span></button>
               </div>
             </div>
           )}
