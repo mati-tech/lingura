@@ -22,8 +22,11 @@
 
 - **T-07a — A0 vocabulary review:** spaced-review loop using the unique vocabulary from all 12 A0 lessons. Learners reveal meanings, rate recall (Again/Hard/Good/Easy), and receive a next-review interval. Merged via PR #19; API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53157487111. Initial schedule was device-local.
 
+## Completed recently
+- **T-07b — Vocabulary schedule account sync:** adds a JSON schedule field and Alembic migration to course progress, authenticated GET/PUT endpoints, per-word last-update merging, and frontend load/save sync. Merged via PR #20; API pytest, migration upgrade/downgrade, frontend lint, typecheck, Vitest and static production build passed in CI run 53158410504. Hosted migration is not applied.
+
 ## In progress
-- **T-07b — Vocabulary schedule account sync:** adds a JSON schedule field and Alembic migration to course progress, authenticated GET/PUT endpoints, per-word last-update merging, and frontend load/save sync. The migration is code-only until hosted database migration is explicitly approved.
+- No active code milestone. Next priorities: approve and apply the Neon migration, deploy the updated Render API, configure CORS and `NEXT_PUBLIC_API_URL`, then test real cross-device progress and vocabulary sync. Continue A1 authoring and German educator review in parallel.
 
 ## Not implemented yet
 - Email verification, password reset, refresh/session revocation, rate limiting, consent and account deletion.
