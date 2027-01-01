@@ -9,7 +9,7 @@ export default function A0LessonPage() {
     <main className="lesson-page">
       <nav className="lesson-nav">
         <Link className="lesson-brand" href="/">Lingura<span>.</span></Link>
-        <Link href="/">← Back to learning path</Link>
+        <Link href="/learn/german/a0/course">← Back to A0 course</Link>
       </nav>
       <div className="lesson-layout">
         <header className="lesson-heading">
@@ -18,12 +18,10 @@ export default function A0LessonPage() {
           <p className="lesson-objective">{lesson.objective}</p>
           <span className="lesson-time">◷ {lesson.estimatedMinutes} min lesson</span>
         </header>
-
         <section className="lesson-section">
           <p className="eyebrow">01 · START HERE</p>
           <p>{lesson.introduction}</p>
         </section>
-
         <section className="lesson-section">
           <p className="eyebrow">02 · READ THE CONVERSATION</p>
           <div className="lesson-dialogue">
@@ -35,7 +33,6 @@ export default function A0LessonPage() {
             ))}
           </div>
         </section>
-
         <section className="lesson-section">
           <p className="eyebrow">03 · KEY VOCABULARY</p>
           <div className="lesson-vocabulary">
@@ -48,7 +45,6 @@ export default function A0LessonPage() {
             ))}
           </div>
         </section>
-
         <section className="lesson-section">
           <p className="eyebrow">04 · UNDERSTAND THE PATTERNS</p>
           <div className="lesson-explanations">
@@ -57,7 +53,6 @@ export default function A0LessonPage() {
             ))}
           </div>
         </section>
-
         <section className="lesson-section">
           <p className="eyebrow">05 · YOUR TURN</p>
           <LessonPlayer lesson={lesson} />
