@@ -7,7 +7,6 @@ import type { Lesson, LessonExercise } from "@/lib/lesson-types";
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/$/, "");
 const TOKEN_KEY = "lingura_access_token";
-const COURSE_ID = "de-DE-a0";
 
 function hasCompleteAnswer(exercise: LessonExercise, answer: ExerciseAnswer): boolean {
   if (exercise.type === "matching") {
@@ -19,7 +18,7 @@ function hasCompleteAnswer(exercise: LessonExercise, answer: ExerciseAnswer): bo
   return typeof answer === "string" && answer.trim().length > 0;
 }
 
-export function LessonPlayer({ lesson }: { lesson: Lesson }) {
+export function LessonPlayer({ lesson, courseId = "de-DE-a0" }: { lesson: Lesson; courseId?: string }) {
   const [exerciseIndex, setExerciseIndex] = useState(0);
   const [answer, setAnswer] = useState<ExerciseAnswer>("");
   const [checked, setChecked] = useState(false);
@@ -49,7 +48,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
     }
     try {
       const headers = { "Content-Type": "application/json", Authorization: "Bearer " + token };
-      const progressResponse = await fetch(API_BASE + "/api/v1/learners/me/progress/" + COURSE_ID, { headers });
+      const progressResponse = await fetch(API_BASE + "/api/v1/learners/me/progress/" + courseId, { headers });
       let completed: string[] = [];
       if (progressResponse.ok) {
         const saved = await progressResponse.json() as { completed_lesson_ids?: string[] };
@@ -59,11 +58,11 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
       }
       const updated = [...new Set([...completed, lesson.id])];
       const [saveResponse, attemptResponse] = await Promise.all([
-        fetch(API_BASE + "/api/v1/learners/me/progress/" + COURSE_ID, {
+        fetch(API_BASE + "/api/v1/learners/me/progress/" + courseId, {
           method: "PUT", headers,
           body: JSON.stringify({ completed_lesson_ids: updated, last_lesson_id: lesson.id }),
         }),
-        fetch(API_BASE + "/api/v1/learners/me/progress/" + COURSE_ID + "/attempts", {
+        fetch(API_BASE + "/api/v1/learners/me/progress/" + courseId + "/attempts", {
           method: "POST", headers,
           body: JSON.stringify({ lesson_id: lesson.id, correct_count: correctCount, question_count: lesson.exercises.length }),
         }),

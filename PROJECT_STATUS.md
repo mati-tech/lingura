@@ -1,6 +1,6 @@
 # Project Status
 
-**Overall:** Core platform and all 12 interactive German A0 draft lessons are merged; learner accounts, lesson/listening progress and spaced vocabulary review are implemented; production Neon schema is applied; Render API is live; GitHub Pages activation remains blocked by a repository setting. The first 12-lesson A1 draft has been authored on a review branch.  
+**Overall:** Core platform and all 12 interactive German A0 draft lessons are merged. Learner accounts, lesson/listening progress and spaced vocabulary review are implemented. The Neon production schema is applied and Render API is live. GitHub Pages activation remains blocked by a repository setting. The German A1 authored course is merged; its first interactive release is in review.  
 **Product:** Lingura — language learning through English  
 **First course:** Standard German (Germany), A0/pre-A1 through C2
 
@@ -19,7 +19,7 @@
 - **T-07b — Vocabulary schedule account sync:** JSON schedule field and Alembic migration, authenticated GET/PUT endpoints, per-word last-update merging, and frontend load/save sync. Merged via PR #20.
 - **T-09a — Render dependency fix:** changed the pinned psycopg binary package from 3.2.9 to 3.2.10 after Render's build showed that the 3.2.9 binary wheel was unavailable. Merged via PR #22.
 - **T-09b — GitHub Pages workflow:** static Next.js export with /lingura base path and public Render API origin, merged via PR #23. First run failed before build because the GitHub integration could not create/enable a Pages site; it needs the repository Pages source set to GitHub Actions.
-- **T-10 — A1 authored draft:** initial 6-unit/12-lesson course pack and assessment/review plan are being proposed in PR review; not interactive and not educator-reviewed.
+- **T-10 — German A1 authored course:** 6 units, 12 original lesson drafts, reading/writing/mediation checks and assessment/review plan. Merged via PR #24. Educator review and learner pilot remain.
 
 ## Hosted infrastructure
 - **Neon:** dedicated lingura project in aws-eu-central-1, production branch and lingura database. Applied and verified the learner, course-progress, lesson-attempt and vocabulary-schedule schema. Alembic revision recorded as 20270101_0002; vocabulary_schedule is JSON, NOT NULL, with an empty-object default. This is a new empty database.
@@ -29,7 +29,7 @@
 ## In progress
 1. Enable GitHub Pages with the repository setting above; rerun the Pages workflow and verify https://mati-tech.github.io/lingura/.
 2. Test registration, login, lesson completion, listening-score sync and vocabulary schedule sync against Neon from the deployed site.
-3. Review the A1 authored draft in PR #24; then integrate A1 into the interactive player as T-11.
+3. Review T-11 interactive A1 implementation: 12 static lesson routes, listening activities, four practice exercises per lesson, A1-specific progress/attempt IDs and separate vocabulary schedules.
 4. Arrange German educator review and learner pilot for A0/A1; add rights-cleared native-speaker audio when available.
 
 ## Not implemented yet
@@ -44,6 +44,7 @@
 - GET and PUT /api/v1/learners/me/progress/{course_id} read and save that learner's course progress.
 - POST /api/v1/learners/me/progress/{course_id}/attempts stores aggregate correct/question counts only; submitted answers are not stored.
 - GET and PUT /api/v1/learners/me/progress/{course_id}/vocabulary-schedule read and merge per-word review schedules.
+- A0 and A1 use distinct course IDs (de-DE-a0 and de-DE-a1), so completion, listening attempts and vocabulary schedules remain separate.
 - JWT_SECRET is stored in Render and is never part of the frontend build. Tokens expire after 20 minutes by default (configurable up to 60 minutes).
 - The static frontend reads NEXT_PUBLIC_API_URL at build time. The Pages workflow sets it to the Render API origin.
 - Render CORS is restricted to the GitHub Pages origin https://mati-tech.github.io.
