@@ -17,7 +17,7 @@
 - **T-06a — Browser-based German speech playback:** reusable client-side playback control for every A0 dialogue line and vocabulary item. Uses an available German system voice through the browser Speech Synthesis API; no paid service or external audio asset is required. Merged via PR #14; API pytest, frontend lint, typecheck, Vitest and production build passed in CI run 53151992259.
 
 ## In progress
-- No active implementation milestone. The next planned product work is recorded native-speaker audio and listening-comprehension activities, after educator review and rights checks.
+- **T-06b — A0 listening comprehension:** adds a short line-by-line activity to all 12 A0 lesson routes. Learners play a German dialogue line with the device voice, choose its English meaning, receive feedback, track a score and replay. It uses existing draft dialogue translations; educator review and recorded native-speaker audio remain outstanding.
 
 ## Not implemented yet
 - Email verification, password reset, refresh/session revocation, rate limiting, consent and account deletion.
