@@ -11,3 +11,4 @@
 - T-06a browser-based German pronunciation playback merged via PR #14; API pytest, frontend lint, typecheck, Vitest and production build passed in CI run 53151992259.
 - T-06b listening comprehension merged via PR #16; line-by-line listening practice, meaning choices, feedback, scoring and replay integrated into all 12 A0 lesson routes. API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53156231414.
 - T-06c listening-result account sync merged via PR #17; aggregate listening attempts save to the authenticated learner API without transmitting submitted answers. API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53156677685.
+- T-07a implementation on feat/T-07a-vocabulary-review: A0 flashcards, Again/Hard/Good/Easy ratings and local spaced-repetition scheduling for vocabulary from all 12 lessons.
