@@ -91,7 +91,10 @@ def _jwt_secret() -> str:
 
 def _issue_token(learner: Learner) -> str:
     now = datetime.now(timezone.utc)
-    expires_minutes = int(os.getenv("JWT_ACCESS_TOKEN_MINUTES", "20"))
+    try:
+        expires_minutes = int(os.getenv("JWT_ACCESS_TOKEN_MINUTES", "20"))
+    except ValueError:
+        expires_minutes = 20
     payload = {
         "sub": learner.id,
         "iat": now,
@@ -130,16 +133,18 @@ Database = Annotated[Session, Depends(get_db)]
 
 @router.post("/auth/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
 def register(payload: RegisterRequest, db: Database) -> TokenResponse:
+    secret = _jwt_secret()
     email = payload.email.strip().lower()
     if not EMAIL_PATTERN.fullmatch(email):
         raise HTTPException(status_code=422, detail="Enter a valid email address.")
+    display_name = payload.display_name.strip()
+    if not display_name:
+        raise HTTPException(status_code=422, detail="Display name cannot be empty.")
     learner = Learner(
         email=email,
-        display_name=payload.display_name.strip(),
+        display_name=display_name,
         password_hash=password_hasher.hash(payload.password),
     )
-    if not learner.display_name:
-        raise HTTPException(status_code=422, detail="Display name cannot be empty.")
     db.add(learner)
     try:
         db.commit()
@@ -147,11 +152,17 @@ def register(payload: RegisterRequest, db: Database) -> TokenResponse:
     except IntegrityError:
         db.rollback()
         raise HTTPException(status_code=409, detail="An account with this email already exists.")
-    return TokenResponse(access_token=_issue_token(learner), learner=LearnerResponse.model_validate(learner))
+    return TokenResponse(access_token=jwt.encode({
+        "sub": learner.id,
+        "iat": datetime.now(timezone.utc),
+        "exp": datetime.now(timezone.utc) + timedelta(minutes=20),
+        "type": "access",
+    }, secret, algorithm="HS256"), learner=LearnerResponse.model_validate(learner))
 
 
 @router.post("/auth/login", response_model=TokenResponse)
 def login(payload: LoginRequest, db: Database) -> TokenResponse:
+    secret = _jwt_secret()
     email = payload.email.strip().lower()
     learner = db.scalar(select(Learner).where(Learner.email == email))
     if learner is None or not password_hasher.verify(payload.password, learner.password_hash):
@@ -216,12 +227,15 @@ def save_progress(course_id: str, payload: ProgressRequest, learner: CurrentLear
 def save_attempt(course_id: str, payload: AttemptRequest, learner: CurrentLearner, db: Database) -> AttemptResponse:
     if not course_id or len(course_id) > 100:
         raise HTTPException(status_code=422, detail="Invalid course identifier.")
+    lesson_id = payload.lesson_id.strip()
+    if not lesson_id:
+        raise HTTPException(status_code=422, detail="Lesson identifier cannot be empty.")
     if payload.correct_count > payload.question_count:
         raise HTTPException(status_code=422, detail="Correct answers cannot exceed the question count.")
     attempt = LessonAttempt(
         learner_id=learner.id,
         course_id=course_id,
-        lesson_id=payload.lesson_id.strip(),
+        lesson_id=lesson_id,
         correct_count=payload.correct_count,
         question_count=payload.question_count,
     )
