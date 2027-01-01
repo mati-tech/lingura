@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/LessonPlayer";
+import { ListeningPractice } from "@/components/ListeningPractice";
 import { SpeakButton } from "@/components/SpeakButton";
 import { a0AdditionalLessons } from "@/data/a0-additional-lessons";
 import { a0FinalLessons } from "@/data/a0-final-lessons";
@@ -38,8 +39,12 @@ export default async function A0AdditionalLessonPage({
           <p>{lesson.introduction}</p>
         </section>
         <section className="lesson-section">
-          <p className="eyebrow">02 · LISTEN TO THE CONVERSATION</p>
-          <p className="lesson-audio-hint">Use Listen to hear each German line. Playback uses a German voice available on your device.</p>
+          <p className="eyebrow">02 · LISTENING PRACTICE</p>
+          <ListeningPractice dialogue={lesson.dialogue} />
+        </section>
+        <section className="lesson-section">
+          <p className="eyebrow">03 · READ THE CONVERSATION</p>
+          <p className="lesson-audio-hint">Read the dialogue after completing the listening activity. Listen to each line and repeat it aloud.</p>
           <div className="lesson-dialogue">
             {lesson.dialogue.map((line, index) => (
               <article key={`${line.speaker}-${index}`}>
@@ -71,7 +76,7 @@ export default async function A0AdditionalLessonPage({
           </div>
         </section>
         <section className="lesson-section">
-          <p className="eyebrow">05 · YOUR TURN</p>
+          <p className="eyebrow">06 · YOUR TURN</p>
           <LessonPlayer lesson={lesson} />
         </section>
       </div>
