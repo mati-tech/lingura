@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LessonPlayer } from "@/components/LessonPlayer";
 import { a0FirstLesson } from "@/data/a0-demo-lesson";
 
@@ -7,8 +8,8 @@ export default function A0LessonPage() {
   return (
     <main className="lesson-page">
       <nav className="lesson-nav">
-        <a className="lesson-brand" href="/">Lingura<span>.</span></a>
-        <a href="/">← Back to learning path</a>
+        <Link className="lesson-brand" href="/">Lingura<span>.</span></Link>
+        <Link href="/">← Back to learning path</Link>
       </nav>
       <div className="lesson-layout">
         <header className="lesson-heading">
