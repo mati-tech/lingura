@@ -1,6 +1,6 @@
 # Project Status
 
-**Overall:** Platform foundation and German curriculum blueprint merged; all 12 drafted A0 lessons playable; learner accounts and progress sync UI merged; browser-based German pronunciation playback merged; listening-comprehension prototype in progress  
+**Overall:** Platform foundation and German curriculum blueprint merged; all 12 drafted A0 lessons playable; learner accounts and progress sync UI merged; browser-based German pronunciation playback merged; listening-comprehension practice merged; listening-result account sync in progress  
 **Product:** Lingura — language learning through English  
 **First course:** Standard German (Germany), A0/pre-A1 through C2
 
@@ -16,12 +16,15 @@
 ## Completed recently
 - **T-06a — Browser-based German speech playback:** reusable client-side playback control for every A0 dialogue line and vocabulary item. Uses an available German system voice through the browser Speech Synthesis API; no paid service or external audio asset is required. Merged via PR #14; API pytest, frontend lint, typecheck, Vitest and production build passed in CI run 53151992259.
 
+## Completed recently
+- **T-06b — A0 listening comprehension:** line-by-line listening practice on all 12 A0 lesson routes, with device-generated German speech, English meaning choices, immediate feedback, score and replay. Merged via PR #16; API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53156231414.
+
 ## In progress
-- **T-06b — A0 listening comprehension:** adds a short line-by-line activity to all 12 A0 lesson routes. Learners play a German dialogue line with the device voice, choose its English meaning, receive feedback, track a score and replay. It uses existing draft dialogue translations; educator review and recorded native-speaker audio remain outstanding.
+- **T-06c — Listening-result account sync:** saves the learner's aggregate listening score to the existing authenticated lesson-attempt endpoint. No answer text is sent; guests are prompted to sign in. Hosted API connection remains unconfigured until deployment.
 
 ## Not implemented yet
 - Email verification, password reset, refresh/session revocation, rate limiting, consent and account deletion.
-- Native-speaker recorded audio, speaking/recording and writing feedback. Listening activities currently use device-generated speech, not recorded voices.
+- Native-speaker recorded audio, speaking/recording and writing feedback. Listening activities currently use device-generated speech, not recorded voices. Completed listening scores are being connected to the existing learner attempt API in T-06c.
 - Educator review and beginner pilot of A0; complete authored lessons across A1–C2.
 - Admin content management, analytics and multi-language onboarding.
 - Neon hosted database provisioning/connection and GitHub Pages/Render production deployment.
