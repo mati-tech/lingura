@@ -10,31 +10,30 @@ import {
 } from "@/lib/vocabulary-review";
 import type { ReviewRating, ReviewSchedule, VocabularyCard } from "@/lib/vocabulary-review";
 
-const STORAGE_KEY = "lingura_a0_vocabulary_schedule_v1";
 const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/$/, "");
 const TOKEN_KEY = "lingura_access_token";
-const COURSE_ID = "de-DE-a0";
-const SCHEDULE_ENDPOINT = "/api/v1/learners/me/progress/" + COURSE_ID + "/vocabulary-schedule";
 
-function readSchedule(): ReviewSchedule {
+function readSchedule(storageKey: string): ReviewSchedule {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(storageKey);
     return raw ? normalizeReviewSchedule(JSON.parse(raw)) : {};
   } catch {
     return {};
   }
 }
 
-function writeSchedule(schedule: ReviewSchedule) {
+function writeSchedule(schedule: ReviewSchedule, storageKey: string) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(schedule));
+    window.localStorage.setItem(storageKey, JSON.stringify(schedule));
     return true;
   } catch {
     return false;
   }
 }
 
-export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
+export function VocabularyReview({ cards, courseId = "de-DE-a0", levelLabel = "A0" }: { cards: VocabularyCard[]; courseId?: string; levelLabel?: string }) {
+  const storageKey = courseId === "de-DE-a0" ? "lingura_a0_vocabulary_schedule_v1" : "lingura_" + courseId.replace(/[^a-z0-9]/gi, "_") + "_vocabulary_schedule_v1";
+  const scheduleEndpoint = "/api/v1/learners/me/progress/" + courseId + "/vocabulary-schedule";
   const [schedule, setSchedule] = useState<ReviewSchedule>({});
   const [reviewedGerman, setReviewedGerman] = useState<string[]>([]);
   const [showAnswer, setShowAnswer] = useState(false);
@@ -48,7 +47,7 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
     let cancelled = false;
 
     async function loadSchedule() {
-      const local = readSchedule();
+      const local = readSchedule(storageKey);
       let resolved = local;
       const token = window.localStorage.getItem(TOKEN_KEY);
 
@@ -83,13 +82,13 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
       if (cancelled) return;
       setSchedule(resolved);
       setSessionTotal(getDueVocabulary(cards, resolved, Date.now()).length);
-      writeSchedule(resolved);
+      writeSchedule(resolved, storageKey);
       setReady(true);
     }
 
     void loadSchedule();
     return () => { cancelled = true; };
-  }, [cards]);
+  }, [cards, scheduleEndpoint, storageKey]);
 
   const dueCards = useMemo(
     () => getDueVocabulary(cards, schedule, Date.now(), reviewedGerman, includeAll),
@@ -109,7 +108,7 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
       const data = await response.json() as { schedule?: unknown };
       const merged = mergeReviewSchedules(updated, normalizeReviewSchedule(data.schedule));
       setSchedule((currentSchedule) => mergeReviewSchedules(currentSchedule, merged));
-      writeSchedule(merged);
+      writeSchedule(merged, storageKey);
       setStorageMessage("Your review schedule is saved to your Lingura account.");
     } catch {
       setStorageMessage("Cloud sync failed. Your review schedule remains saved on this device.");
@@ -132,7 +131,7 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
       [current.german]: scheduleNextReview(schedule[current.german], rating, Date.now()),
     };
     setSchedule(updated);
-    if (!writeSchedule(updated)) {
+    if (!writeSchedule(updated, storageKey)) {
       setStorageMessage("This browser could not save your schedule. Your current session will continue.");
     }
     const token = window.localStorage.getItem(TOKEN_KEY);
@@ -202,7 +201,7 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
         <div className="vocabulary-review-complete" aria-live="polite">
           <div className="vocabulary-review-check">✓</div>
           <h3>{reviewedGerman.length ? "Review session complete" : "You're all caught up!"}</h3>
-          <p>{reviewedGerman.length ? "You reviewed " + reviewedGerman.length + " words. Your next reviews will appear when they are due." : "There are no words due right now. You can still practise the full A0 vocabulary set."}</p>
+          <p>{reviewedGerman.length ? "You reviewed " + reviewedGerman.length + " words. Your next reviews will appear when they are due." : "There are no words due right now. You can still practise the full {levelLabel} vocabulary set."}</p>
           <button type="button" className="lesson-primary" onClick={startFullReview}>Study all {cards.length} words</button>
         </div>
       )}
