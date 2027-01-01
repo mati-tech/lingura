@@ -2,12 +2,13 @@
 
 Open findings only; remove each when resolved.
 
-## IMP-001 — Curriculum completeness audit
+## IMP-001 — Curriculum completeness and expert validation
 - Severity: High
-- Where: German course content
-- Risk: A0–C2 navigation could imply completeness while skills, grammar or assessments are missing.
-- Fix: T-02 coverage matrix and editorial QA gate before publishing a level.
-- Status: Open
+- Where: curriculum/german/
+- Risk: A0–C2 navigation and a broad matrix can be mistaken for a complete or officially validated course.
+- Progress: Initial level outcomes, cross-skill coverage, grammar inventory and assessment framework now exist.
+- Remaining fix: German educator review; detailed vocabulary/lexical progression; lesson-level sequencing; reviewed examples, tasks, answer keys and rubrics; explicit completion evidence for each level.
+- Status: In progress
 
 ## IMP-002 — Static frontend/API boundary
 - Severity: High
