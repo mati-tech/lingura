@@ -31,3 +31,7 @@ This specification defines planned coverage. It does **not** mean any level is a
 ## Source and alignment note
 
 The CEFR is used as a broad communicative progression framework. Outcomes in this project are original paraphrases and instructional design decisions, not copied descriptor lists or claims of official exam alignment. No official vocabulary-count quota is assumed.
+
+## Release sequencing
+
+The matrix, grammar inventory, vocabulary map and assessment blueprint are planning artefacts. Each lesson release must link back to its intended outcomes and identify prerequisites, receptive and productive practice, answer explanations, media provenance and review status. Do not infer course completion from the existence of a curriculum row or a lesson file. T-03's A0 course is maintained as a separate authored content package.
