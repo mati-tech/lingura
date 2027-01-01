@@ -26,10 +26,10 @@ Open findings only; remove each when resolved.
 
 ## IMP-004 — Learner privacy and data lifecycle
 - Severity: High
-- Where: apps/api/app/models.py and future learner APIs
-- Risk: Accounts, progress and recordings need access controls, minimization, retention and deletion.
-- Progress: Initial learner/progress/attempt schema is defined. Passwords are represented only by a hash field; no account or progress API exists yet. The initial schema stores aggregate exercise counts, not submitted answer text.
-- Remaining fix: Implement secure password hashing, token expiry, per-learner authorization, consent/retention/deletion and privacy tests before collecting real learner data.
+- Where: apps/api/app/models.py and apps/api/app/learners.py
+- Risk: Accounts, progress and recordings need access controls, retention, deletion and secure authentication.
+- Progress: Learner/progress/attempt schema is merged. T-05b adds Argon2 password hashing, expiring signed access tokens and per-learner ownership checks for progress and attempts. Attempts store aggregate counts, not submitted answer text. API tests cover duplicate accounts, bad credentials, missing tokens and cross-account progress access.
+- Remaining fix: Add email verification, password reset, refresh/session revocation, rate limiting, consent/retention/deletion workflows and production secret management before public launch. Configure HTTPS and JWT_SECRET in the hosting environment.
 - Status: In progress
 
 ## IMP-005 — Lesson player is still a prototype
@@ -37,5 +37,5 @@ Open findings only; remove each when resolved.
 - Where: apps/web/src/app/learn/german/a0/ and apps/web/src/lib/
 - Risk: Listening, writing and persistent learner progress are not yet implemented.
 - Progress: All 12 drafted A0 lessons are playable through the shared static lesson route and reusable exercise player. Activities include multiple-choice, text-entry, matching and sentence-order.
-- Remaining fix: Add genuine listening and writing activities; persist progress after the learner account/privacy model is approved; complete educator review and learner pilot.
+- Remaining fix: Add genuine listening and writing activities; connect the authenticated progress API to the learner interface; complete educator review and learner pilot.
 - Status: In progress
