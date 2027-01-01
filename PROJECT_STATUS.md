@@ -37,7 +37,8 @@
 - POST /api/v1/auth/register and POST /api/v1/auth/login return a bearer access token and learner profile.
 - GET /api/v1/auth/me returns the authenticated learner.
 - GET and PUT /api/v1/learners/me/progress/{course_id} read and save that learner's course progress.
-- POST /api/v1/learners/me/progress/{course_id}/attempts stores aggregate correct/question counts only; submitted answers are not stored.\n- GET/PUT /api/v1/learners/me/progress/{course_id}/vocabulary-schedule reads and merges per-word review schedules for the authenticated learner.
+- POST /api/v1/learners/me/progress/{course_id}/attempts stores aggregate correct/question counts only; submitted answers are not stored.
+- GET/PUT /api/v1/learners/me/progress/{course_id}/vocabulary-schedule reads and merges per-word review schedules for the authenticated learner.
 - Set JWT_SECRET to a random secret of at least 32 characters. Tokens expire after 20 minutes by default (configurable up to 60 minutes).
 - Frontend expects NEXT_PUBLIC_API_URL to contain the deployed API origin; no API origin is committed to browser source.
 
