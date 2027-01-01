@@ -7,11 +7,12 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | Area | Status | Key files |
 |---|---|---|
 | Coordination/docs | 🟡 | AGENT.md, improvement.md, PROJECT_STATUS.md |
-| Static web foundation | 🟡 | apps/web |
-| FastAPI foundation | 🟡 | apps/api |
-| German curriculum blueprint | 🟡 | curriculum/german/ |
-| German A0 authored draft | 🟡 | content/de-DE/en/a0/ |
-| German A0–C2 navigation | 🟡 | apps/web/src/data/german-curriculum.ts |
+| Static web foundation | ✅ | apps/web |
+| FastAPI foundation | ✅ | apps/api |
+| German curriculum blueprint | ✅ | curriculum/german/ |
+| German A0 authored draft | 🟡 | content/de-DE/en/a0/; educator review pending |
+| First interactive A0 lesson | 🟡 | apps/web/src/app/learn/german/a0/ |
+| Exercise engine | 🟡 | apps/web/src/lib/exercise-engine.ts |
 | Neon persistence/migrations | ❌ | planned |
 | Render / Pages deployment | ❌ | planned; owner approval required |
 | CI | 🟡 | .github/workflows/ci.yml |
@@ -55,10 +56,10 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 ## 8. Backlog
 | ID | Status | Description | Acceptance |
 |---|---|---|---|
-| T-01 | In progress · agent-gpt · 2027-01-01 | Bootstrap docs, CI, static web shell, API health and German level map. | Web checks and API tests pass; Dockerfile/CI present; docs current; PR opened. |
-| T-02 | In progress · agent-gpt · 2027-01-01 | Full German CEFR curriculum matrix A0–C2, skill coverage, grammar inventory, vocabulary themes and assessment blueprint. | Initial matrix, grammar register, vocabulary progression and assessment framework authored; expert validation and detailed unit sequencing remain. |
-| T-03 | In progress · agent-gpt · 2027-01-01 | Author A0/pre-A1 German course. | First 6-unit/12-lesson draft and assessment pack authored; educator review, audio assets and beginner pilot remain. |
-| T-04 | Planned | Reusable lesson player and exercise engine. | Vocabulary, matching, cloze, multiple-choice, sentence-building, listening and writing activities tested. |
+| T-01 | Complete · merged 2027-01-01 | Bootstrap docs, CI, static web shell, API health and German level map. | Foundation CI passed; merged to main. |
+| T-02 | Complete · merged 2027-01-01 | German A0–C2 curriculum matrix, skill coverage, grammar inventory, vocabulary themes and assessment blueprint. | Initial blueprint merged; expert validation and detailed unit sequencing remain. |
+| T-03 | Draft authored · merged 2027-01-01 | Author A0/pre-A1 German course. | 6 units/12 lessons and assessment pack merged; educator review, audio assets and beginner pilot remain. |
+| T-04 | In progress | Reusable lesson player and exercise engine. | Playable lesson route, reusable typed lesson model, multiple-choice/text-entry evaluation, feedback and tests; expand activity types and progress persistence. |
 | T-05 | Planned | Accounts, learner profiles, Neon schema and migrations. | Auth/progress tested; local migration verified; hosted migration only with approval. |
 | T-06 | Planned | Audio, pronunciation, listening and speaking. | Rights metadata, playback, recording permissions and fallbacks tested. |
 | T-07 | Planned | Reviewed A1–C2 course content releases. | Every level passes the same content and editorial QA gates. |
