@@ -9,4 +9,5 @@
 - T-04c responsive A0 course overview merged via PR #8; CI run 53141667770 passed.
 - T-04d five additional structured A0 lessons merged via PR #9; CI run 53142066835 passed.
 - T-04e final six A0 lessons merged via PR #10; all 12 drafted A0 lessons now have playable routes. CI run 53142350313 passed API pytest, frontend lint, typecheck, Vitest and static build.
-- T-05a adds the learner-data persistence foundation: SQLAlchemy learner, course-progress and lesson-attempt models, an initial Alembic migration and SQLite model tests. No hosted database or migration is run.
+- T-05a learner-data persistence foundation merged via PR #11: SQLAlchemy learner, course-progress and lesson-attempt models, Alembic migration and SQLite lifecycle tests; CI run 53143982794 passed.
+- T-05b implementation on feat/T-05b-auth-progress-api: Argon2 registration/login, short-lived JWT authentication, learner profile, per-course progress read/write and aggregate attempt endpoints. Automated API tests and CI validation pending.

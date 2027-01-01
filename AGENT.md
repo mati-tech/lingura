@@ -13,8 +13,9 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | German A0 authored draft | 🟡 | content/de-DE/en/a0/; educator review pending |
 | Interactive A0 lessons | ✅ | apps/web/src/app/learn/german/a0/; all twelve playable |
 | Exercise engine | 🟡 | apps/web/src/lib/exercise-engine.ts |
-| Learner data models and migration | 🟡 | apps/api/app/models.py; apps/api/migrations/ |
-| Authenticated progress API | ❌ | planned |
+| Learner data models and migration | ✅ | apps/api/app/models.py; apps/api/migrations/ |
+| Learner registration, login and progress API | 🟡 | apps/api/app/learners.py; CI validation pending |
+| Learner account/progress UI | ❌ | planned |
 | Neon hosted database | ❌ | not connected; owner approval required |
 | Render / Pages deployment | ❌ | planned; owner approval required |
 | CI | 🟡 | .github/workflows/ci.yml |
@@ -23,6 +24,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 - Frontend: Next.js + React + TypeScript, statically exported to apps/web/out for GitHub Pages.
 - Backend: FastAPI/Python, Dockerized for Render.
 - Database: Neon PostgreSQL; SQLAlchemy 2 + Alembic. Application requests use pooled DATABASE_URL; migrations use direct DATABASE_URL_UNPOOLED where configured.
+- Authentication: Argon2 password hashes via pwdlib and short-lived HS256 access tokens via PyJWT. JWT_SECRET must be configured as a secret with at least 32 characters; there is no insecure default.
 - Tests: Vitest and pytest; CI via GitHub Actions.
 - GitHub Pages cannot host a Next.js server runtime: keep the frontend fully static. Never put secrets in browser code.
 - Course content is version-controlled and language-neutral in structure. Initial instruction locale is English (en); target locale is Standard German (de-DE).
@@ -32,6 +34,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 Web: cd apps/web && npm install && npm run dev; checks: npm run lint && npm run typecheck && npm test && npm run build.
 For project Pages build set NEXT_PUBLIC_BASE_PATH=/lingura.
 API: cd apps/api && pip install -r requirements.txt && uvicorn app.main:app --reload; tests: pytest.
+Set JWT_SECRET in the API environment to a random secret of at least 32 characters before using registration/login. Set JWT_ACCESS_TOKEN_MINUTES only when a different access-token lifetime is required (default 20 minutes; maximum 60).
 Migrations: from apps/api, alembic upgrade head (local/test DB only unless hosted migration is explicitly approved).
 Health endpoint: GET /api/v1/health.
 
@@ -60,8 +63,8 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-02 | Complete | German A0–C2 curriculum blueprint. | Initial blueprint merged; expert validation and detailed unit sequencing remain. |
 | T-03 | Draft authored | A0/pre-A1 German course. | 6 units/12 lessons and assessment pack merged; educator review, audio assets and beginner pilot remain. |
 | T-04 | Complete | Reusable player, exercise engine and playable routes for all 12 A0 lessons. | Multiple-choice, text-entry, matching and sentence-order work; listening, writing and progress persistence remain. |
-| T-05a | In progress | Learner data foundation. | SQLAlchemy models, constraints, migration and SQLite tests pass. |
-| T-05b | Planned | Registration, login and authenticated learner-progress API. | Password hashing, token expiry, authorization and API tests pass. |
+| T-05a | Complete · PR #11 | Learner data foundation. | SQLAlchemy models, constraints, migration and SQLite tests pass. |
+| T-05b | In progress | Registration, login and authenticated learner-progress API. | Argon2 password hashing, short-lived JWT, per-learner authorization and API tests pass. |
 | T-05c | Planned | Frontend account and progress sync. | Learners can register, sign in, resume and delete their account/data. |
 | T-06 | Planned | Audio, pronunciation, listening and speaking. | Rights metadata, playback, recording permissions and fallbacks tested. |
 | T-07 | Planned | Reviewed A1–C2 course content releases. | Every level passes the same content and editorial QA gates. |
