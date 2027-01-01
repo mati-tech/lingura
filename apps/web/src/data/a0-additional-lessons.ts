@@ -1,0 +1,150 @@
+import type { Lesson } from "@/lib/lesson-types";
+
+export const a0AdditionalLessons: Lesson[] = [
+  {
+    id: "a0-u1-l1-sounds", level: "A0", unit: "Unit 1 · First contact",
+    title: "German sounds and the alphabet", estimatedMinutes: 15,
+    objective: "Recognise important German letter names and spelling patterns, then spell a name slowly.",
+    introduction: "German uses the Latin alphabet, plus ä, ö, ü and ß. Several familiar letters have different names or sounds. The English cues below are approximations, not phonetic transcriptions.",
+    dialogue: [
+      { speaker: "Mia", german: "Wie schreibt man deinen Namen?", english: "How do you spell your name?" },
+      { speaker: "Noah", german: "N-o-a-h. Ich buchstabiere: N, O, A, H.", english: "N-o-a-h. I'll spell it: N, O, A, H." },
+      { speaker: "Mia", german: "Danke!", english: "Thank you!" },
+    ],
+    vocabulary: [
+      { german: "wie", english: "how", pronunciation: "vee", note: "The ie spelling has a long ee sound." },
+      { german: "mein", english: "my", pronunciation: "mine", note: "The ei spelling sounds like the vowel in English my." },
+      { german: "Wasser", english: "water", pronunciation: "VAH-ser", note: "German w sounds like English v." },
+      { german: "Zeit", english: "time", pronunciation: "tsайт", note: "German z sounds like ts." },
+      { german: "Schule", english: "school", pronunciation: "SHOO-leh", note: "sch sounds like English sh." },
+      { german: "Straße", english: "street", note: "ß represents a sharp s sound; it is not a B." },
+    ],
+    explanation: [
+      { heading: "ei and ie", body: "ei is commonly pronounced like the vowel in English my: mein. ie is commonly a long ee sound: wie." },
+      { heading: "w, v and z", body: "German w sounds like English v. German v is often pronounced like f in common words such as Vater. German z is pronounced ts, as in Zeit." },
+      { heading: "Special letters", body: "Ä, ö and ü are distinct German vowels. ß represents a sharp s sound. Keep these spellings accurate; do not silently replace them with a, o or u." },
+    ],
+    exercises: [
+      { id: "ie-sound", type: "multiple_choice", prompt: "Which spelling commonly has a long “ee” sound?", options: [{id:"a",label:"ei"},{id:"b",label:"ie"}], correctOptionId:"b", explanation:"ie is commonly a long ee sound, as in wie." },
+      { id: "w-sound", type: "multiple_choice", prompt: "In Wasser, the German w sounds most like…", options: [{id:"a",label:"English w"},{id:"b",label:"English v"}], correctOptionId:"b", explanation:"German w is pronounced like English v." },
+      { id: "z-sound", type: "text_entry", prompt: "Which German letter represents the ts sound?", acceptedAnswers:["z","Z"], placeholder:"One letter", explanation:"German z is pronounced ts, as in Zeit." },
+      { id: "spell-word", type: "matching", prompt: "Match each spelling pattern or letter to its example.", pairs: [{id:"ei",left:"ei",right:"mein"},{id:"ie",left:"ie",right:"wie"},{id:"sch",left:"sch",right:"Schule"}], explanation:"mein uses ei, wie uses ie, and Schule begins with sch." },
+    ],
+  },
+  {
+    id: "a0-u2-l1-introductions", level: "A0", unit: "Unit 2 · Who are you?",
+    title: "Names and introductions", estimatedMinutes: 20,
+    objective: "Say your name, ask another person's name and use a simple introduction.",
+    introduction: "Learn a few complete phrases first. Use du with someone you address informally and the capitalised Sie in a formal situation.",
+    dialogue: [
+      { speaker: "Anna", german: "Hallo! Ich heiße Anna. Wie heißt du?", english: "Hello! My name is Anna. What is your name?" },
+      { speaker: "Sam", german: "Ich heiße Sam. Freut mich.", english: "My name is Sam. Nice to meet you." },
+      { speaker: "Anna", german: "Freut mich auch.", english: "Nice to meet you too." },
+    ],
+    vocabulary: [
+      { german: "ich", english: "I" }, { german: "du", english: "you (informal, one person)" },
+      { german: "Sie", english: "you (formal)", note: "Capitalise formal Sie." },
+      { german: "heißen", english: "to be called" }, { german: "Freut mich.", english: "Nice to meet you." },
+      { german: "Wie heißt du?", english: "What is your name? (informal)" },
+    ],
+    explanation: [
+      { heading: "Learn the phrase", body: "Ich heiße … means My name is …. The verb heißen means to be called. Wie heißt du? asks one person their name informally." },
+      { heading: "Formal and informal you", body: "Use du in an informal conversation. Use capitalised Sie in a formal conversation: Wie heißen Sie? The form Sie is also used with a formal verb ending." },
+      { heading: "The verb sein", body: "Learn these common forms as a set: ich bin (I am), du bist (you are), Sie sind (you are, formal)." },
+    ],
+    exercises: [
+      { id:"sein-ich",type:"multiple_choice",prompt:"Complete: Ich ___ Alex.",options:[{id:"a",label:"bin"},{id:"b",label:"bist"}],correctOptionId:"a",explanation:"Ich bin means I am." },
+      { id:"heisst-du",type:"text_entry",prompt:"Complete: Wie ___ du?",acceptedAnswers:["heißt"],placeholder:"German verb",explanation:"Wie heißt du? means What is your name? (informal)." },
+      { id:"formal",type:"multiple_choice",prompt:"Which word completes the formal question: Wie heißen ___?",options:[{id:"a",label:"du"},{id:"b",label:"Sie"}],correctOptionId:"b",explanation:"Sie is the formal form of you and is capitalised." },
+      { id:"nice-meet",type:"matching",prompt:"Match the introduction phrases.",pairs:[{id:"name",left:"Ich heiße …",right:"My name is …"},{id:"ask",left:"Wie heißt du?",right:"What is your name?"},{id:"meet",left:"Freut mich.",right:"Nice to meet you."}],explanation:"These are useful complete phrases for a first introduction."},
+    ],
+  },
+  {
+    id: "a0-u2-l2-countries", level: "A0", unit: "Unit 2 · Who are you?",
+    title: "Countries and languages", estimatedMinutes: 20,
+    objective: "Say where you are from and name a language you speak.",
+    introduction: "Use the phrase Ich komme aus … for where you come from and Ich spreche … for a language you speak. Do not assume someone's nationality from the languages they speak.",
+    dialogue: [
+      { speaker:"A",german:"Woher kommst du?",english:"Where are you from? (informal)" },
+      { speaker:"B",german:"Ich komme aus Afghanistan.",english:"I come from Afghanistan." },
+      { speaker:"A",german:"Welche Sprachen sprichst du?",english:"Which languages do you speak?" },
+      { speaker:"B",german:"Ich spreche Dari und Englisch.",english:"I speak Dari and English." },
+    ],
+    vocabulary: [
+      {german:"Deutschland",english:"Germany"},{german:"Afghanistan",english:"Afghanistan"},
+      {german:"die Sprache",english:"language"},{german:"Deutsch",english:"German"},
+      {german:"Englisch",english:"English"},{german:"Persisch",english:"Persian"},
+      {german:"Arabisch",english:"Arabic"},{german:"kommen",english:"to come"},
+      {german:"sprechen",english:"to speak"},
+    ],
+    explanation: [
+      {heading:"Ask about origin",body:"Woher kommst du? is informal. Woher kommen Sie? is formal. Answer with Ich komme aus …, for example Ich komme aus Afghanistan."},
+      {heading:"Ask about languages",body:"Welche Sprachen sprichst du? means Which languages do you speak? Answer with Ich spreche …."},
+      {heading:"A common verb pattern",body:"Many regular verbs use -e with ich and -st with du: ich komme, du kommst. sprechen changes its stem vowel in the du form: du sprichst."},
+    ],
+    exercises: [
+      {id:"aus",type:"multiple_choice",prompt:"Complete: Ich komme ___ Deutschland.",options:[{id:"a",label:"aus"},{id:"b",label:"auf"}],correctOptionId:"a",explanation:"Use aus in this phrase: Ich komme aus Deutschland."},
+      {id:"spreche",type:"text_entry",prompt:"Complete: Ich ___ Englisch.",acceptedAnswers:["spreche"],placeholder:"Verb form",explanation:"Ich spreche means I speak."},
+      {id:"origin-question",type:"multiple_choice",prompt:"Which question means “Where are you from?”",options:[{id:"a",label:"Woher kommst du?"},{id:"b",label:"Wie heißt du?"}],correctOptionId:"a",explanation:"Woher kommst du? asks about a person's origin."},
+      {id:"language-match",type:"matching",prompt:"Match each language name.",pairs:[{id:"de",left:"Deutsch",right:"German"},{id:"en",left:"Englisch",right:"English"},{id:"fa",left:"Persisch",right:"Persian"}],explanation:"Deutsch is German, Englisch is English, and Persisch is Persian."},
+    ],
+  },
+  {
+    id: "a0-u3-l1-numbers", level: "A0", unit: "Unit 3 · Numbers and details",
+    title: "Numbers and contact details", estimatedMinutes: 20,
+    objective: "Recognise numbers 0–20, tens to 100 and exchange a fictional phone number.",
+    introduction: "Learn numbers in small groups. In German, phone numbers are commonly spoken digit by digit. Use fictional numbers in public practice; never share real contact details in a public activity.",
+    dialogue: [
+      {speaker:"Mia",german:"Wie ist deine Telefonnummer?",english:"What is your phone number? (informal)"},
+      {speaker:"Noah",german:"Null, eins, sieben, drei …",english:"Zero, one, seven, three …"},
+      {speaker:"Mia",german:"Noch einmal, bitte.",english:"Once again, please."},
+      {speaker:"Noah",german:"Natürlich. Langsam, bitte.",english:"Of course. Slowly, please."},
+    ],
+    vocabulary: [
+      {german:"null",english:"zero"},{german:"eins",english:"one"},{german:"zwei",english:"two"},
+      {german:"drei",english:"three"},{german:"vier",english:"four"},{german:"fünf",english:"five"},
+      {german:"sechs",english:"six"},{german:"sieben",english:"seven"},{german:"acht",english:"eight"},
+      {german:"neun",english:"nine"},{german:"zehn",english:"ten"},{german:"elf",english:"eleven"},
+      {german:"zwölf",english:"twelve"},{german:"zwanzig",english:"twenty"},{german:"hundert",english:"one hundred"},
+    ],
+    explanation: [
+      {heading:"Numbers 0–20",body:"Learn the basic sequence: null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf, dreizehn, vierzehn, fünfzehn, sechzehn, siebzehn, achtzehn, neunzehn, zwanzig."},
+      {heading:"Tens",body:"The tens include dreißig (30), vierzig (40), fünfzig (50), sechzig (60), siebzig (70), achtzig (80), neunzig (90) and hundert (100)."},
+      {heading:"Say a number again",body:"Use Noch einmal, bitte (Once again, please) or Langsam, bitte (Slowly, please) when you need repetition."},
+    ],
+    exercises: [
+      {id:"number-three",type:"multiple_choice",prompt:"Which German word means 3?",options:[{id:"a",label:"drei"},{id:"b",label:"dreißig"},{id:"c",label:"dreizehn"}],correctOptionId:"a",explanation:"drei is 3; dreißig is 30 and dreizehn is 13."},
+      {id:"fuenfzehn",type:"text_entry",prompt:"What number is fünfzehn?",acceptedAnswers:["15","fifteen"],placeholder:"Number",explanation:"fünfzehn is 15."},
+      {id:"forty",type:"multiple_choice",prompt:"What number is vierzig?",options:[{id:"a",label:"14"},{id:"b",label:"40"},{id:"c",label:"4"}],correctOptionId:"b",explanation:"vierzig means 40."},
+      {id:"repeat",type:"matching",prompt:"Match the useful number-exchange phrases.",pairs:[{id:"again",left:"Noch einmal, bitte.",right:"Once again, please."},{id:"slow",left:"Langsam, bitte.",right:"Slowly, please."},{id:"phone",left:"Telefonnummer",right:"Phone number"}],explanation:"These phrases help you exchange numbers clearly."},
+    ],
+  },
+  {
+    id: "a0-u3-l2-dates", level: "A0", unit: "Unit 3 · Numbers and details",
+    title: "Days, dates and simple appointments", estimatedMinutes: 20,
+    objective: "Recognise the days of the week and arrange a simple meeting with a model.",
+    introduction: "Use am with days and um with clock times. Learn these as useful chunks before studying more detailed time expressions.",
+    dialogue: [
+      {speaker:"Anna",german:"Passt dir Montag um zehn Uhr?",english:"Does Monday at ten o'clock work for you? (informal)"},
+      {speaker:"Sam",german:"Ja, das passt.",english:"Yes, that works."},
+      {speaker:"Anna",german:"Bis Montag!",english:"See you on Monday!"},
+    ],
+    vocabulary: [
+      {german:"Montag",english:"Monday"},{german:"Dienstag",english:"Tuesday"},{german:"Mittwoch",english:"Wednesday"},
+      {german:"Donnerstag",english:"Thursday"},{german:"Freitag",english:"Friday"},{german:"Samstag",english:"Saturday"},
+      {german:"Sonntag",english:"Sunday"},{german:"heute",english:"today"},{german:"morgen",english:"tomorrow"},
+      {german:"die Uhr",english:"clock / o'clock"},
+    ],
+    explanation: [
+      {heading:"Days of the week",body:"Montag is Monday, Dienstag Tuesday, Mittwoch Wednesday, Donnerstag Thursday, Freitag Friday, Samstag Saturday and Sonntag Sunday."},
+      {heading:"Use am and um",body:"Use am with days: am Montag (on Monday). Use um with clock times: um zehn Uhr (at ten o'clock)."},
+      {heading:"Arrange a meeting",body:"Passt dir Montag? asks Does Monday work for you? Ja, das passt means Yes, that works."},
+    ],
+    exercises: [
+      {id:"am-day",type:"multiple_choice",prompt:"How do you say “on Friday”?",options:[{id:"a",label:"am Freitag"},{id:"b",label:"um Freitag"}],correctOptionId:"a",explanation:"Use am with days of the week."},
+      {id:"um-time",type:"multiple_choice",prompt:"How do you say “at eight o'clock”?",options:[{id:"a",label:"am acht Uhr"},{id:"b",label:"um acht Uhr"}],correctOptionId:"b",explanation:"Use um with clock times."},
+      {id:"tomorrow",type:"text_entry",prompt:"If today is Montag, tomorrow is…",acceptedAnswers:["Dienstag","dienstag"],placeholder:"Day in German",explanation:"Morgen ist Dienstag means Tomorrow is Tuesday."},
+      {id:"day-match",type:"matching",prompt:"Match the German days.",pairs:[{id:"mo",left:"Montag",right:"Monday"},{id:"mi",left:"Mittwoch",right:"Wednesday"},{id:"so",left:"Sonntag",right:"Sunday"}],explanation:"Montag is Monday, Mittwoch is Wednesday, and Sonntag is Sunday."},
+    ],
+  },
+];
