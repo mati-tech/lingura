@@ -7,7 +7,7 @@ import type { Lesson, LessonExercise } from "@/lib/lesson-types";
 
 function hasCompleteAnswer(exercise: LessonExercise, answer: ExerciseAnswer): boolean {
   if (exercise.type === "matching") {
-    return Array.isArray(answer) && answer.length === exercise.pairs.length && answer.every(Boolean);
+    return Array.isArray(answer) && answer.length === exercise.pairs.length && exercise.pairs.every((_, index) => Boolean(answer[index]));
   }
   if (exercise.type === "sentence_order") {
     return Array.isArray(answer) && answer.length === exercise.tokens.length;
