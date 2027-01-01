@@ -10,8 +10,8 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | Static web foundation | 🟡 | apps/web |
 | FastAPI foundation | 🟡 | apps/api |
 | German curriculum blueprint | 🟡 | curriculum/german/ |
+| German A0 authored draft | 🟡 | content/de-DE/en/a0/ |
 | German A0–C2 navigation | 🟡 | apps/web/src/data/german-curriculum.ts |
-| Authored lesson content | ❌ | content/de/en (not started) |
 | Neon persistence/migrations | ❌ | planned |
 | Render / Pages deployment | ❌ | planned; owner approval required |
 | CI | 🟡 | .github/workflows/ci.yml |
@@ -56,8 +56,8 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | ID | Status | Description | Acceptance |
 |---|---|---|---|
 | T-01 | In progress · agent-gpt · 2027-01-01 | Bootstrap docs, CI, static web shell, API health and German level map. | Web checks and API tests pass; Dockerfile/CI present; docs current; PR opened. |
-| T-02 | In progress · agent-gpt · 2027-01-01 | Full German CEFR curriculum matrix A0–C2, skill coverage, grammar inventory, vocabulary themes and assessment blueprint. | Initial matrix, grammar register and assessment framework authored; expert validation and detailed unit sequencing remain. |
-| T-03 | Planned | Author and review complete A0/pre-A1 course. | All A0 objectives, lesson schemas, explanations, practice and answer keys reviewed. |
+| T-02 | In progress · agent-gpt · 2027-01-01 | Full German CEFR curriculum matrix A0–C2, skill coverage, grammar inventory, vocabulary themes and assessment blueprint. | Initial matrix, grammar register, vocabulary progression and assessment framework authored; expert validation and detailed unit sequencing remain. |
+| T-03 | In progress · agent-gpt · 2027-01-01 | Author A0/pre-A1 German course. | First 6-unit/12-lesson draft and assessment pack authored; educator review, audio assets and beginner pilot remain. |
 | T-04 | Planned | Reusable lesson player and exercise engine. | Vocabulary, matching, cloze, multiple-choice, sentence-building, listening and writing activities tested. |
 | T-05 | Planned | Accounts, learner profiles, Neon schema and migrations. | Auth/progress tested; local migration verified; hosted migration only with approval. |
 | T-06 | Planned | Audio, pronunciation, listening and speaking. | Rights metadata, playback, recording permissions and fallbacks tested. |
@@ -66,4 +66,4 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-09 | Planned | GitHub Pages and Render production deployment. | Static app/API/CORS/health verified; owner approves settings and deployment. |
 
 ## 9. Curriculum guardrails
-Scope is A0/pre-A1 through C2, not C1. CEFR describes communicative competence; do not invent official vocabulary-count requirements. Separate general CEFR preparation from protected Goethe/telc exam content and do not imply endorsement. The current matrix is a project blueprint and requires expert review; it is not an official CEFR mapping or a completed course.
+Scope is A0/pre-A1 through C2, not C1. CEFR describes communicative competence; do not invent official vocabulary-count requirements. Separate general CEFR preparation from protected Goethe/telc exam content and do not imply endorsement. The current matrix is a project blueprint and requires expert review; it is not an official CEFR mapping or a completed course. The A0 content is an authored draft, not reviewed or piloted courseware.
