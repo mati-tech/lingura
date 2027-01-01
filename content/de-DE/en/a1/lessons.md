@@ -125,6 +125,30 @@ Arrange a fictional meeting. Suggest a day and time, ask whether it works, and a
 
 ---
 
+### Unit 1 reading and writing check — A weekly timetable
+
+**Read**
+
+> Montag: 9 Uhr Deutschkurs.  
+> Dienstag: 18 Uhr Sport.  
+> Mittwoch: Ich arbeite bis 16 Uhr.  
+> Donnerstag: 19 Uhr Freunde treffen.  
+> Freitag: Ich habe frei.
+
+**Check understanding**
+
+1. On which day is the German course?
+2. What happens on Thursday?
+3. When does the person finish work on Wednesday?
+
+**Answer key:** 1 Monday. 2 They meet friends at 7 p.m. 3 At 4 p.m.
+
+**Write**
+
+Write a four-line timetable for an imaginary week. Include two times and one frequency word such as *oft* or *manchmal*.
+
+---
+
 ## Unit 2 — People and home
 
 ### Lesson 2.1 — Family, friends and possessives
@@ -235,6 +259,28 @@ Describe an imaginary room using at least four objects and three location phrase
 
 ---
 
+### Unit 2 reading and writing check — A room advertisement
+
+**Read**
+
+> **Zimmer in einer Wohnung**  
+> Das Zimmer ist hell und ruhig. Es gibt ein Bett, einen Schreibtisch und einen Schrank. Die Küche ist neben dem Wohnzimmer. Das Bad ist klein, aber modern. Die Wohnung ist in der Nähe vom Bahnhof.
+
+**Check understanding**
+
+1. Is the room dark or bright?
+2. Name two pieces of furniture.
+3. Where is the kitchen?
+4. Is the apartment near the station?
+
+**Answer key:** 1 Bright. 2 A bed, desk or wardrobe. 3 Next to the living room. 4 Yes.
+
+**Write**
+
+Write a 4–5 sentence description of an imaginary room. Include two objects and two location phrases. Use *es gibt …* as a useful pattern.
+
+---
+
 ## Unit 3 — Food and shopping
 
 ### Lesson 3.1 — Food, quantities and the accusative
@@ -329,6 +375,31 @@ B: *Bitte schön.*
 **Use it**
 
 Role-play buying two items. Ask the price, understand the total and close the exchange politely. Use fictional prices.
+
+---
+
+### Unit 3 reading and writing check — A shopping list
+
+**Read**
+
+> **Einkaufsliste**  
+> - ein Kilo Äpfel  
+> - eine Packung Reis  
+> - eine Flasche Wasser  
+> - zwei Tomaten  
+> - ein Stück Käse
+
+**Check understanding**
+
+1. How many tomatoes are needed?
+2. Which item is bought by the kilo?
+3. Is the water in a bottle or a carton?
+
+**Answer key:** 1 Two. 2 Apples. 3 In a bottle.
+
+**Write**
+
+Make a shopping list for an imaginary meal with five items. Then write two sentences: *Ich brauche …* and *Ich kaufe …*. Check the article of each noun.
 
 ---
 
@@ -447,6 +518,28 @@ Plan a relaxed weekend using three activities. Include one separable verb and on
 
 ---
 
+### Unit 4 reading and writing check — A short course notice
+
+**Read**
+
+> **Deutsch lernen am Abend**  
+> Der Kurs ist am Montag und Mittwoch von 18 bis 19:30 Uhr. Der Unterricht beginnt am 8. April. Die Gruppe ist klein. Sie können Fragen stellen und zusammen sprechen. Anmeldung: im Büro, Zimmer 12.
+
+**Check understanding**
+
+1. On which days is the course?
+2. When does it begin?
+3. Where can a learner register?
+4. What can learners do in class?
+
+**Answer key:** 1 Monday and Wednesday. 2 On 8 April. 3 In the office, room 12. 4 Ask questions and speak together.
+
+**Write**
+
+Write a short message asking for one more detail about the course. Use a polite greeting, one question and a closing.
+
+---
+
 ## Unit 5 — Around town
 
 ### Lesson 5.1 — Places, directions and transport
@@ -551,6 +644,26 @@ Choose two fictional places and plan a route by public transport. Ask for the ro
 
 ---
 
+### Unit 5 reading and writing check — A simple route
+
+**Read**
+
+> Vom Bahnhof zum Museum: Gehen Sie zuerst geradeaus bis zur Ampel. Biegen Sie dort rechts ab. Gehen Sie über die Brücke. Das Museum ist links, gegenüber dem Park.
+
+**Check understanding**
+
+1. What do you reach before turning?
+2. Do you turn left or right?
+3. Where is the museum?
+
+**Answer key:** 1 The traffic lights. 2 Right. 3 On the left, opposite the park.
+
+**Write**
+
+Write three short direction steps from an imaginary station to a familiar public place. Use *zuerst*, *dann* and *am Ende*.
+
+---
+
 ## Unit 6 — Invitations and messages
 
 ### Lesson 6.1 — Invitations, arrangements and reasons
@@ -647,6 +760,31 @@ Create a short conversation or message exchange. Include:
 - one modal or separable verb;
 - an invitation and response;
 - one reason or simple direction.
+
+### Unit 6 reading, writing and mediation check — Event message
+
+**Read**
+
+> Hallo! Am Samstag gibt es ein kleines Straßenfest im Stadtpark. Es beginnt um 14 Uhr. Wir treffen uns um Viertel vor zwei am Eingang. Es gibt Musik und Essen. Kommst du mit? Liebe Grüße, Nina
+
+**Check understanding**
+
+1. What day is the event?
+2. When does it begin?
+3. Where and when do they meet?
+4. Name two things at the event.
+
+**Answer key:** 1 Saturday. 2 At 2 p.m. 3 At the entrance at 1:45 p.m. 4 Music and food.
+
+**Write**
+
+Reply in 40–60 words. Accept or decline, give a simple reason and confirm or suggest a time.
+
+**Mediate**
+
+Imagine a friend understands only a little German. Tell them the essential event details in simple English or in German they already know: day, start time, meeting point and activities. Keep the facts accurate; you do not need to translate every word.
+
+---
 
 **Final task**
 
