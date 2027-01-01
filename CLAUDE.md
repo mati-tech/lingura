@@ -1,0 +1,1 @@
+Read AGENT.md before doing anything, then improvement.md and PROJECT_STATUS.md. Follow hard rules. One meaningful task per branch/PR. Use Conventional Commits; do not commit individual lines. Run lint, typecheck, tests and build. Update existing Markdown files. No hosted migrations, infrastructure changes, secrets changes, deployment or spending without owner approval.
