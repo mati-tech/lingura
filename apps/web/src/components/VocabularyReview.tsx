@@ -125,11 +125,7 @@ export function VocabularyReview({ cards }: { cards: VocabularyCard[] }) {
           <div className="vocabulary-review-check">✓</div>
           <h3>{reviewedGerman.length ? "Review session complete" : "You're all caught up!"}</h3>
           <p>{reviewedGerman.length ? "You reviewed " + reviewedGerman.length + " words. Your next reviews will appear when they are due." : "There are no words due right now. You can still practise the full A0 vocabulary set."}</p>
-          {includeAll || reviewedGerman.length ? (
-            <button type="button" className="lesson-primary" onClick={restartDueReview}>Review due words again</button>
-          ) : (
-            <button type="button" className="lesson-primary" onClick={startFullReview}>Study all {cards.length} words</button>
-          )}
+          <button type="button" className="lesson-primary" onClick={startFullReview}>Study all {cards.length} words</button>
         </div>
       )}
 
