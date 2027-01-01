@@ -15,7 +15,7 @@ export const a0AdditionalLessons: Lesson[] = [
       { german: "wie", english: "how", pronunciation: "vee", note: "The ie spelling has a long ee sound." },
       { german: "mein", english: "my", pronunciation: "mine", note: "The ei spelling sounds like the vowel in English my." },
       { german: "Wasser", english: "water", pronunciation: "VAH-ser", note: "German w sounds like English v." },
-      { german: "Zeit", english: "time", pronunciation: "tsайт", note: "German z sounds like ts." },
+      { german: "Zeit", english: "time", pronunciation: "tsait", note: "German z sounds like ts." },
       { german: "Schule", english: "school", pronunciation: "SHOO-leh", note: "sch sounds like English sh." },
       { german: "Straße", english: "street", note: "ß represents a sharp s sound; it is not a B." },
     ],

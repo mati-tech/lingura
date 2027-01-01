@@ -1,6 +1,6 @@
 # Project Status
 
-**Overall:** Foundation and curriculum blueprint merged; A0 course draft merged; six A0 lessons playable  
+**Overall:** Foundation and curriculum blueprint merged; A0 course draft merged; all twelve A0 lessons playable  
 **Product:** Lingura — language learning through English  
 **First course:** Standard German (Germany), A0/pre-A1 through C2
 
@@ -13,10 +13,9 @@
 - **T-04c — A0 course overview:** responsive overview of all 6 units and 12 drafted lessons, with honest playable/draft labels. Merged via PR #8; CI run 53141667770 passed API tests, frontend lint, typecheck, tests and static build.
 
 ## In progress
-- **T-04d — Expand interactive A0 coverage:** five additional lessons are authored as structured data and use a generated static lesson route. Together with the original greetings lesson, six of the twelve A0 lessons are playable. This milestone is awaiting CI and merge.
+- **T-04e — Complete interactive A0 coverage:** all twelve A0 draft lessons are now represented as structured lesson data and routed through the shared static lesson page. The final six lessons add object articles, identifying objects, family and haben, food requests, questions/negation, and a guided first conversation. CI and merge are pending.
 
 ## Not implemented yet
-- Interactive coverage for the remaining six A0 lessons.
 - Listening and writing activity types, licensed/original audio assets and playback.
 - Persistent learner progress and accounts; Neon database and migrations.
 - Native-speaker audio and pronunciation playback; speaking workflow.

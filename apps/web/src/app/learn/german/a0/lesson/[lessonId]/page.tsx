@@ -2,11 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/LessonPlayer";
 import { a0AdditionalLessons } from "@/data/a0-additional-lessons";
+import { a0FinalLessons } from "@/data/a0-final-lessons";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return a0AdditionalLessons.map((lesson) => ({ lessonId: lesson.id }));
+  return [...a0AdditionalLessons, ...a0FinalLessons].map((lesson) => ({ lessonId: lesson.id }));
 }
 
 export default async function A0AdditionalLessonPage({
@@ -15,7 +16,7 @@ export default async function A0AdditionalLessonPage({
   params: Promise<{ lessonId: string }>;
 }) {
   const { lessonId } = await params;
-  const lesson = a0AdditionalLessons.find((item) => item.id === lessonId);
+  const lesson = [...a0AdditionalLessons, ...a0FinalLessons].find((item) => item.id === lessonId);
   if (!lesson) notFound();
 
   return (

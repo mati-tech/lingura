@@ -34,7 +34,7 @@ Open findings only; remove each when resolved.
 ## IMP-005 — Lesson player is still a prototype
 - Severity: Medium
 - Where: apps/web/src/app/learn/german/a0/ and apps/web/src/lib/
-- Risk: Only part of the A0 course is playable and learner progress is not persisted.
-- Progress: Six lessons are playable through the shared lesson player with multiple-choice, text-entry and matching exercises; a static course overview lists all 12 drafted lessons.
-- Remaining fix: Convert the remaining six A0 lessons to structured data; add listening and writing activities; persist progress only after the learner account/privacy model is approved.
+- Risk: Listening, writing and persistent learner progress are not yet implemented.
+- Progress: All 12 drafted A0 lessons are playable through the shared static lesson route and reusable exercise player. Activities include multiple-choice, text-entry, matching and sentence-order.
+- Remaining fix: Add genuine listening and writing activities; persist progress only after the learner account/privacy model is approved; complete educator review and learner pilot.
 - Status: In progress
