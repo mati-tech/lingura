@@ -57,13 +57,25 @@ describe("vocabulary review scheduling", () => {
     expect(record.ease).toBeGreaterThanOrEqual(1.3);
   });
 
+  it("caps long review intervals at ten years", () => {
+    const result = scheduleNextReview(
+      { dueAt: now, intervalDays: 3000, repetitions: 10, ease: 5, updatedAt: now },
+      "easy",
+      now,
+    );
+    expect(result.intervalDays).toBe(3650);
+    expect(result.dueAt).toBe(now + 3650 * 24 * 60 * 60 * 1000);
+  });
+
   it("normalizes schedules saved before the update timestamp was introduced", () => {
     const normalized = normalizeReviewSchedule({
       Hallo: { dueAt: now, intervalDays: 1, repetitions: 1, ease: 2.5 },
       invalid: { dueAt: "tomorrow" },
+      outsideRange: { dueAt: now, intervalDays: 99999, repetitions: 1, ease: 2.5 },
     });
     expect(normalized.Hallo.updatedAt).toBe(0);
     expect(normalized.invalid).toBeUndefined();
+    expect(normalized.outsideRange).toBeUndefined();
   });
 
   it("merges local and remote schedules per word using the latest update timestamp", () => {
