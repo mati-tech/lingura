@@ -20,7 +20,6 @@
 
 - **T-06c — Listening-result account sync:** saves aggregate listening scores through the existing authenticated lesson-attempt endpoint. No answer text is sent; guests are prompted to sign in. Merged via PR #17; API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53156677685.
 
-## Completed recently
 - **T-07a — A0 vocabulary review:** spaced-review loop using the unique vocabulary from all 12 A0 lessons. Learners reveal meanings, rate recall (Again/Hard/Good/Easy), and receive a next-review interval. Merged via PR #19; API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53157487111. Initial schedule was device-local.
 
 ## In progress
