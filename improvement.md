@@ -6,7 +6,7 @@ Open findings only; remove each when resolved.
 - Severity: High
 - Where: curriculum/german/ and content/de-DE/en/
 - Risk: A0–C2 navigation and a broad matrix can be mistaken for a complete or officially validated course.
-- Progress: Initial A0–C2 outcomes, grammar inventory, vocabulary progression and assessment blueprint exist. A0 has 6 units/12 authored lessons and playable routes. A1 now has a first 6-unit/12-lesson authored draft and an assessment/review plan.
+- Progress: Initial A0–C2 outcomes, grammar inventory, vocabulary progression and assessment blueprint exist. A0 has 6 units/12 authored lessons and playable routes. A1 has a merged 6-unit/12-lesson authored draft, reading/writing/mediation checks and assessment plan.
 - Remaining fix: German educator review; validate grammar, naturalness and answer keys; add native-speaker audio with rights metadata; pilot with beginners; author A2–C2; record review evidence for each level.
 - Status: In progress
 
@@ -35,8 +35,8 @@ Open findings only; remove each when resolved.
 
 ## IMP-005 — Lesson player and progress
 - Severity: Medium
-- Where: apps/web/src/app/learn/german/a0/ and apps/web/src/lib/
+- Where: apps/web/src/app/learn/german/
 - Risk: Listening, writing and durable learner progress need further work.
-- Progress: All 12 drafted A0 lessons are playable. Account progress, aggregate listening attempts and vocabulary schedule sync are implemented. A1 content is authored in Markdown only; interactive routes and account-backed A1 progress do not yet exist. Production schema is applied at revision 20270101_0002; live API account-flow tests remain pending. Listening uses device-generated speech, not native-speaker recordings.
-- Remaining fix: Validate deployed account/progress flows; build A1 player routes and activities; add rights-cleared audio and writing activities; complete educator review and learner pilot.
+- Progress: All 12 drafted A0 lessons are playable. Account progress, aggregate listening attempts and vocabulary schedule sync are implemented. T-11 adds 12 A1 lesson routes, browser-generated listening comprehension, four interactive exercises per lesson, A1-specific progress and attempts, and a separate A1 spaced-review schedule. These routes and sync changes are under CI review; A1 content is not educator-reviewed. Listening uses device-generated speech, not native-speaker recordings.
+- Remaining fix: Validate deployed account/progress flows; finish T-11 CI; add rights-cleared audio and writing feedback; complete educator review and learner pilot.
 - Status: In progress
