@@ -11,7 +11,7 @@
 3. Use [the vocabulary map](german/vocabulary-map.md) for thematic progression, communicative functions, lexical depth and review design.
 4. Use [the assessment blueprint](german/assessment-blueprint.md) to design evidence of communicative ability and level-readiness.
 5. The authored course drafts are [A0/pre-A1](../content/de-DE/en/a0/README.md), [A1](../content/de-DE/en/a1/README.md) and [A2](../content/de-DE/en/a2/README.md).
-6. The interactive A0 and A1 routes live under apps/web/src/app/learn/german/a0/ and apps/web/src/app/learn/german/a1/. Both use the same exercise player; each level keeps its own progress and vocabulary schedule. A2 is currently an authored content draft; interactive routes are not implemented.
+6. The interactive A0, A1 and A2 routes live under apps/web/src/app/learn/german/a0/, apps/web/src/app/learn/german/a1/ and apps/web/src/app/learn/german/a2/. They use the same exercise player; each level keeps its own progress and vocabulary schedule. A2 route integration is under CI review.
 7. Author lessons only after objectives, prerequisites, examples, practice and answer explanations are defined.
 8. Record content provenance and review status for every published asset.
 
