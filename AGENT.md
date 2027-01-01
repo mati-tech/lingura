@@ -11,15 +11,17 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | FastAPI foundation | ✅ | apps/api |
 | German curriculum blueprint | ✅ | curriculum/german/ |
 | German A0 authored draft | 🟡 | content/de-DE/en/a0/; educator review pending |
+| German A1 authored draft | 🟡 | content/de-DE/en/a1/; educator review pending |
 | Interactive A0 lessons | ✅ | all twelve drafted lessons have playable routes |
+| Interactive A1 lessons | Planned | authoring is content-only; player integration not started |
 | Learner data and migrations | ✅ | apps/api/app/models.py; apps/api/migrations/ |
 | Learner auth and progress API | ✅ | apps/api/app/learners.py |
 | Learner account and progress sync UI | ✅ | apps/web/src/components/LearnerAccount.tsx |
 | Listening and vocabulary review | ✅ | ListeningPractice.tsx; VocabularyReview.tsx |
 | Neon production database | ✅ | project lingura; production branch; schema at revision 20270101_0002 |
 | Render API service | 🟢 | https://lingura-api.onrender.com; deploy is live and Render health probes return 200 |
-| GitHub Pages deployment | 🟡 | .github/workflows/pages.yml; first production publish pending |
-| CI | 🟡 | .github/workflows/ci.yml |
+| GitHub Pages deployment | 🟡 | .github/workflows/pages.yml; GitHub Pages must be enabled in repository settings |
+| CI | 🟢 | latest main CI passed; see workflow history |
 
 ## 3. Architecture
 - Frontend: Next.js + React + TypeScript, statically exported to apps/web/out for GitHub Pages at /lingura/.
@@ -75,7 +77,9 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-07a | Complete · PR #19 | A0 vocabulary review and spaced repetition. | Unique vocabulary from all 12 lessons can be reviewed, rated and scheduled locally; CI passed. |
 | T-07b | Complete · PR #20 | Synchronise vocabulary schedules with learner accounts. | Authenticated GET/PUT schedule API merges per-word updates by timestamp; migration, API tests and frontend CI passed. |
 | T-08 | Planned | Admin content management, analytics and multi-language onboarding. | Versioned course content manageable; second language needs no platform rewrite. |
-| T-09 | In progress | Production deployment and end-to-end account sync. | Render API live and healthy; GitHub Pages publishes with API URL; registration/login, lesson progress and vocabulary sync verified. |
+| T-09 | In progress | Production deployment and end-to-end account sync. | Pages publishes; API account flows and progress/vocabulary sync verified from live frontend. |
+| T-10 | Draft authored | German A1 course. | 6 units/12 lessons and assessment plan; educator review, audio and learner pilot pending. |
+| T-11 | Planned | Integrate A1 draft into interactive player. | A1 lesson routes, activities, listening, progress and vocabulary review pass CI. |
 
 ## 9. Curriculum guardrails
-The current matrix is a project blueprint and requires expert review; it is not an official CEFR mapping or a completed course. The A0 content is an authored draft, not reviewed or piloted courseware.
+The current matrix is a project blueprint and requires expert review; it is not an official CEFR mapping or a completed course. A0 and A1 are authored drafts, not reviewed or piloted courseware.
