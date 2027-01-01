@@ -36,24 +36,24 @@ export const a0CourseUnits = [
     id: "unit-4",
     title: "Things around you",
     lessons: [
-      { id: "objects", number: "4.1", title: "Objects and articles", duration: 20, status: "draft" },
-      { id: "identifying", number: "4.2", title: "What is it?", duration: 20, status: "draft" },
+      { id: "objects", number: "4.1", title: "Objects and articles", duration: 20, status: "playable", href: "/learn/german/a0/lesson/a0-u4-l1-objects" },
+      { id: "identifying", number: "4.2", title: "What is it?", duration: 20, status: "playable", href: "/learn/german/a0/lesson/a0-u4-l2-identifying" },
     ],
   },
   {
     id: "unit-5",
     title: "People and everyday needs",
     lessons: [
-      { id: "family", number: "5.1", title: "Family and haben", duration: 20, status: "draft" },
-      { id: "food", number: "5.2", title: "Food and polite requests", duration: 20, status: "draft" },
+      { id: "family", number: "5.1", title: "Family and haben", duration: 22, status: "playable", href: "/learn/german/a0/lesson/a0-u5-l1-family" },
+      { id: "food", number: "5.2", title: "Food and polite requests", duration: 22, status: "playable", href: "/learn/german/a0/lesson/a0-u5-l2-food" },
     ],
   },
   {
     id: "unit-6",
     title: "Simple exchanges",
     lessons: [
-      { id: "questions", number: "6.1", title: "Questions, not and none", duration: 20, status: "draft" },
-      { id: "conversation", number: "6.2", title: "Your first German conversation", duration: 25, status: "draft" },
+      { id: "questions", number: "6.1", title: "Questions, nicht and kein", duration: 22, status: "playable", href: "/learn/german/a0/lesson/a0-u6-l1-questions" },
+      { id: "conversation", number: "6.2", title: "Your first German conversation", duration: 25, status: "playable", href: "/learn/german/a0/lesson/a0-u6-l2-conversation" },
     ],
   },
 ] satisfies {

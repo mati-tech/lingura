@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { a0AdditionalLessons } from "./a0-additional-lessons";
+import { a0FinalLessons } from "./a0-final-lessons";
+
+const allAdditionalLessons = [...a0AdditionalLessons, ...a0FinalLessons];
 
 describe("additional A0 lesson content", () => {
   it("contains five unique, complete lessons", () => {
     expect(a0AdditionalLessons).toHaveLength(5);
-    expect(new Set(a0AdditionalLessons.map((lesson) => lesson.id)).size).toBe(5);
-    for (const lesson of a0AdditionalLessons) {
+    expect(a0FinalLessons).toHaveLength(6);
+    expect(allAdditionalLessons).toHaveLength(11);
+    expect(new Set(allAdditionalLessons.map((lesson) => lesson.id)).size).toBe(11);
+    for (const lesson of allAdditionalLessons) {
       expect(lesson.objective.length).toBeGreaterThan(20);
       expect(lesson.dialogue.length).toBeGreaterThanOrEqual(2);
       expect(lesson.vocabulary.length).toBeGreaterThanOrEqual(4);
