@@ -1,6 +1,6 @@
 # Project Status
 
-**Overall:** Platform foundation and German curriculum blueprint merged; all 12 drafted A0 lessons playable; learner data/auth API merged; frontend account/progress integration in progress  
+**Overall:** Platform foundation and German curriculum blueprint merged; all 12 drafted A0 lessons playable; learner accounts and progress sync UI merged; first browser-based pronunciation controls in progress  
 **Product:** Lingura — language learning through English  
 **First course:** Standard German (Germany), A0/pre-A1 through C2
 
@@ -10,14 +10,14 @@
 - **T-03 — A0 course draft:** 6 units and 12 lessons, English explanations, German examples/dialogues, pronunciation notes, controlled practice, answer keys, end task, formative checks and review plan. Merged via PR #5. Educator review, audio assets and learner pilot remain.
 - **T-04a–T-04e — Interactive A0 course:** all 12 drafted lessons have playable routes, matching and sentence-order activities, course navigation and responsive overview. Merged via PRs #6–#10; frontend and API CI passed.
 - **T-05a — Learner data foundation:** SQLAlchemy learner, course-progress and lesson-attempt models, Alembic migration and SQLite lifecycle tests. Merged via PR #11; CI run 53143982794 passed.
-- **T-05b — Learner authentication and progress API:** registration, login, Argon2 password hashing, short-lived JWTs, learner profile, per-learner course-progress read/write and aggregate lesson-attempt endpoints. Merged via PR #12; API and web CI run 53146367125 passed.
+- **T-05b — Learner authentication and progress API:** registration, login, Argon2 password hashing, short-lived JWTs, learner profile, per-learner course-progress read/write and aggregate lesson-attempt endpoints. Merged via PR #12; API and web CI run 53146367125 passed.\n- **T-05c — Frontend account and progress sync:** registration/login panel, current learner state and saved A0 progress; lesson completion writes progress and aggregate attempt scores to the authenticated API. Merged via PR #13; API pytest, frontend lint, typecheck, Vitest and production build all passed in CI run 53148902591.
 
 ## In progress
 - **T-05c — Frontend account and progress sync:** account panel for registration/login, current learner state and saved A0 progress; lesson completion writes progress and aggregate attempt scores to the authenticated API. Implementation on feat/T-05c-learner-account-ui; CI and review pending.
 
 ## Not implemented yet
 - Email verification, password reset, refresh/session revocation, rate limiting, consent and account deletion.
-- Listening audio, speaking/recording and writing feedback.
+- Native-speaker recorded audio, listening comprehension, speaking/recording and writing feedback.
 - Educator review and beginner pilot of A0; complete authored lessons across A1–C2.
 - Admin content management, analytics and multi-language onboarding.
 - Neon hosted database provisioning/connection and GitHub Pages/Render production deployment.
