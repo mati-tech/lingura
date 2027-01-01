@@ -27,7 +27,11 @@ export function normalizeReviewSchedule(value: unknown): ReviewSchedule {
       typeof record.dueAt !== "number" ||
       typeof record.intervalDays !== "number" ||
       typeof record.repetitions !== "number" ||
-      typeof record.ease !== "number"
+      typeof record.ease !== "number" ||
+      record.dueAt < 0 || record.dueAt > 4102444800000 ||
+      record.intervalDays < 0 || record.intervalDays > 3650 ||
+      record.repetitions < 0 || record.repetitions > 100000 ||
+      record.ease < 1.3 || record.ease > 5
     ) continue;
     normalized[word] = {
       dueAt: record.dueAt,
@@ -89,8 +93,10 @@ export function scheduleNextReview(
     ease += 0.15;
   }
 
+  intervalDays = Math.min(3650, intervalDays);
+
   return {
-    dueAt: now + intervalDays * 24 * 60 * 60 * 1000,
+    dueAt: Math.min(4102444800000, now + intervalDays * 24 * 60 * 60 * 1000),
     intervalDays,
     repetitions,
     ease: Math.min(5, ease),
