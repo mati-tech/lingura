@@ -2,20 +2,32 @@
 
 import { useState } from "react";
 import { evaluateExercise } from "@/lib/exercise-engine";
-import type { Lesson } from "@/lib/lesson-types";
+import type { ExerciseAnswer } from "@/lib/exercise-engine";
+import type { Lesson, LessonExercise } from "@/lib/lesson-types";
+
+function hasCompleteAnswer(exercise: LessonExercise, answer: ExerciseAnswer): boolean {
+  if (exercise.type === "matching") {
+    return Array.isArray(answer) && answer.length === exercise.pairs.length && exercise.pairs.every((_, index) => Boolean(answer[index]));
+  }
+  if (exercise.type === "sentence_order") {
+    return Array.isArray(answer) && answer.length === exercise.tokens.length;
+  }
+  return typeof answer === "string" && answer.trim().length > 0;
+}
 
 export function LessonPlayer({ lesson }: { lesson: Lesson }) {
   const [exerciseIndex, setExerciseIndex] = useState(0);
-  const [answer, setAnswer] = useState("");
+  const [answer, setAnswer] = useState<ExerciseAnswer>("");
   const [checked, setChecked] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [finished, setFinished] = useState(false);
   const exercise = lesson.exercises[exerciseIndex];
+  const result = exercise && checked ? evaluateExercise(exercise, answer) : null;
+  const answerComplete = exercise ? hasCompleteAnswer(exercise, answer) : false;
 
   function checkAnswer() {
-    if (!exercise || !answer.trim() || checked) return;
-    const result = evaluateExercise(exercise, answer);
-    if (result.correct) setCorrectCount((count) => count + 1);
+    if (!exercise || !answerComplete || checked) return;
+    if (evaluateExercise(exercise, answer).correct) setCorrectCount((count) => count + 1);
     setChecked(true);
   }
 
@@ -37,7 +49,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
     setFinished(false);
   }
 
-  const progress = finished ? 100 : ((exerciseIndex + (checked ? 1 : 0)) / lesson.exercises.length) * 100;
+  const progress = finished ? 100 : ((exerciseIndex + (checked ? 1 : 0)) / Math.max(lesson.exercises.length, 1)) * 100;
 
   return (
     <section className="lesson-player" aria-label="Interactive lesson practice">
@@ -60,7 +72,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           <p className="eyebrow">EXERCISE {exerciseIndex + 1}</p>
           <h2>{exercise.prompt}</h2>
 
-          {exercise.type === "multiple_choice" ? (
+          {exercise.type === "multiple_choice" && (
             <div className="exercise-options">
               {exercise.options.map((option) => (
                 <button
@@ -75,33 +87,82 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
                 </button>
               ))}
             </div>
-          ) : (
+          )}
+
+          {exercise.type === "text_entry" && (
             <label className="exercise-entry">
               <span>Your answer</span>
               <input
-                value={answer}
+                value={typeof answer === "string" ? answer : ""}
                 onChange={(event) => setAnswer(event.target.value)}
                 placeholder={exercise.placeholder ?? "Type your answer"}
                 disabled={checked}
                 onKeyDown={(event) => {
-                  if (event.key === "Enter" && !checked && answer.trim()) checkAnswer();
+                  if (event.key === "Enter" && answerComplete && !checked) checkAnswer();
                 }}
               />
             </label>
           )}
 
-          {checked && (
+          {exercise.type === "matching" && (
+            <div className="matching-list">
+              {exercise.pairs.map((pair, index) => (
+                <label className="matching-row" key={pair.id}>
+                  <strong>{pair.left}</strong>
+                  <select
+                    aria-label={`Meaning for ${pair.left}`}
+                    value={Array.isArray(answer) ? answer[index] ?? "" : ""}
+                    disabled={checked}
+                    onChange={(event) => {
+                      const next = Array.isArray(answer) ? [...answer] : [];
+                      next[index] = event.target.value;
+                      setAnswer(next);
+                    }}
+                  >
+                    <option value="">Choose meaning…</option>
+                    {exercise.pairs.map((option) => (
+                      <option key={option.id} value={option.id}>{option.right}</option>
+                    ))}
+                  </select>
+                </label>
+              ))}
+            </div>
+          )}
+
+          {exercise.type === "sentence_order" && (
+            <div className="sentence-builder">
+              <p className="sentence-helper">Tap the words in the correct order. Tap a selected word to remove it.</p>
+              <div className="sentence-answer" aria-label="Your sentence">
+                {Array.isArray(answer) && answer.map((tokenId, index) => {
+                  const token = exercise.tokens.find((item) => item.id === tokenId);
+                  return token ? (
+                    <button key={`${tokenId}-${index}`} type="button" disabled={checked} onClick={() => setAnswer((current) => Array.isArray(current) ? current.filter((id) => id !== tokenId) : [])}>
+                      {token.text} ×
+                    </button>
+                  ) : null;
+                })}
+                {(!Array.isArray(answer) || answer.length === 0) && <span>Build your sentence here</span>}
+              </div>
+              <div className="sentence-tokens">
+                {exercise.tokens.filter((token) => !Array.isArray(answer) || !answer.includes(token.id)).map((token) => (
+                  <button key={token.id} type="button" disabled={checked} onClick={() => setAnswer((current) => Array.isArray(current) ? [...current, token.id] : [token.id])}>
+                    {token.text}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {result && (
             <div className="exercise-feedback" role="status">
-              <strong>{evaluateExercise(exercise, answer).correct ? "Correct!" : "Not quite yet."}</strong>
-              <p>{exercise.explanation}</p>
+              <strong>{result.correct ? "Correct!" : "Not quite yet."}</strong>
+              <p>{result.explanation}</p>
             </div>
           )}
 
           <div className="exercise-actions">
             {!checked ? (
-              <button className="lesson-primary" onClick={checkAnswer} disabled={!answer.trim()}>
-                Check answer
-              </button>
+              <button className="lesson-primary" onClick={checkAnswer} disabled={!answerComplete}>Check answer</button>
             ) : (
               <button className="lesson-primary" onClick={nextExercise}>
                 {exerciseIndex + 1 === lesson.exercises.length ? "Finish lesson" : "Next exercise"}

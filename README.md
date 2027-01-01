@@ -12,7 +12,7 @@ A language-learning platform for English-speaking learners. First course: Standa
 The German curriculum blueprint is in [curriculum/README.md](curriculum/README.md). The first authored A0/pre-A1 course draft is available at [content/de-DE/en/a0/README.md](content/de-DE/en/a0/README.md). It contains 6 units and 12 lessons plus an assessment/review pack. This content is not yet educator-reviewed or piloted.
 
 ## Interactive lesson prototype
-The first playable lesson is available at `/learn/german/a0` in the web app. It demonstrates lesson explanations, dialogue, vocabulary and a small multiple-choice/text-entry exercise flow with immediate feedback. It is a prototype: it does not yet save progress or provide a full activity catalogue.
+The first playable lesson is available at `/learn/german/a0` in the web app. It demonstrates lesson explanations, dialogue, vocabulary and a small multiple-choice, text-entry, matching and sentence-order exercise flow with immediate feedback. It is a prototype: it does not yet save progress or provide a full activity catalogue.
 
 ## Run locally
 Web: `cd apps/web && npm install && npm run dev`

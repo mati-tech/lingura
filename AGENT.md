@@ -59,7 +59,7 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-01 | Complete · merged 2027-01-01 | Bootstrap docs, CI, static web shell, API health and German level map. | Foundation CI passed; merged to main. |
 | T-02 | Complete · merged 2027-01-01 | German A0–C2 curriculum matrix, skill coverage, grammar inventory, vocabulary themes and assessment blueprint. | Initial blueprint merged; expert validation and detailed unit sequencing remain. |
 | T-03 | Draft authored · merged 2027-01-01 | Author A0/pre-A1 German course. | 6 units/12 lessons and assessment pack merged; educator review, audio assets and beginner pilot remain. |
-| T-04 | In progress | Reusable lesson player and exercise engine. | Playable lesson route, reusable typed lesson model, multiple-choice/text-entry evaluation, feedback and tests; expand activity types and progress persistence. |
+| T-04 | In progress | Reusable lesson player and exercise engine. | First lesson route and multiple-choice, text-entry, matching and sentence-order activities with feedback/tests; listening, writing, all-lesson coverage and progress persistence remain. |
 | T-05 | Planned | Accounts, learner profiles, Neon schema and migrations. | Auth/progress tested; local migration verified; hosted migration only with approval. |
 | T-06 | Planned | Audio, pronunciation, listening and speaking. | Rights metadata, playback, recording permissions and fallbacks tested. |
 | T-07 | Planned | Reviewed A1–C2 course content releases. | Every level passes the same content and editorial QA gates. |

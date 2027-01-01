@@ -34,6 +34,7 @@ Open findings only; remove each when resolved.
 ## IMP-005 — Lesson player is still a prototype
 - Severity: Medium
 - Where: apps/web/src/app/learn/german/a0/ and apps/web/src/lib/
-- Risk: Only a small sample lesson and two exercise types are playable; learner progress is not persisted.
-- Fix: Add matching and sentence-building tasks, make all A0 lesson content machine-readable, add accessible media and connect progress only after the learner account/privacy model is approved.
+- Risk: Only one sample lesson is playable and learner progress is not persisted.
+- Progress: The sample lesson now supports multiple-choice, text-entry, matching and sentence-order tasks.
+- Remaining fix: Convert all A0 lesson content to structured data; add listening and writing activities; persist progress only after the learner account/privacy model is approved.
 - Status: In progress
