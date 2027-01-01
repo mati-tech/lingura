@@ -16,18 +16,16 @@
 ## Completed recently
 - **T-06a — Browser-based German speech playback:** reusable client-side playback control for every A0 dialogue line and vocabulary item. Uses an available German system voice through the browser Speech Synthesis API; no paid service or external audio asset is required. Merged via PR #14; API pytest, frontend lint, typecheck, Vitest and production build passed in CI run 53151992259.
 
-## Completed recently
 - **T-06b — A0 listening comprehension:** line-by-line listening practice on all 12 A0 lesson routes, with device-generated German speech, English meaning choices, immediate feedback, score and replay. Merged via PR #16; API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53156231414.
 
-## Completed recently
 - **T-06c — Listening-result account sync:** saves aggregate listening scores through the existing authenticated lesson-attempt endpoint. No answer text is sent; guests are prompted to sign in. Merged via PR #17; API pytest, frontend lint, typecheck, Vitest and static production build passed in CI run 53156677685.
 
 ## In progress
-- No active implementation milestone. Next planned work: an A0 vocabulary-review and spaced-repetition loop; recorded audio and speaking assessment remain separate content/media milestones.
+- **T-07a — A0 vocabulary review:** a spaced-review loop using the unique vocabulary from all 12 A0 lessons. Learners reveal meanings, rate recall (Again/Hard/Good/Easy), and receive a next-review interval. Scheduling is stored in this browser only; account sync is not included in this milestone.
 
 ## Not implemented yet
 - Email verification, password reset, refresh/session revocation, rate limiting, consent and account deletion.
-- Native-speaker recorded audio, speaking/recording and writing feedback. Listening activities currently use device-generated speech, not recorded voices. Completed listening scores are saved through the existing learner attempt API; cloud sync still requires the hosted API and database to be configured.
+- Native-speaker recorded audio, speaking/recording and writing feedback. Vocabulary review is currently device-local and is not synchronised across devices. Listening activities currently use device-generated speech, not recorded voices. Completed listening scores are saved through the existing learner attempt API; cloud sync still requires the hosted API and database to be configured.
 - Educator review and beginner pilot of A0; complete authored lessons across A1–C2.
 - Admin content management, analytics and multi-language onboarding.
 - Neon hosted database provisioning/connection and GitHub Pages/Render production deployment.
