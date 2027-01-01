@@ -9,14 +9,15 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | Coordination/docs | 🟡 | AGENT.md, improvement.md, PROJECT_STATUS.md |
 | Static web foundation | 🟡 | apps/web |
 | FastAPI foundation | 🟡 | apps/api |
-| German A0–C2 roadmap | 🟡 | apps/web/src/data/german-curriculum.ts |
-| Full lesson content | ❌ | content/de/en |
+| German curriculum blueprint | 🟡 | curriculum/german/ |
+| German A0–C2 navigation | 🟡 | apps/web/src/data/german-curriculum.ts |
+| Authored lesson content | ❌ | content/de/en (not started) |
 | Neon persistence/migrations | ❌ | planned |
 | Render / Pages deployment | ❌ | planned; owner approval required |
 | CI | 🟡 | .github/workflows/ci.yml |
 
 ## 3. Architecture
-- Frontend: Next.js + React + TypeScript, static export to `apps/web/out` for GitHub Pages.
+- Frontend: Next.js + React + TypeScript, statically exported to `apps/web/out` for GitHub Pages.
 - Backend: FastAPI/Python, Dockerized for Render.
 - Database: Neon PostgreSQL; SQLAlchemy 2 + Alembic when persistence is implemented.
 - Tests: Vitest and pytest; CI via GitHub Actions.
@@ -40,6 +41,8 @@ Health endpoint: `GET /api/v1/health`.
 - Inspect main and open PRs before each task. Preserve concurrent work.
 - Update existing Markdown docs in place; no append-only activity logs.
 - Accessible, responsive, keyboard-friendly UI; English explanations for beginners.
+- Curriculum content must identify objective, level, skill, prerequisites, examples, practice, feedback and review status.
+- Keep original content and asset provenance; do not copy protected textbook or examination materials.
 
 ## 6. Hard rules
 Never commit secrets. Never fabricate tests/deployments. No hosted migrations, infrastructure changes, production deployment, secrets/DNS changes, paid APIs, schedulers, destructive data actions, or force-pushes without explicit owner approval. Keep unconfigured integrations inert. Use original or properly licensed learning materials and record attribution/licence.
@@ -47,12 +50,13 @@ Never commit secrets. Never fabricate tests/deployments. No hosted migrations, i
 ## 7. Workflow / definition of done
 Read AGENT.md, improvement.md and PROJECT_STATUS.md; inspect open PRs and latest main; claim one task; implement on its branch; run lint, typecheck, tests and build; update docs; open PR with task ID and evidence. Do not merge without owner approval unless explicitly delegated.
 Definition of done: lint ✅ typecheck ✅ tests ✅ build ✅ CI green ✅ docs updated ✅ PR references task.
+A curriculum blueprint is not authored lesson content. A level is not complete until lessons, answer keys, media metadata, assessments and editorial review pass their own gates.
 
 ## 8. Backlog
 | ID | Status | Description | Acceptance |
 |---|---|---|---|
 | T-01 | In progress · agent-gpt · 2027-01-01 | Bootstrap docs, CI, static web shell, API health and German level map. | Web checks and API tests pass; Dockerfile/CI present; docs current; PR opened. |
-| T-02 | Planned | Full German CEFR curriculum matrix A0–C2, skill coverage, grammar inventory, vocabulary themes and assessment blueprint. | Every level has outcomes, prerequisites, topic coverage and assessment criteria; gaps explicit. |
+| T-02 | In progress · agent-gpt · 2027-01-01 | Full German CEFR curriculum matrix A0–C2, skill coverage, grammar inventory, vocabulary themes and assessment blueprint. | Initial matrix, grammar register and assessment framework authored; expert validation and detailed unit sequencing remain. |
 | T-03 | Planned | Author and review complete A0/pre-A1 course. | All A0 objectives, lesson schemas, explanations, practice and answer keys reviewed. |
 | T-04 | Planned | Reusable lesson player and exercise engine. | Vocabulary, matching, cloze, multiple-choice, sentence-building, listening and writing activities tested. |
 | T-05 | Planned | Accounts, learner profiles, Neon schema and migrations. | Auth/progress tested; local migration verified; hosted migration only with approval. |
@@ -62,4 +66,4 @@ Definition of done: lint ✅ typecheck ✅ tests ✅ build ✅ CI green ✅ docs
 | T-09 | Planned | GitHub Pages and Render production deployment. | Static app/API/CORS/health verified; owner approves settings and deployment. |
 
 ## 9. Curriculum guardrails
-Scope is A0/pre-A1 through C2, not C1. CEFR describes communicative competence; do not invent official vocabulary-count requirements. Separate general CEFR preparation from protected Goethe/telc exam content and do not imply endorsement.
+Scope is A0/pre-A1 through C2, not C1. CEFR describes communicative competence; do not invent official vocabulary-count requirements. Separate general CEFR preparation from protected Goethe/telc exam content and do not imply endorsement. The current matrix is a project blueprint and requires expert review; it is not an official CEFR mapping or a completed course.
