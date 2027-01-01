@@ -35,6 +35,6 @@ Open findings only; remove each when resolved.
 - Severity: Medium
 - Where: apps/web/src/app/learn/german/a0/ and apps/web/src/lib/
 - Risk: Only one sample lesson is playable and learner progress is not persisted.
-- Progress: The sample lesson now supports multiple-choice, text-entry, matching and sentence-order tasks.
+- Progress: The sample lesson supports multiple-choice, text-entry, matching and sentence-order tasks; the A0 course overview now lists all drafted lessons.
 - Remaining fix: Convert all A0 lesson content to structured data; add listening and writing activities; persist progress only after the learner account/privacy model is approved.
 - Status: In progress
