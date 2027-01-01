@@ -9,11 +9,11 @@ A language-learning platform for English-speaking learners. First course: Standa
 - Content: version-controlled curriculum, separate from application code.
 
 ## Curriculum
-The German curriculum blueprint is in [curriculum/README.md](curriculum/README.md). The A0/pre-A1 draft is in [content/de-DE/en/a0/README.md](content/de-DE/en/a0/README.md). The A1 course draft is in [content/de-DE/en/a1/README.md](content/de-DE/en/a1/README.md), with 6 units, 12 lesson drafts and an assessment/review plan. A0 and A1 content still require educator review and learner pilots.
+The German curriculum blueprint is in [curriculum/README.md](curriculum/README.md). The A0/pre-A1 draft is in [content/de-DE/en/a0/README.md](content/de-DE/en/a0/README.md). The A1 course draft is in [content/de-DE/en/a1/README.md](content/de-DE/en/a1/README.md), with 6 units, 12 lesson drafts and an assessment/review plan. The A2 draft is in [content/de-DE/en/a2/README.md](content/de-DE/en/a2/README.md), with 6 units, 12 lesson drafts and an assessment/review plan. A0–A2 content still requires educator review and learner pilots.
 
 ## Interactive German courses
 - A0 course: /learn/german/a0/course — 12 playable lessons, listening practice, browser-based pronunciation and spaced vocabulary review.
-- A1 course: /learn/german/a1/course — 12 interactive lesson routes, listening comprehension, four exercises per lesson, A1-specific progress and vocabulary review.
+- A1 course: /learn/german/a1/course — 12 interactive lesson routes, listening comprehension, four exercises per lesson, A1-specific progress and vocabulary review.\n- A2 course: authored draft only; interactive routes are a future milestone.
 - Both levels reuse the same exercise player. Supported activities include multiple choice, text entry, matching and sentence ordering. Browser speech uses the learner's installed German voice, not native-speaker recordings.
 
 ## Learner accounts
