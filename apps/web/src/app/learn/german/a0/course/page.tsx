@@ -22,7 +22,7 @@ export default function A0CourseOverviewPage() {
             <span><strong>{lessonCount}</strong> lessons drafted</span>
             <span><strong>{playableCount}</strong> interactive now</span>
           </div>
-          <Link className="course-review-link" href="/learn/german/a0/review">Review A0 vocabulary ↗</Link>
+          <div className="course-nav-actions"><Link className="course-review-link" href="/learn/german/a0/review">Review A0 vocabulary ↗</Link><Link className="course-review-link" href="/learn/german/a1/course">Continue to A1 ↗</Link></div>
         </header>
         <div className="course-units">
           {a0CourseUnits.map((unit) => (
