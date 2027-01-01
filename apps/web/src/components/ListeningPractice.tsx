@@ -5,13 +5,18 @@ import { SpeakButton } from "@/components/SpeakButton";
 import { buildListeningQuestions } from "@/lib/listening-practice";
 import type { ListeningDialogueLine } from "@/lib/listening-practice";
 
-export function ListeningPractice({ dialogue }: { dialogue: ListeningDialogueLine[] }) {
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/$/, "");
+const TOKEN_KEY = "lingura_access_token";
+const COURSE_ID = "de-DE-a0";
+
+export function ListeningPractice({ dialogue, lessonId }: { dialogue: ListeningDialogueLine[]; lessonId: string }) {
   const questions = buildListeningQuestions(dialogue);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState("");
   const [checked, setChecked] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [syncMessage, setSyncMessage] = useState("");
   const question = questions[questionIndex];
   const isCorrect = checked && selectedOption === question?.correctOptionId;
 
@@ -21,9 +26,33 @@ export function ListeningPractice({ dialogue }: { dialogue: ListeningDialogueLin
     setChecked(true);
   }
 
+  async function saveListeningAttempt() {
+    const token = window.localStorage.getItem(TOKEN_KEY);
+    if (!token) {
+      setSyncMessage("Sign in to save this listening result to your account.");
+      return;
+    }
+    if (!API_BASE) {
+      setSyncMessage("Your result is complete, but account sync is not connected on this build yet.");
+      return;
+    }
+    try {
+      const response = await fetch(API_BASE + "/api/v1/learners/me/progress/" + COURSE_ID + "/attempts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        body: JSON.stringify({ lesson_id: lessonId, correct_count: correctCount, question_count: questions.length }),
+      });
+      if (!response.ok) throw new Error("Your listening result could not be synced. Please sign in again and retry.");
+      setSyncMessage("Listening result saved to your Lingura account.");
+    } catch (error) {
+      setSyncMessage(error instanceof Error ? error.message : "Listening result could not be synced.");
+    }
+  }
+
   function nextQuestion() {
     if (questionIndex + 1 >= questions.length) {
       setFinished(true);
+      void saveListeningAttempt();
       return;
     }
     setQuestionIndex((index) => index + 1);
@@ -37,6 +66,7 @@ export function ListeningPractice({ dialogue }: { dialogue: ListeningDialogueLin
     setChecked(false);
     setCorrectCount(0);
     setFinished(false);
+    setSyncMessage("");
   }
 
   if (!questions.length || !question) return null;
@@ -55,6 +85,7 @@ export function ListeningPractice({ dialogue }: { dialogue: ListeningDialogueLin
         <div className="listening-finished" aria-live="polite">
           <strong>{correctCount} / {questions.length} correct</strong>
           <p>{correctCount === questions.length ? "Excellent listening!" : "Good practice. Listen again and try to improve your score."}</p>
+          {syncMessage && <p className="listening-sync-message" role="status">{syncMessage}</p>}
           <button className="lesson-primary" type="button" onClick={restart}>Listen again</button>
         </div>
       ) : (
