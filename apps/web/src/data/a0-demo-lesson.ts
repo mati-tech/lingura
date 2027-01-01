@@ -71,5 +71,27 @@ export const a0FirstLesson: Lesson = {
       correctOptionId: "b",
       explanation: "Auf Wiedersehen is a more formal or neutral goodbye. Tschüss is informal.",
     },
+    {
+      id: "match-greetings",
+      type: "matching",
+      prompt: "Match each German phrase to its English meaning.",
+      pairs: [
+        { id: "hello", left: "Hallo", right: "Hello" },
+        { id: "thanks", left: "Danke", right: "Thank you" },
+        { id: "bye", left: "Tschüss", right: "Bye" },
+      ],
+      explanation: "Hallo means hello, Danke means thank you, and Tschüss is an informal goodbye.",
+    },
+    {
+      id: "build-question",
+      type: "sentence_order",
+      prompt: "Put the words in the correct order to ask “How are you?”",
+      tokens: [
+        { id: "question-word", text: "Wie" },
+        { id: "verb", text: "geht's?" },
+      ],
+      correctOrder: ["question-word", "verb"],
+      explanation: "The phrase is Wie geht's? It is a common informal way to ask how someone is.",
+    },
   ],
 };
