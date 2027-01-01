@@ -12,7 +12,7 @@ export const a0CourseUnits = [
     id: "unit-1",
     title: "First contact",
     lessons: [
-      { id: "sounds", number: "1.1", title: "German sounds and the alphabet", duration: 15, status: "draft" },
+      { id: "sounds", number: "1.1", title: "German sounds and the alphabet", duration: 15, status: "playable", href: "/learn/german/a0/lesson/a0-u1-l1-sounds" },
       { id: "greetings", number: "1.2", title: "Greetings and polite phrases", duration: 12, status: "playable", href: "/learn/german/a0" },
     ],
   },
@@ -20,16 +20,16 @@ export const a0CourseUnits = [
     id: "unit-2",
     title: "Who are you?",
     lessons: [
-      { id: "introductions", number: "2.1", title: "Names and introductions", duration: 20, status: "draft" },
-      { id: "countries", number: "2.2", title: "Countries and languages", duration: 20, status: "draft" },
+      { id: "introductions", number: "2.1", title: "Names and introductions", duration: 20, status: "playable", href: "/learn/german/a0/lesson/a0-u2-l1-introductions" },
+      { id: "countries", number: "2.2", title: "Countries and languages", duration: 20, status: "playable", href: "/learn/german/a0/lesson/a0-u2-l2-countries" },
     ],
   },
   {
     id: "unit-3",
     title: "Numbers and details",
     lessons: [
-      { id: "numbers", number: "3.1", title: "Numbers and contact details", duration: 20, status: "draft" },
-      { id: "dates", number: "3.2", title: "Days, dates and simple appointments", duration: 20, status: "draft" },
+      { id: "numbers", number: "3.1", title: "Numbers and contact details", duration: 20, status: "playable", href: "/learn/german/a0/lesson/a0-u3-l1-numbers" },
+      { id: "dates", number: "3.2", title: "Days, dates and simple appointments", duration: 20, status: "playable", href: "/learn/german/a0/lesson/a0-u3-l2-dates" },
     ],
   },
   {
