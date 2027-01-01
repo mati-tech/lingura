@@ -508,8 +508,8 @@ In a yes/no question, the verb commonly comes first: *Sprichst du …?* In a W-q
 
 **Negation**
 
-- **nicht** negates a statement or part of it: *Ich spreche nicht Deutsch.* (I don't speak German.)
-- **kein/keine** negates a noun phrase with an indefinite or no article: *Ich habe kein Auto.* (I don't have a car.); *Ich habe keine Schwester.* (I don't have a sister.)
+- **nicht** negates a statement or a particular part of it: *Ich verstehe nicht.* (I don't understand.)
+- **kein/keine** negates a noun phrase with no definite article: *Ich spreche kein Deutsch.* (I don't speak German.); *Ich habe kein Auto.* (I don't have a car.); *Ich habe keine Schwester.* (I don't have a sister.)
 
 At A0, learn these common patterns. The full rules for the position and case forms of **nicht/kein** are taught later.
 
