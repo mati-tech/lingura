@@ -15,7 +15,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | German A2 authored draft | 🟡 | content/de-DE/en/a2/; educator review pending |
 | Interactive A0 lessons | ✅ | all twelve drafted lessons have playable routes |
 | Interactive A1 lessons | ✅ | 12 interactive routes, listening, exercises and A1-specific review/progress sync; PR #25 |
-| Interactive A2 lessons | 🟡 | 12 routes, listening, exercises and A2-specific progress/review sync in T-13 review |
+| Interactive A2 lessons | ✅ | 12 routes, listening, exercises and A2-specific progress/review sync; PR #28 |
 | Learner data and migrations | ✅ | apps/api/app/models.py; apps/api/migrations/ |
 | Learner auth and progress API | ✅ | apps/api/app/learners.py |
 | Learner account and progress sync UI | ✅ | apps/web/src/components/LearnerAccount.tsx |
@@ -23,7 +23,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | Neon production database | ✅ | project lingura; production branch; schema at revision 20270101_0002 |
 | Render API service | 🟢 | https://lingura-api.onrender.com; deploy is live and Render health probes return 200 |
 | GitHub Pages deployment | 🟡 | .github/workflows/pages.yml; GitHub Pages must be enabled in repository settings |
-| CI | 🟢 | T-11 checks passed; T-13 checks pending |
+| CI | 🟢 | T-13 frontend lint/typecheck/Vitest/static build and API pytest passed |
 
 ## 3. Architecture
 - Frontend: Next.js + React + TypeScript, statically exported to apps/web/out for GitHub Pages at /lingura/.
@@ -83,8 +83,8 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-10 | Draft authored · PR #24 | German A1 course. | 6 units/12 lessons and assessment plan; educator review, audio and learner pilot pending. |
 | T-11 | Complete · PR #25 | Integrate A1 draft into interactive player. | 12 routes, listening, four exercises per lesson, separate A1 progress/attempts and vocabulary schedule; CI passed. |
 | T-12 | Complete · PR #27 | Author German A2 course. | 6 units/12 lessons, original dialogues, grammar, reading/writing/mediation and assessment plan; educator review pending. |
-| T-13 | In review | Integrate A2 draft into interactive player. | 12 routes, listening, four exercises per lesson, separate A2 progress/attempts and vocabulary schedule; CI pending. |
-| T-12 | Draft authored | German A2 course. | 6 units/12 lessons and assessment plan; educator review, media and learner pilot pending. |
+| T-13 | Complete · PR #28 | Integrate A2 draft into interactive player. | 12 routes, listening, four exercises per lesson, separate A2 progress/attempts and vocabulary schedule; CI passed. |
+| T-12 | Complete · PR #27 | Author German A2 course. | 6 units/12 lessons, original dialogues, grammar, reading/writing/mediation and assessment plan; educator review pending. |
 
 ## 9. Curriculum guardrails
 The current matrix is a project blueprint and requires expert review; it is not an official CEFR mapping or a completed course. A0, A1 and A2 are authored drafts, not reviewed or piloted courseware.
