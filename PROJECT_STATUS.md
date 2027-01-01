@@ -21,11 +21,11 @@
 
 ## Hosted infrastructure
 - **Neon:** created a dedicated lingura project in aws-eu-central-1, with a production branch and lingura database. Applied and verified the learner, course-progress, lesson-attempt and vocabulary-schedule schema. Alembic revision recorded as 20270101_0002; the vocabulary_schedule column is JSON, NOT NULL, with an empty-object default. This is a new empty database.
-- **Render:** created the lingura-api Python web service in Frankfurt at https://lingura-api.onrender.com. Configured the Neon connection, JWT_SECRET as a Render-only secret, and CORS for https://mati-tech.github.io. The first build exposed the unavailable psycopg 3.2.9 binary; PR #22 fixes the pin. The replacement deploy must still reach live and pass health checks.
+- **Render:** created the lingura-api Python web service in Frankfurt at https://lingura-api.onrender.com. Configured the Neon connection, JWT_SECRET as a Render-only secret, and CORS for https://mati-tech.github.io. The first build exposed the unavailable psycopg 3.2.9 binary; PR #22 fixes the pin. The replacement deploy reached live at commit d6ab51217126a88d8976249ba67f5c4b797cbd52. Render health probes for /api/v1/health returned 200; database-backed registration and progress smoke tests remain.
 - **GitHub Pages:** a workflow is being added to build apps/web as a static export with /lingura base path and NEXT_PUBLIC_API_URL=https://lingura-api.onrender.com, then publish apps/web/out. First Pages deployment and live-site verification are pending.
 
 ## In progress
-1. Confirm the Render API deployment reaches live; verify GET /api/v1/health.
+1. Render API is live and its /api/v1/health endpoint returns 200. Next verify database-backed registration, login and progress requests.
 2. Merge and run the GitHub Pages deployment workflow; verify the static site loads at https://mati-tech.github.io/lingura/.
 3. Test registration, login, lesson completion, listening-score sync and vocabulary schedule sync against Neon from the deployed site.
 4. Continue German educator review and authoring A1 content in parallel.
