@@ -1,6 +1,6 @@
 # Project Status
 
-**Overall:** Core platform and all 12 interactive German A0 lessons are merged. The A1 course now has 12 interactive lesson routes with listening, exercises, separate learner progress and vocabulary review. Learner accounts, listening scores and vocabulary sync are implemented. Neon schema is applied and Render API is live. GitHub Pages activation remains blocked by a repository setting.  
+**Overall:** Core platform and all 12 interactive German A0 lessons are merged. The A1 course now has 12 interactive lesson routes with listening, exercises, separate learner progress and vocabulary review. Learner accounts, listening scores and vocabulary sync are implemented. Neon schema is applied and Render API is live. GitHub Pages activation remains blocked by a repository setting. A first 6-unit/12-lesson A2 course draft is now prepared for review.  
 **Product:** Lingura — language learning through English  
 **First course:** Standard German (Germany), A0/pre-A1 through C2
 
@@ -20,7 +20,7 @@
 - **T-09a — Render dependency fix:** changed the pinned psycopg binary package from 3.2.9 to 3.2.10 after Render's build showed that the 3.2.9 binary wheel was unavailable. Merged via PR #22.
 - **T-09b — GitHub Pages workflow:** static Next.js export with /lingura base path and public Render API origin, merged via PR #23. First run failed before build because the GitHub integration could not create/enable a Pages site; it needs the repository Pages source set to GitHub Actions.
 - **T-10 — German A1 authored course:** 6 units, 12 original lesson drafts, reading/writing/mediation checks and assessment/review plan. Merged via PR #24. Educator review and learner pilot remain.
-- **T-11 — Interactive A1 course:** 12 statically generated lesson routes, dialogue listening comprehension, browser pronunciation, vocabulary and explanations, four interactive exercises per lesson, separate A1 progress/attempts and separate spaced vocabulary schedule. Merged via PR #25; frontend lint/typecheck/tests/build and API tests passed.
+- **T-11 — Interactive A1 course:** 12 statically generated lesson routes, dialogue listening comprehension, browser pronunciation, vocabulary and explanations, four interactive exercises per lesson, separate A1 progress/attempts and separate spaced vocabulary schedule. Merged via PR #25; frontend lint/typecheck/tests/build and API tests passed.\n- **T-12 — German A2 authored course:** 6 units and 12 lesson drafts covering housing, travel, health, work/education, services and experiences; original dialogues, grammar explanations, controlled practice, reading/writing/mediation tasks and assessment plan. Draft is in review; it is not interactive or educator-approved.
 
 ## Hosted infrastructure
 - **Neon:** dedicated lingura project in aws-eu-central-1, production branch and lingura database. Applied and verified the learner, course-progress, lesson-attempt and vocabulary-schedule schema. Alembic revision recorded as 20270101_0002; vocabulary_schedule is JSON, NOT NULL, with an empty-object default. This is a new empty database.
@@ -30,12 +30,12 @@
 ## In progress
 1. Enable GitHub Pages with the repository setting above; rerun the Pages workflow and verify https://mati-tech.github.io/lingura/.
 2. Test registration, login, lesson completion, listening-score sync and vocabulary schedule sync against Neon from the deployed site.
-3. Arrange German educator review and learner pilot for A0/A1; add rights-cleared native-speaker audio when available.
+3. Review the A2 authored draft in PR review; arrange German educator review and learner pilots for A0–A2; add rights-cleared native-speaker audio when available.
 
 ## Not implemented yet
 - Email verification, password reset, refresh/session revocation, rate limiting, consent and account deletion.
 - Native-speaker recorded audio, speaking/recording and writing feedback. Listening activities currently use device-generated speech, not recorded voices.
-- Educator review and beginner pilot of A0/A1; complete authored lessons across A2–C2.
+- Educator review and beginner pilot of A0–A2; complete authored lessons across B1–C2.
 - Admin content management, analytics and multi-language onboarding.
 
 ## API notes

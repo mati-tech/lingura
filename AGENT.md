@@ -11,9 +11,9 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | FastAPI foundation | ✅ | apps/api |
 | German curriculum blueprint | ✅ | curriculum/german/ |
 | German A0 authored draft | 🟡 | content/de-DE/en/a0/; educator review pending |
-| German A1 authored draft | 🟡 | content/de-DE/en/a1/; educator review pending |
+| German A1 authored draft | 🟡 | content/de-DE/en/a1/; educator review pending |\n| German A2 authored draft | 🟡 | content/de-DE/en/a2/; educator review pending |
 | Interactive A0 lessons | ✅ | all twelve drafted lessons have playable routes |
-| Interactive A1 lessons | ✅ | 12 interactive routes, listening, exercises and A1-specific review/progress sync; PR #25 |
+| Interactive A1 lessons | ✅ | 12 interactive routes, listening, exercises and A1-specific review/progress sync; PR #25 |\n| Interactive A2 lessons | Planned | A2 is currently a content-only draft |
 | Learner data and migrations | ✅ | apps/api/app/models.py; apps/api/migrations/ |
 | Learner auth and progress API | ✅ | apps/api/app/learners.py |
 | Learner account and progress sync UI | ✅ | apps/web/src/components/LearnerAccount.tsx |
@@ -79,7 +79,7 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-08 | Planned | Admin content management, analytics and multi-language onboarding. | Versioned course content manageable; second language needs no platform rewrite. |
 | T-09 | In progress | Production deployment and end-to-end account sync. | Pages publishes; API account flows and progress/vocabulary sync verified from live frontend. |
 | T-10 | Draft authored · PR #24 | German A1 course. | 6 units/12 lessons and assessment plan; educator review, audio and learner pilot pending. |
-| T-11 | Complete · PR #25 | Integrate A1 draft into interactive player. | 12 routes, listening, four exercises per lesson, separate A1 progress/attempts and vocabulary schedule; CI passed. |
+| T-11 | Complete · PR #25 | Integrate A1 draft into interactive player. | 12 routes, listening, four exercises per lesson, separate A1 progress/attempts and vocabulary schedule; CI passed. |\n| T-12 | Draft authored | German A2 course. | 6 units/12 lessons and assessment plan; educator review, media and learner pilot pending. |
 
 ## 9. Curriculum guardrails
-The current matrix is a project blueprint and requires expert review; it is not an official CEFR mapping or a completed course. A0 and A1 are authored drafts, not reviewed or piloted courseware.
+The current matrix is a project blueprint and requires expert review; it is not an official CEFR mapping or a completed course. A0, A1 and A2 are authored drafts, not reviewed or piloted courseware.

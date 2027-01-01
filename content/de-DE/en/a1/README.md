@@ -64,7 +64,7 @@ Every lesson follows:
 6. **Use it** — a short communicative task with a realistic purpose.
 7. **Check** — answer key, explanation and suggested review.
 
-## Assessment and release gate
+## Interactive course\n\nThe first interactive A1 course is available in the web application at /learn/german/a1/course. It contains twelve lesson routes with dialogue listening, browser-based pronunciation, vocabulary, explanations and structured exercises. A1 progress and vocabulary review use a separate learner course ID and review schedule from A0. The interactive player does not yet include all of the authored reading, writing and mediation tasks.\n\n## Assessment and release gate
 
 The course includes a formative and integrated assessment plan in [assessment-and-review.md](assessment-and-review.md). Before publication, a qualified German educator must review grammar, naturalness, regional/register choices, pronunciation guidance and answer keys. Audio must carry source, creator and licence metadata. Representative A1 learners must pilot pacing, instructions, accessibility and task validity.
 
