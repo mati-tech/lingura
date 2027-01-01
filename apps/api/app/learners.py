@@ -89,7 +89,7 @@ def _jwt_secret() -> str:
     return secret
 
 
-def _issue_token(learner: Learner) -> str:
+def _issue_token(learner: Learner, secret: str | None = None) -> str:
     now = datetime.now(timezone.utc)
     try:
         expires_minutes = int(os.getenv("JWT_ACCESS_TOKEN_MINUTES", "20"))
@@ -101,7 +101,7 @@ def _issue_token(learner: Learner) -> str:
         "exp": now + timedelta(minutes=max(1, min(expires_minutes, 60))),
         "type": "access",
     }
-    return jwt.encode(payload, _jwt_secret(), algorithm="HS256")
+    return jwt.encode(payload, secret or _jwt_secret(), algorithm="HS256")
 
 
 def get_current_learner(
@@ -152,12 +152,7 @@ def register(payload: RegisterRequest, db: Database) -> TokenResponse:
     except IntegrityError:
         db.rollback()
         raise HTTPException(status_code=409, detail="An account with this email already exists.")
-    return TokenResponse(access_token=jwt.encode({
-        "sub": learner.id,
-        "iat": datetime.now(timezone.utc),
-        "exp": datetime.now(timezone.utc) + timedelta(minutes=20),
-        "type": "access",
-    }, secret, algorithm="HS256"), learner=LearnerResponse.model_validate(learner))
+    return TokenResponse(access_token=_issue_token(learner, secret), learner=LearnerResponse.model_validate(learner))
 
 
 @router.post("/auth/login", response_model=TokenResponse)
@@ -171,7 +166,7 @@ def login(payload: LoginRequest, db: Database) -> TokenResponse:
             detail="Email or password is incorrect.",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    return TokenResponse(access_token=_issue_token(learner), learner=LearnerResponse.model_validate(learner))
+    return TokenResponse(access_token=_issue_token(learner, secret), learner=LearnerResponse.model_validate(learner))
 
 
 @router.get("/auth/me", response_model=LearnerResponse)
