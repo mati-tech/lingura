@@ -55,7 +55,7 @@ export default async function A0AdditionalLessonPage({
           </div>
         </section>
         <section className="lesson-section">
-          <p className="eyebrow">03 · KEY VOCABULARY</p>
+          <p className="eyebrow">04 · KEY VOCABULARY</p>
           <p className="lesson-audio-hint">Listen to each word, then repeat it aloud.</p>
           <div className="lesson-vocabulary">
             {lesson.vocabulary.map((word) => (
@@ -68,7 +68,7 @@ export default async function A0AdditionalLessonPage({
           </div>
         </section>
         <section className="lesson-section">
-          <p className="eyebrow">04 · UNDERSTAND THE PATTERNS</p>
+          <p className="eyebrow">05 · UNDERSTAND THE PATTERNS</p>
           <div className="lesson-explanations">
             {lesson.explanation.map((item) => (
               <article key={item.heading}><h2>{item.heading}</h2><p>{item.body}</p></article>
