@@ -90,7 +90,7 @@ A learner pilot must test pacing, instruction clarity, mobile usability, keyboar
 
 ## Known limitations
 
-- The first interactive A2 release is being added at /learn/german/a2/course with 12 lesson routes, dialogue listening, four structured exercises per lesson and separate A2 progress/review sync. The authored reading/writing/mediation tasks are not yet all integrated into the player.
+- The first interactive A2 release is available at /learn/german/a2/course with 12 lesson routes, dialogue listening, four structured exercises per lesson and separate A2 progress/review sync. The authored reading/writing/mediation tasks are not yet all integrated into the player.
 - Native-speaker recordings are not supplied in this draft.
 - The grammar and vocabulary scope is an instructional proposal and needs educator review.
 - This assessment plan is not an official examination or certification instrument.
