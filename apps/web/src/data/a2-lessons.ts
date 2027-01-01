@@ -103,7 +103,7 @@ export const a2Lessons: Lesson[] = [
       {heading:"Report a travel problem",body:"Use Ich habe ein Problem mit … or Der Zug ist verspätet. Then ask for the next practical step: Was kann ich machen? or Wann fährt der nächste Zug?"}
     ],
     exercises:[
-      {id:"a2-hotel-1",type:"multiple_choice",prompt:"Complete: Gestern ___ ich im Hotel.",options:[{id:"a",label:"war"},{id:"b",label:"bin gewesen"}],correctOptionId:"a",explanation:"War is the common Präteritum form of sein."},
+      {id:"a2-hotel-1",type:"multiple_choice",prompt:"Complete: Gestern ___ ich im Hotel.",options:[{id:"a",label:"war"},{id:"b",label:"habe gewesen"}],correctOptionId:"a",explanation:"War is the common Präteritum form of sein."},
       {id:"a2-hotel-2",type:"text_entry",prompt:"Complete: Wir ___ keine Fahrkarten.",acceptedAnswers:["hatten"],placeholder:"Past form",explanation:"Hatten is the Präteritum form of haben for wir."},
       {id:"a2-hotel-3",type:"multiple_choice",prompt:"What does Der Zug ist verspätet mean?",options:[{id:"a",label:"The train is delayed."},{id:"b",label:"The train is cancelled."},{id:"c",label:"The train is full."}],correctOptionId:"a",explanation:"Verspätet means delayed."},
       {id:"a2-hotel-4",type:"matching",prompt:"Match the travel service words.",pairs:[{id:"buchung",left:"die Buchung",right:"booking"},{id:"rezeption",left:"die Rezeption",right:"reception"},{id:"aufzug",left:"der Aufzug",right:"lift"}],explanation:"These words are useful at a hotel."}
@@ -186,7 +186,7 @@ export const a2Lessons: Lesson[] = [
     exercises:[
       {id:"a2-reasons-1",type:"multiple_choice",prompt:"Choose the correct word order.",options:[{id:"a",label:"weil ich heute arbeiten muss"},{id:"b",label:"weil ich muss heute arbeiten"}],correctOptionId:"a",explanation:"The conjugated modal verb muss goes at the end of the weil clause."},
       {id:"a2-reasons-2",type:"text_entry",prompt:"Complete: Ich denke, dass Deutsch interessant ___.",acceptedAnswers:["ist"],placeholder:"Verb",explanation:"The conjugated verb ist goes to the end of the dass clause."},
-      {id:"a2-reasons-3",type:"sentence_order",prompt:"Build: “I study because I have an exam tomorrow.”",tokens:[{id:"ich",text:"Ich"},{id:"lerne",text:"lerne"},{id:"weil",text:"weil"},{id:"ich",text:"ich"},{id:"morgen",text:"morgen"},{id:"eine",text:"eine"},{id:"pruefung",text:"Prüfung"},{id:"habe",text:"habe."}],correctOrder:["ich","lerne","weil","ich","morgen","eine","pruefung","habe"],explanation:"Ich lerne, weil ich morgen eine Prüfung habe."},
+      {id:"a2-reasons-3",type:"sentence_order",prompt:"Build: “I study because I have an exam tomorrow.”",tokens:[{id:"ich",text:"Ich"},{id:"lerne",text:"lerne"},{id:"weil",text:"weil"},{id:"ich2",text:"ich"},{id:"morgen",text:"morgen"},{id:"eine",text:"eine"},{id:"pruefung",text:"Prüfung"},{id:"habe",text:"habe."}],correctOrder:["ich","lerne","weil","ich2","morgen","eine","pruefung","habe"],explanation:"Ich lerne, weil ich morgen eine Prüfung habe."},
       {id:"a2-reasons-4",type:"matching",prompt:"Match the conjunctions and functions.",pairs:[{id:"weil",left:"weil",right:"because — gives a reason"},{id:"dass",left:"dass",right:"that — introduces a statement"},{id:"wenn",left:"wenn",right:"if / when — introduces a condition or repeated time"}],explanation:"These conjunctions introduce subordinate clauses with verb-final order."}
     ]
   },
@@ -212,7 +212,7 @@ export const a2Lessons: Lesson[] = [
     ],
     exercises:[
       {id:"a2-goals-1",type:"multiple_choice",prompt:"Complete: Ich plane, mehr Deutsch ___ lernen.",options:[{id:"a",label:"zu"},{id:"b",label:"um"},{id:"c",label:"dass"}],correctOptionId:"a",explanation:"Use zu with the infinitive after planen."},
-      {id:"a2-goals-2",type:"text_entry",prompt:"Complete: Er versucht, früh ___ stehen. (aufstehen)",acceptedAnswers:["aufzu"],placeholder:"Part of the infinitive",explanation:"With a separable verb, zu goes between prefix and verb: aufzustehen."},
+      {id:"a2-goals-2",type:"text_entry",prompt:"Write the infinitive with zu: (aufstehen)",acceptedAnswers:["aufzustehen"],placeholder:"Part of the infinitive",explanation:"With a separable verb, zu goes between prefix and verb: aufzustehen."},
       {id:"a2-goals-3",type:"multiple_choice",prompt:"Choose the correct sentence.",options:[{id:"a",label:"Ich muss lernen."},{id:"b",label:"Ich muss zu lernen."}],correctOptionId:"a",explanation:"Do not use zu after a modal verb."},
       {id:"a2-goals-4",type:"matching",prompt:"Match the goal verbs.",pairs:[{id:"planen",left:"planen",right:"to plan"},{id:"versuchen",left:"versuchen",right:"to try"},{id:"erreichen",left:"erreichen",right:"to achieve"}],explanation:"These verbs help you describe plans and goals."}
     ]
