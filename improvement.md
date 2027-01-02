@@ -40,3 +40,12 @@ Open findings only; remove each when resolved.
 - Progress: All 12 A0 lessons and all 12 A1 lessons now have static interactive routes. T-13 adds 12 A2 static interactive routes, listening, four exercises per lesson and a separate A2 progress/vocabulary schedule. Merged via PR #28 after frontend lint, typecheck, Vitest, static build and API pytest passed. A1 reuses the tested lesson player, browser speech, listening comprehension and spaced-review component. A1 and A2 completion, listening attempts and vocabulary schedules use distinct course IDs and local schedule keys from lower levels. T-11 merged via PR #25 after lint, typecheck, Vitest, static build and API pytest passed. T-13 is merged via PR #28 and its CI passed. Listening uses device-generated speech, not native-speaker recordings.
 - Remaining fix: Validate deployed account/progress flows after Pages is enabled; add rights-cleared native-speaker audio and interactive writing feedback; complete educator review and learner pilot for A0–A2.
 - Status: In progress
+
+
+## IMP-006 — Mobile navigation and responsive page headers
+- Severity: Medium
+- Where: apps/web/src/app/page.tsx and apps/web/src/app/globals.css
+- Risk: The mobile breakpoint hides all sidebar navigation links, leaving the brand only; users cannot quickly move between the learning path, course levels and skills. A broad global `header` selector also applies top-bar layout rules to course and lesson content headers, creating inconsistent spacing and alignment. Text glyph navigation icons can render inconsistently across mobile fonts.
+- Progress: T-14 replaces the navigation glyphs with consistent inline SVG icons, keeps primary navigation reachable in a horizontally scrollable sticky mobile bar, scopes top-bar styles to the landing-page header, and tightens mobile account/course navigation and small-screen spacing.
+- Remaining fix: Run CI and inspect the deployed pages on narrow mobile widths; adjust if any overflow or touch-target issues remain.
+- Status: In progress
