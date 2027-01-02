@@ -2,7 +2,7 @@
 
 **Course:** Standard German (Germany), taught through English  
 **Scope:** Internal A0/pre-A1 bridge plus CEFR A1, A2, B1, B2, C1 and C2  
-**Status:** Blueprint; A0 and A1 authored drafts are maintained separately
+**Status:** Blueprint; A0, A1, A2 and B1 authored drafts are maintained separately
 
 ## How to use this specification
 
@@ -10,8 +10,8 @@
 2. Use [the grammar inventory](german/grammar-inventory.md) as a coverage register, not as a rule that every grammar item must be taught in isolation.
 3. Use [the vocabulary map](german/vocabulary-map.md) for thematic progression, communicative functions, lexical depth and review design.
 4. Use [the assessment blueprint](german/assessment-blueprint.md) to design evidence of communicative ability and level-readiness.
-5. The authored course drafts are [A0/pre-A1](../content/de-DE/en/a0/README.md), [A1](../content/de-DE/en/a1/README.md) and [A2](../content/de-DE/en/a2/README.md).
-6. The interactive A0, A1 and A2 routes live under apps/web/src/app/learn/german/a0/, apps/web/src/app/learn/german/a1/ and apps/web/src/app/learn/german/a2/. They use the same exercise player; each level keeps its own progress and vocabulary schedule. A2 has 12 interactive lesson routes and its own progress and vocabulary schedule.
+5. The authored course drafts are [A0/pre-A1](../content/de-DE/en/a0/README.md), [A1](../content/de-DE/en/a1/README.md) [A2](../content/de-DE/en/a2/README.md) and [B1](../content/de-DE/en/b1/README.md).
+6. The interactive A0, A1 and A2 routes live under apps/web/src/app/learn/german/a0/, apps/web/src/app/learn/german/a1/ and apps/web/src/app/learn/german/a2/ and apps/web/src/app/learn/german/b1/. They use the same exercise player; each level keeps its own progress and vocabulary schedule. A2 and B1 each have 12 interactive lesson routes and separate progress and vocabulary schedules.
 7. Author lessons only after objectives, prerequisites, examples, practice and answer explanations are defined.
 8. Record content provenance and review status for every published asset.
 
