@@ -22,7 +22,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | Listening and vocabulary review | ✅ | ListeningPractice.tsx; VocabularyReview.tsx |
 | Neon production database | ✅ | project lingura; production branch; schema at revision 20270101_0002 |
 | Render API service | 🟢 | https://lingura-api.onrender.com; deploy is live and Render health probes return 200 |
-| GitHub Pages deployment | 🟡 | .github/workflows/pages.yml; GitHub Pages must be enabled in repository settings |
+| GitHub Pages deployment | 🟢 | .github/workflows/pages.yml; workflow 53160431862 built and deployed successfully; browser-level checks pending |
 | CI | 🟢 | T-13 frontend lint/typecheck/Vitest/static build and API pytest passed |
 
 ## 3. Architecture
@@ -79,10 +79,9 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-07a | Complete · PR #19 | A0 vocabulary review and spaced repetition. | Unique vocabulary from all 12 lessons can be reviewed, rated and scheduled locally; CI passed. |
 | T-07b | Complete · PR #20 | Synchronise vocabulary schedules with learner accounts. | Authenticated GET/PUT schedule API merges per-word updates by timestamp; migration, API tests and frontend CI passed. |
 | T-08 | Planned | Admin content management, analytics and multi-language onboarding. | Versioned course content manageable; second language needs no platform rewrite. |
-| T-09 | In progress | Production deployment and end-to-end account sync. | Pages publishes; API account flows and progress/vocabulary sync verified from live frontend. |
+| T-09 | In progress | Production deployment and end-to-end account sync. | Pages build and deploy succeed (workflow 53160431862); verify browser rendering, API CORS, registration/login, progress and vocabulary sync. |
 | T-10 | Draft authored · PR #24 | German A1 course. | 6 units/12 lessons and assessment plan; educator review, audio and learner pilot pending. |
 | T-11 | Complete · PR #25 | Integrate A1 draft into interactive player. | 12 routes, listening, four exercises per lesson, separate A1 progress/attempts and vocabulary schedule; CI passed. |
-| T-12 | Complete · PR #27 | Author German A2 course. | 6 units/12 lessons, original dialogues, grammar, reading/writing/mediation and assessment plan; educator review pending. |
 | T-13 | Complete · PR #28 | Integrate A2 draft into interactive player. | 12 routes, listening, four exercises per lesson, separate A2 progress/attempts and vocabulary schedule; CI passed. |
 | T-12 | Complete · PR #27 | Author German A2 course. | 6 units/12 lessons, original dialogues, grammar, reading/writing/mediation and assessment plan; educator review pending. |
 

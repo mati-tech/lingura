@@ -21,11 +21,11 @@ The German curriculum blueprint is in [curriculum/README.md](curriculum/README.m
 Learners can register and sign in. The API stores course completion, aggregate lesson/listening scores and vocabulary review schedules. A0, A1 and A2 use separate course IDs and schedules. Passwords are hashed; the frontend stores a short-lived bearer token in browser localStorage. Do not reuse passwords from other services. The Render API is deployed and its health endpoint has returned HTTP 200. GitHub Pages publishing and database-backed account smoke tests remain pending until the Pages repository setting is enabled and end-to-end tests pass.
 
 ## Production deployment
-- Frontend target: https://mati-tech.github.io/lingura/
+- Frontend: https://mati-tech.github.io/lingura/ (GitHub Actions build and deployment succeeded; browser-level verification pending)
 - API: https://lingura-api.onrender.com (deployed; health endpoint verified)
 - Database: dedicated Neon project lingura, production branch.
 - GitHub Pages build uses NEXT_PUBLIC_BASE_PATH=/lingura and NEXT_PUBLIC_API_URL=https://lingura-api.onrender.com.
-- The Pages workflow is .github/workflows/pages.yml. In repository Settings → Pages, set Source to GitHub Actions before the first publish.
+- The Pages workflow is .github/workflows/pages.yml. Repository Pages source is now GitHub Actions; workflow run 53160431862 completed successfully.
 - API JWT_SECRET and database connection are stored as Render environment secrets; never commit them.
 
 ## Run locally

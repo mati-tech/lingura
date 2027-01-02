@@ -14,9 +14,9 @@ Open findings only; remove each when resolved.
 - Severity: High
 - Where: apps/web, apps/api, GitHub Pages/Render
 - Risk: Pages cannot run server-side Next.js; API URL, CORS and deep links must be explicit.
-- Progress: Frontend remains static-export-compatible. Render API is deployed and health probes return HTTP 200. .github/workflows/pages.yml builds with NEXT_PUBLIC_BASE_PATH=/lingura and NEXT_PUBLIC_API_URL=https://lingura-api.onrender.com.
-- Remaining fix: Enable GitHub Pages in repository Settings → Pages with Source = GitHub Actions; rerun workflow; verify static routes and browser-to-API requests; test database-backed registration and progress endpoints.
-- Status: In progress
+- Progress: Frontend remains static-export-compatible. GitHub Actions workflow run 53160431862 completed both build and deploy successfully. Published target: https://mati-tech.github.io/lingura/. Render API is live and its health endpoint has returned HTTP 200. Build uses NEXT_PUBLIC_BASE_PATH=/lingura and NEXT_PUBLIC_API_URL=https://lingura-api.onrender.com.
+- Remaining fix: Verify page rendering and deep links in a real browser; test browser-to-API CORS, registration/login, lesson completion, listening attempts and vocabulary schedule sync against Neon.
+- Status: In progress — deployment succeeded; end-to-end verification pending
 
 ## IMP-003 — Rights for course media
 - Severity: High
