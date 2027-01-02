@@ -35,7 +35,8 @@ jobs:
         working-directory: apps/web
         run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /lingura
+          # A custom domain serves the app from the domain root, not /lingura.
+          NEXT_PUBLIC_BASE_PATH: ""
           NEXT_PUBLIC_API_URL: https://lingura-api.onrender.com
           NEXT_TELEMETRY_DISABLED: 1
       - name: Upload Pages artifact
