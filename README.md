@@ -18,7 +18,10 @@ The German curriculum blueprint is in [curriculum/README.md](curriculum/README.m
 - All three levels reuse the same exercise player. Supported activities include multiple choice, text entry, matching and sentence ordering. Browser speech uses the learner's installed German voice, not native-speaker recordings.
 
 ## Learner accounts
-Learners can register and sign in. The API stores course completion, aggregate lesson/listening scores and vocabulary review schedules. A0, A1 and A2 use separate course IDs and schedules. Passwords are hashed; the frontend stores a short-lived bearer token in browser localStorage. Do not reuse passwords from other services. The Render API is deployed and its health endpoint has returned HTTP 200. GitHub Pages publishing and database-backed account smoke tests remain pending until the Pages repository setting is enabled and end-to-end tests pass.
+Learners can register and sign in. The API stores course completion, aggregate lesson/listening scores and vocabulary review schedules. A0, A1 and A2 use separate course IDs and schedules. Passwords are hashed; the frontend stores a short-lived bearer token in browser localStorage. Do not reuse passwords from other services. The Render API is deployed and its health endpoint has returned HTTP 200. GitHub Pages build and deployment succeeded; browser rendering and database-backed account smoke tests remain pending.
+
+## Responsive experience
+The landing page, course overviews and lesson player include responsive layouts. The mobile navigation stays available in a compact, horizontally scrollable top bar, and account/course controls adapt to narrow screens. Mobile browser QA is ongoing.
 
 ## Production deployment
 - Frontend: https://mati-tech.github.io/lingura/ (GitHub Actions build and deployment succeeded; browser-level verification pending)
