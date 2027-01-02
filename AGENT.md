@@ -41,7 +41,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 
 ## 4. Setup and commands
 Web: cd apps/web && npm install && npm run dev; checks: npm run lint && npm run typecheck && npm test && npm run build.
-For project Pages build set NEXT_PUBLIC_BASE_PATH=/lingura and NEXT_PUBLIC_API_URL=https://lingura-api.onrender.com.
+For the custom-domain Pages build set NEXT_PUBLIC_BASE_PATH to an empty string and NEXT_PUBLIC_API_URL=https://lingura-api.onrender.com.
 API: cd apps/api && pip install -r requirements.txt && uvicorn app.main:app --reload; tests: pytest.
 Set JWT_SECRET in the API environment to a random secret of at least 32 characters. Production secret is stored in Render; never commit or print it. Set JWT_ACCESS_TOKEN_MINUTES only when a different access-token lifetime is required (default 20 minutes; maximum 60).
 Migrations: from apps/api, alembic upgrade head. Hosted migration was approved and applied to the Lingura Neon production branch; future hosted schema changes still require explicit owner approval.
@@ -86,7 +86,8 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-10 | Draft authored · PR #24 | German A1 course. | 6 units/12 lessons and assessment plan; educator review, audio and learner pilot pending. |
 | T-11 | Complete · PR #25 | Integrate A1 draft into interactive player. | 12 routes, listening, four exercises per lesson, separate A1 progress/attempts and vocabulary schedule; CI passed. |
 | T-13 | Complete · PR #28 | Integrate A2 draft into interactive player. | 12 routes, listening, four exercises per lesson, separate A2 progress/attempts and vocabulary schedule; CI passed. |
+| T-15 | In progress | Author and integrate the German B1 course. | 6 units/12 lessons, original dialogues, English explanations, vocabulary, four checked exercises per lesson, listening, separate B1 progress and vocabulary review; educator review and learner pilot remain. |
 | T-12 | Complete · PR #27 | Author German A2 course. | 6 units/12 lessons, original dialogues, grammar, reading/writing/mediation and assessment plan; educator review pending. |
 
 ## 9. Curriculum guardrails
-The current matrix is a project blueprint and requires expert review; it is not an official CEFR mapping or a completed course. A0, A1 and A2 are authored drafts, not reviewed or piloted courseware.
+The current matrix is a project blueprint and requires expert review; it is not an official CEFR mapping or a completed course. A0, A1, A2 and B1 are authored drafts, not reviewed or piloted courseware.
