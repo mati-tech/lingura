@@ -48,7 +48,7 @@ export type LessonWord = {
 
 export type Lesson = {
   id: string;
-  level: "A0" | "A1" | "A2";
+  level: "A0" | "A1" | "A2" | "B1";
   unit: string;
   title: string;
   estimatedMinutes: number;
