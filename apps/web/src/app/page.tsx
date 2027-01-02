@@ -7,12 +7,12 @@ const tones = ["mint", "blue", "violet", "amber", "rose", "cyan", "ink"];
 export default function Home() {
   return (
     <main className="shell">
-      <aside className="sidebar">
+      <aside className="sidebar" aria-label="Primary navigation">
         <a className="brand" href="#"><b>L</b> lingura<span>.</span></a>
         <small>LEARNING</small>
-        <a className="nav active" href="#journey">▣　My learning</a>
-        <a className="nav" href="#levels">▤　German course</a>
-        <a className="nav" href="#skills">◈　Skills library</a>
+        <a className="nav active" href="#journey"><svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h7"/></svg><span>My learning</span></a>
+        <a className="nav" href="#levels"><svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg><span>German course</span></a>
+        <a className="nav" href="#skills"><svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Skills library</span></a>
         <div className="course"><small>YOUR COURSE</small><p>🇩🇪　<strong>German</strong><br/><span>　　 English explanations</span></p></div>
       </aside>
       <section className="main">

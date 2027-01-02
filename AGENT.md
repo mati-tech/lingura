@@ -79,6 +79,7 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-07a | Complete · PR #19 | A0 vocabulary review and spaced repetition. | Unique vocabulary from all 12 lessons can be reviewed, rated and scheduled locally; CI passed. |
 | T-07b | Complete · PR #20 | Synchronise vocabulary schedules with learner accounts. | Authenticated GET/PUT schedule API merges per-word updates by timestamp; migration, API tests and frontend CI passed. |
 | T-08 | Planned | Admin content management, analytics and multi-language onboarding. | Versioned course content manageable; second language needs no platform rewrite. |
+| T-14 | In progress | Responsive mobile navigation and layout polish. | Keep primary navigation accessible on small screens; prevent header/content style leakage; align account and course controls without horizontal overflow; run web CI. |
 | T-09 | In progress | Production deployment and end-to-end account sync. | Pages build and deploy succeed (workflow 53160431862); verify browser rendering, API CORS, registration/login, progress and vocabulary sync. |
 | T-10 | Draft authored · PR #24 | German A1 course. | 6 units/12 lessons and assessment plan; educator review, audio and learner pilot pending. |
 | T-11 | Complete · PR #25 | Integrate A1 draft into interactive player. | 12 routes, listening, four exercises per lesson, separate A1 progress/attempts and vocabulary schedule; CI passed. |

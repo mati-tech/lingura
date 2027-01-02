@@ -30,7 +30,8 @@
 - **GitHub Pages:** deployed successfully by workflow run 53160431862 after the owner changed Settings → Pages → Source to GitHub Actions. Frontend URL: https://mati-tech.github.io/lingura/. The build uses NEXT_PUBLIC_BASE_PATH=/lingura and NEXT_PUBLIC_API_URL=https://lingura-api.onrender.com. Browser rendering and interactive browser-to-API checks remain to be verified.
 
 ## In progress
-1. Verify the deployed frontend in a browser and run database-backed registration, login, lesson completion, listening-score and vocabulary schedule sync tests against Neon.
+1. Improve and verify mobile navigation/layout across the landing page, course overviews and lesson pages. The current mobile sidebar hides all learning navigation; the shared `header` selector also unintentionally styles lesson/course content headers as top bars. A responsive navigation row, consistent SVG nav icons and scoped header styles are being implemented in branch `fix/mobile-navigation-and-layout`.
+2. Verify the deployed frontend in a browser and run database-backed registration, login, lesson completion, listening-score and vocabulary schedule sync tests against Neon.
 2. Add missing account protections before public launch: email verification, password reset, session revocation, rate limiting, consent and account deletion.
 3. Arrange German educator review and learner pilots for A0–A2; add rights-cleared native-speaker audio when available.
 
