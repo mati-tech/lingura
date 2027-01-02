@@ -103,7 +103,7 @@ export const b1Lessons: Lesson[] = [
     exercises:[
       {id:"b1-time-1",type:"multiple_choice",prompt:"Choose the correct word order: Bevor der Zug ___, kaufen wir Kaffee.",options:[{id:"a",label:"abfährt"},{id:"b",label:"fährt ab"},{id:"c",label:"abfahren"}],correctOptionId:"a",explanation:"The finite verb goes to the end of the subordinate clause."},
       {id:"b1-time-2",type:"text_entry",prompt:"Complete: Nachdem ich gegessen ___, ging ich spazieren.",acceptedAnswers:["hatte"],placeholder:"Auxiliary",explanation:"Plusquamperfekt uses hatte + participle for the earlier past event."},
-      {id:"b1-time-3",type:"sentence_order",prompt:"Build: “While I was waiting, I read.”",tokens:[{id:"während",text:"Während"},{id:"ich",text:"ich"},{id:"gewartet",text:"gewartet"},{id:"habe",text:"habe"},{id:"habe",text:"habe"},{id:"ich2",text:"ich"},{id:"gelesen",text:"gelesen."}],correctOrder:["während","ich","gewartet","habe","habe","ich2","gelesen"],explanation:"Während ich gewartet habe, habe ich gelesen."},
+      {id:"b1-time-3",type:"sentence_order",prompt:"Build: “While I was waiting, I read.”",tokens:[{id:"während",text:"Während"},{id:"ich",text:"ich"},{id:"gewartet",text:"gewartet"},{id:"habe",text:"habe"},{id:"habe2",text:"habe"},{id:"ich2",text:"ich"},{id:"gelesen",text:"gelesen."}],correctOrder:["während","ich","gewartet","habe","habe2","ich2","gelesen"],explanation:"Während ich gewartet habe, habe ich gelesen."},
       {id:"b1-time-4",type:"matching",prompt:"Match temporal conjunctions.",pairs:[{id:"nachdem",left:"nachdem",right:"after"},{id:"bevor",left:"bevor",right:"before"},{id:"wahrend",left:"während",right:"while"}],explanation:"These conjunctions introduce subordinate clauses."}
     ]
   },
