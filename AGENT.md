@@ -13,9 +13,11 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | German A0 authored draft | 🟡 | content/de-DE/en/a0/; educator review pending |
 | German A1 authored draft | 🟡 | content/de-DE/en/a1/; educator review pending |
 | German A2 authored draft | 🟡 | content/de-DE/en/a2/; educator review pending |
+| German B1 authored draft | 🟡 | content/de-DE/en/b1/; educator review pending |
 | Interactive A0 lessons | ✅ | all twelve drafted lessons have playable routes |
 | Interactive A1 lessons | ✅ | 12 interactive routes, listening, exercises and A1-specific review/progress sync; PR #25 |
 | Interactive A2 lessons | ✅ | 12 routes, listening, exercises and A2-specific progress/review sync; PR #28 |
+| Interactive B1 lessons | 🟡 | 12 routes, listening, four exercises per lesson and B1-specific progress/review sync; T-15 branch pending CI/merge |
 | Learner data and migrations | ✅ | apps/api/app/models.py; apps/api/migrations/ |
 | Learner auth and progress API | ✅ | apps/api/app/learners.py |
 | Learner account and progress sync UI | ✅ | apps/web/src/components/LearnerAccount.tsx |
@@ -26,7 +28,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | CI | 🟢 | T-13 frontend lint/typecheck/Vitest/static build and API pytest passed |
 
 ## 3. Architecture
-- Frontend: Next.js + React + TypeScript, statically exported to apps/web/out for GitHub Pages at /lingura/.
+- Frontend: Next.js + React + TypeScript, statically exported to apps/web/out for GitHub Pages at https://lingura.azizlabs.tech/ (custom-domain root; NEXT_PUBLIC_BASE_PATH is empty).
 - Backend: FastAPI/Python on Render, service name lingura-api in Frankfurt.
 - Database: Neon PostgreSQL, project lingura in aws-eu-central-1, production branch, SQLAlchemy 2 + Alembic. Render currently receives a direct PostgreSQL connection for runtime and migrations; keep DATABASE_URL_UNPOOLED available for Alembic.
 - Authentication: Argon2 password hashes via pwdlib and short-lived HS256 access tokens via PyJWT. JWT_SECRET is stored only as a Render secret and must be at least 32 characters; there is no insecure default.
