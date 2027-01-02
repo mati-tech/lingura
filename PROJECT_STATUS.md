@@ -1,6 +1,6 @@
 # Project Status
 
-**Overall:** Core platform and 48 interactive German A0–B1 lessons are merged (12 lessons per level). B1 was merged via PR #33 after frontend lint, typecheck, Vitest, static build and API tests passed. Learner accounts, listening scores and vocabulary schedule sync are implemented. Neon schema is applied; the Render API is live; GitHub Pages frontend build and deployment both succeeded after the repository Pages source was changed to GitHub Actions. Live learner registration/progress/vocabulary end-to-end smoke tests remain.  
+**Overall:** Core platform and 60 interactive German A0–B2 lessons are merged (12 lessons per level). B1 and B2 were merged via PRs #33 and #35 after frontend lint, typecheck, Vitest, static build and API tests passed. Learner accounts, listening scores and vocabulary schedule sync are implemented. Neon schema is applied; the Render API is live; GitHub Pages frontend build and deployment both succeeded after the repository Pages source was changed to GitHub Actions. Live learner registration/progress/vocabulary end-to-end smoke tests remain.  
 **Product:** Lingura — language learning through English  
 **First course:** Standard German (Germany), A0/pre-A1 through C2
 
@@ -24,6 +24,7 @@
 - **T-12 — German A2 authored course:** 6 units and 12 lesson drafts covering housing, travel, health, work/education, services and experiences; original dialogues, grammar explanations, controlled practice, reading/writing/mediation tasks and assessment plan. Merged via PR #27; educator review and learner pilot remain.
 - **T-13 — Interactive A2 course:** 12 statically generated lesson routes, dialogue listening comprehension, browser pronunciation, vocabulary and explanations, four structured exercises per lesson, separate A2 progress/attempts and separate spaced vocabulary schedule. Merged via PR #28; frontend lint, typecheck, Vitest, static build and API pytest passed.
 - **T-15 — German B1 authored and interactive course:** 6 units and 12 lessons covering work/study, narratives, opinions/media, hypothetical situations, processes/purpose and practical complaints. Each lesson includes original dialogue, vocabulary, English explanations, listening playback and four exercises. Separate B1 progress and vocabulary review are wired. Merged via PR #33; CI passed. Educator review, native-speaker audio and learner pilot remain.
+- **T-16 — German B2 authored and interactive course:** 6 units and 12 lessons covering argumentation, reported speech, source evaluation, collocations, participle phrases, nuanced connectors, passive alternatives and structured reports. Each lesson includes original dialogue, vocabulary, English explanations, listening playback and four exercises. Separate B2 progress and vocabulary review are wired. Merged via PR #35; lint, typecheck, Vitest, static build and API tests passed. Educator review, native-speaker audio and learner pilot remain.
 
 ## Hosted infrastructure
 - **Neon:** dedicated lingura project in aws-eu-central-1, production branch and lingura database. Applied and verified the learner, course-progress, lesson-attempt and vocabulary-schedule schema. Alembic revision recorded as 20270101_0002; vocabulary_schedule is JSON, NOT NULL, with an empty-object default. This is a new empty database.
@@ -31,11 +32,10 @@
 - **GitHub Pages:** deployed successfully by workflow run 53160431862 after the owner changed Settings → Pages → Source to GitHub Actions. Frontend URL: https://mati-tech.github.io/lingura/. The custom-domain build uses an empty NEXT_PUBLIC_BASE_PATH and NEXT_PUBLIC_API_URL=https://lingura-api.onrender.com. Browser rendering and interactive browser-to-API checks remain to be verified.
 
 ## In progress
-1. Author and integrate B2 (T-16 branch): 6 units and 12 lessons are implemented; validate CI and merge after checks.
 2. Improve and verify mobile navigation/layout across the landing page, course overviews and lesson pages. The current mobile sidebar hides all learning navigation; the shared `header` selector also unintentionally styles lesson/course content headers as top bars. A responsive navigation row, consistent SVG nav icons and scoped header styles are being implemented in branch `fix/mobile-navigation-and-layout`.
-2. Verify the deployed frontend in a browser and run database-backed registration, login, lesson completion, listening-score and vocabulary schedule sync tests against Neon.
+3. Verify the deployed frontend in a browser and run database-backed registration, login, lesson completion, listening-score and vocabulary schedule sync tests against Neon.
 3. Add missing account protections before public launch: email verification, password reset, session revocation, rate limiting, consent and account deletion.
-4. Arrange German educator review and learner pilots for A0–B1; add rights-cleared native-speaker audio when available.
+4. Arrange German educator review and learner pilots for A0–B2; add rights-cleared native-speaker audio when available.
 
 ## Not implemented yet
 - Email verification, password reset, refresh/session revocation, rate limiting, consent and account deletion.
