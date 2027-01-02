@@ -6,8 +6,8 @@ Open findings only; remove each when resolved.
 - Severity: High
 - Where: curriculum/german/ and content/de-DE/en/
 - Risk: A0–C2 navigation and a broad matrix can be mistaken for a complete or officially validated course.
-- Progress: Initial A0–C2 outcomes, grammar inventory, vocabulary progression and assessment blueprint exist. A0 has 6 units/12 authored lessons and playable routes. A1 has a merged 6-unit/12-lesson authored draft, reading/writing/mediation checks and assessment plan. A2 now has a first 6-unit/12-lesson authored draft with an integrated assessment and review plan.
-- Remaining fix: German educator review; validate grammar, naturalness and answer keys; add native-speaker audio with rights metadata; pilot with beginners; author B1–C2; record review evidence for each level.
+- Progress: Initial A0–C2 outcomes, grammar inventory, vocabulary progression and assessment blueprint exist. A0 has 6 units/12 authored lessons and playable routes. A1 has a merged 6-unit/12-lesson authored draft, reading/writing/mediation checks and assessment plan. A2 now has a first 6-unit/12-lesson authored draft with an integrated assessment and review plan. B1 now has a 6-unit/12-lesson interactive draft with original dialogues, vocabulary, explanations, listening practice and four exercises per lesson.
+- Remaining fix: German educator review; validate grammar, naturalness and answer keys; add native-speaker audio with rights metadata; pilot with beginners; author B2–C2; record review evidence for each level. B1 educator review and learner pilot are also required.
 - Status: In progress
 
 ## IMP-002 — Static frontend/API boundary
@@ -37,8 +37,8 @@ Open findings only; remove each when resolved.
 - Severity: Medium
 - Where: apps/web/src/app/learn/german/
 - Risk: Listening, writing and durable learner progress need further work.
-- Progress: All 12 A0 lessons and all 12 A1 lessons now have static interactive routes. T-13 adds 12 A2 static interactive routes, listening, four exercises per lesson and a separate A2 progress/vocabulary schedule. Merged via PR #28 after frontend lint, typecheck, Vitest, static build and API pytest passed. A1 reuses the tested lesson player, browser speech, listening comprehension and spaced-review component. A1 and A2 completion, listening attempts and vocabulary schedules use distinct course IDs and local schedule keys from lower levels. T-11 merged via PR #25 after lint, typecheck, Vitest, static build and API pytest passed. T-13 is merged via PR #28 and its CI passed. Listening uses device-generated speech, not native-speaker recordings.
-- Remaining fix: Validate deployed account/progress flows after Pages is enabled; add rights-cleared native-speaker audio and interactive writing feedback; complete educator review and learner pilot for A0–A2.
+- Progress: All 12 A0 lessons and all 12 A1 lessons now have static interactive routes. T-13 adds 12 A2 static interactive routes, listening, four exercises per lesson and a separate A2 progress/vocabulary schedule. Merged via PR #28 after frontend lint, typecheck, Vitest, static build and API pytest passed. A1 reuses the tested lesson player, browser speech, listening comprehension and spaced-review component. A1 and A2 completion, listening attempts and vocabulary schedules use distinct course IDs and local schedule keys from lower levels. T-11 merged via PR #25 after lint, typecheck, Vitest, static build and API pytest passed. T-13 is merged via PR #28 and its CI passed. T-15 adds 12 B1 interactive lesson routes, listening, four exercises per lesson, separate B1 progress and vocabulary review; branch CI and educator review are pending. Listening uses device-generated speech, not native-speaker recordings.
+- Remaining fix: Validate deployed account/progress flows after Pages is enabled; add rights-cleared native-speaker audio and interactive writing feedback; complete educator review and learner pilot for A0–B1; author and integrate B2–C2.
 - Status: In progress
 
 

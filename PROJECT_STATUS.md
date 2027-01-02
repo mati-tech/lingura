@@ -1,6 +1,6 @@
 # Project Status
 
-**Overall:** Core platform, 36 interactive German A0–A2 lessons, learner accounts, listening scores and vocabulary schedule sync are merged. Neon schema is applied; the Render API is live; GitHub Pages frontend build and deployment both succeeded after the repository Pages source was changed to GitHub Actions. Live learner registration/progress/vocabulary end-to-end smoke tests remain.  
+**Overall:** Core platform and 36 interactive German A0–A2 lessons are merged. A further 12-lesson B1 course is implemented on branch feat/T-15-german-b1-course, pending CI and merge. Learner accounts, listening scores and vocabulary schedule sync are implemented. Neon schema is applied; the Render API is live; GitHub Pages frontend build and deployment both succeeded after the repository Pages source was changed to GitHub Actions. Live learner registration/progress/vocabulary end-to-end smoke tests remain.  
 **Product:** Lingura — language learning through English  
 **First course:** Standard German (Germany), A0/pre-A1 through C2
 
@@ -30,10 +30,11 @@
 - **GitHub Pages:** deployed successfully by workflow run 53160431862 after the owner changed Settings → Pages → Source to GitHub Actions. Frontend URL: https://mati-tech.github.io/lingura/. The build uses NEXT_PUBLIC_BASE_PATH=/lingura and NEXT_PUBLIC_API_URL=https://lingura-api.onrender.com. Browser rendering and interactive browser-to-API checks remain to be verified.
 
 ## In progress
-1. Improve and verify mobile navigation/layout across the landing page, course overviews and lesson pages. The current mobile sidebar hides all learning navigation; the shared `header` selector also unintentionally styles lesson/course content headers as top bars. A responsive navigation row, consistent SVG nav icons and scoped header styles are being implemented in branch `fix/mobile-navigation-and-layout`.
+1. Author and integrate B1 (T-15 branch): 6 units and 12 lessons are implemented; validate CI and merge after checks.
+2. Improve and verify mobile navigation/layout across the landing page, course overviews and lesson pages. The current mobile sidebar hides all learning navigation; the shared `header` selector also unintentionally styles lesson/course content headers as top bars. A responsive navigation row, consistent SVG nav icons and scoped header styles are being implemented in branch `fix/mobile-navigation-and-layout`.
 2. Verify the deployed frontend in a browser and run database-backed registration, login, lesson completion, listening-score and vocabulary schedule sync tests against Neon.
-2. Add missing account protections before public launch: email verification, password reset, session revocation, rate limiting, consent and account deletion.
-3. Arrange German educator review and learner pilots for A0–A2; add rights-cleared native-speaker audio when available.
+3. Add missing account protections before public launch: email verification, password reset, session revocation, rate limiting, consent and account deletion.
+4. Arrange German educator review and learner pilots for A0–B1; add rights-cleared native-speaker audio when available.
 
 ## Not implemented yet
 - Email verification, password reset, refresh/session revocation, rate limiting, consent and account deletion.
@@ -47,7 +48,7 @@
 - GET and PUT /api/v1/learners/me/progress/{course_id} read and save that learner's course progress.
 - POST /api/v1/learners/me/progress/{course_id}/attempts stores aggregate correct/question counts only; submitted answers are not stored.
 - GET and PUT /api/v1/learners/me/progress/{course_id}/vocabulary-schedule read and merge per-word review schedules.
-- A0, A1 and A2 use distinct course IDs (de-DE-a0, de-DE-a1 and de-DE-a2), so completion, listening attempts and vocabulary schedules remain separate.
+- A0, A1, A2 and B1 use distinct course IDs (de-DE-a0, de-DE-a1, de-DE-a2 and de-DE-b1), so completion, listening attempts and vocabulary schedules remain separate.
 - JWT_SECRET is stored in Render and is never part of the frontend build. Tokens expire after 20 minutes by default (configurable up to 60 minutes).
 - The static frontend reads NEXT_PUBLIC_API_URL at build time. The Pages workflow sets it to the Render API origin.
 - Render CORS is restricted to the GitHub Pages origin https://mati-tech.github.io.
