@@ -17,7 +17,7 @@ Build Lingura, a multilingual learning platform taught through English. Launch w
 | Interactive A0 lessons | ✅ | all twelve drafted lessons have playable routes |
 | Interactive A1 lessons | ✅ | 12 interactive routes, listening, exercises and A1-specific review/progress sync; PR #25 |
 | Interactive A2 lessons | ✅ | 12 routes, listening, exercises and A2-specific progress/review sync; PR #28 |
-| Interactive B1 lessons | 🟡 | 12 routes, listening, four exercises per lesson and B1-specific progress/review sync; T-15 branch pending CI/merge |
+| Interactive B1 lessons | ✅ | 12 routes, listening, four exercises per lesson and B1-specific progress/review sync; merged via PR #33 |
 | Learner data and migrations | ✅ | apps/api/app/models.py; apps/api/migrations/ |
 | Learner auth and progress API | ✅ | apps/api/app/learners.py |
 | Learner account and progress sync UI | ✅ | apps/web/src/components/LearnerAccount.tsx |
@@ -86,7 +86,7 @@ A curriculum blueprint is not authored lesson content. A level is not complete u
 | T-10 | Draft authored · PR #24 | German A1 course. | 6 units/12 lessons and assessment plan; educator review, audio and learner pilot pending. |
 | T-11 | Complete · PR #25 | Integrate A1 draft into interactive player. | 12 routes, listening, four exercises per lesson, separate A1 progress/attempts and vocabulary schedule; CI passed. |
 | T-13 | Complete · PR #28 | Integrate A2 draft into interactive player. | 12 routes, listening, four exercises per lesson, separate A2 progress/attempts and vocabulary schedule; CI passed. |
-| T-15 | In progress | Author and integrate the German B1 course. | 6 units/12 lessons, original dialogues, English explanations, vocabulary, four checked exercises per lesson, listening, separate B1 progress and vocabulary review; educator review and learner pilot remain. |
+| T-15 | Complete · PR #33 | Author and integrate the German B1 course. | 6 units/12 lessons, original dialogues, English explanations, vocabulary, four checked exercises per lesson, listening, separate B1 progress and vocabulary review; educator review and learner pilot remain. |
 | T-12 | Complete · PR #27 | Author German A2 course. | 6 units/12 lessons, original dialogues, grammar, reading/writing/mediation and assessment plan; educator review pending. |
 
 ## 9. Curriculum guardrails
